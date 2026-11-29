@@ -12,7 +12,21 @@ function leerUsuario(): string {
   }
 }
 
-let usuarioActual = leerUsuario();
+/** ?perfil=usr_001 en la URL abre la app con esa persona (útil para compartir la demo por persona). */
+function perfilDeLaUrl(): string | null {
+  try {
+    const p = new URLSearchParams(window.location.search).get("perfil");
+    if (p && /^usr_\w+$/.test(p)) {
+      localStorage.setItem(CLAVE, p);
+      return p;
+    }
+  } catch {
+    /* sin URL ni almacenamiento: se usa el perfil guardado */
+  }
+  return null;
+}
+
+let usuarioActual = perfilDeLaUrl() ?? leerUsuario();
 
 export function usuarioSesion() {
   return usuarioActual;

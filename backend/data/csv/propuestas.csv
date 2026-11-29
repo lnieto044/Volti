@@ -1,102 +1,102 @@
 ﻿id,nodoId,freelancerId,montoUsd,mensaje,puntaje,estado,creadaEn,respondidaEn
-pro_001,nod_002,usr_002,350,"Hola, Laura. Te escribo por «Diseño de marca», ¿lo tomas?",,aceptada,2026-08-03T00:32:31.591Z,2026-08-03T00:32:31.591Z
-pro_002,nod_004,usr_003,280,"Hola, Mateo. La IA de Belo te recomendó para «Fotografía de producto».",91,aceptada,2026-08-13T00:32:31.591Z,2026-08-13T00:32:31.591Z
-pro_003,nod_009,usr_062,220,"Hola, Brayan. La IA de Belo te recomendó para «Tutor de conversación».",95,aceptada,2026-10-04T00:32:31.591Z,2026-10-04T00:32:31.591Z
-pro_004,nod_016,usr_010,280,"Hola, Felipe. La IA de Belo te recomendó para «Fotografía y video».",86,aceptada,2026-05-04T00:32:31.591Z,2026-05-04T00:32:31.591Z
-pro_005,nod_020,usr_062,160,"Hola, Brayan. La IA de Belo te recomendó para «Traducción oficial de diplomas».",80,aceptada,2026-11-08T00:32:31.591Z,2026-11-08T00:32:31.591Z
-pro_006,nod_022,usr_002,330,"Hola, Laura. La IA de Belo te recomendó para «Fotografía y video».",92,aceptada,2026-09-03T00:32:31.591Z,2026-09-03T00:32:31.591Z
-pro_007,nod_023,usr_037,430,Te propongo «Decoración».,56,rechazada,2026-09-08T00:32:31.591Z,2026-09-08T00:32:31.591Z
-pro_008,nod_023,usr_059,430,"Hola, Adriana. Te escribo por «Decoración», ¿lo tomas?",,aceptada,2026-09-08T00:32:31.591Z,2026-09-08T00:32:31.591Z
-pro_009,nod_027,usr_033,150,"Hola, Lina. La IA de Belo te recomendó para «Tutor de refuerzo».",88,aceptada,2026-08-08T00:32:31.591Z,2026-08-08T00:32:31.591Z
-pro_010,nod_034,usr_002,240,"Hola, Laura. La IA de Belo te recomendó para «Fotos de producto».",91,aceptada,2026-08-08T00:32:31.591Z,2026-08-08T00:32:31.591Z
-pro_011,nod_036,usr_012,350,"Hola, Sebastián. Te propongo «Contabilidad del primer trimestre» por US$ 350.",84,enviada,2026-08-18T00:32:31.591Z,
-pro_012,nod_039,usr_011,270,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-02-08T00:32:31.591Z,2026-02-08T00:32:31.591Z
-pro_013,nod_041,usr_060,230,"Hola, Kevin. La IA de Belo te recomendó para «Estudio de títulos».",85,aceptada,2026-07-29T00:32:31.591Z,2026-07-29T00:32:31.591Z
-pro_014,nod_042,usr_058,880,"Hola, Mauricio. Te propongo «Remodelación» por US$ 880.",85,enviada,2026-08-03T00:32:31.591Z,
-pro_015,nod_042,usr_023,880,"Hola, Luisa. Te propongo «Remodelación» por US$ 880.",75,enviada,2026-08-03T00:32:31.591Z,
-pro_016,nod_044,usr_061,320,"Hola, Sofía. Te escribo por «Escrituración», ¿lo tomas?",,aceptada,2026-08-13T00:32:31.591Z,2026-08-13T00:32:31.591Z
-pro_017,nod_045,usr_018,1260,"Hola, Tomás. Te propongo «Salón y comida» por US$ 1260.",90,enviada,2026-09-29T00:32:31.591Z,
-pro_018,nod_045,usr_032,1260,"Hola, Óscar. Te propongo «Salón y comida» por US$ 1260.",86,enviada,2026-09-29T00:32:31.591Z,
-pro_019,nod_046,usr_037,410,"Hola, Ana. La IA de Belo te recomendó para «Decoración».",77,aceptada,2026-10-04T00:32:31.591Z,2026-10-04T00:32:31.591Z
-pro_020,nod_052,usr_059,210,Te propongo «Acompañamiento y transporte».,67,rechazada,2026-11-03T00:32:31.591Z,2026-11-03T00:32:31.591Z
-pro_021,nod_052,usr_011,210,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-11-03T00:32:31.591Z,2026-11-03T00:32:31.591Z
-pro_022,nod_054,usr_059,1890,"Hola, Adriana. Te propongo «Salón y comida» por US$ 1890.",88,enviada,2026-03-01T00:32:31.591Z,
-pro_023,nod_059,usr_033,430,"Hola, Lina. La IA de Belo te recomendó para «Tutor de refuerzo».",91,aceptada,2026-05-09T00:32:31.591Z,2026-05-09T00:32:31.591Z
-pro_024,nod_060,usr_062,110,"Hola, Brayan. La IA de Belo te recomendó para «Traducción oficial de diplomas».",79,aceptada,2026-05-14T00:32:31.591Z,2026-05-14T00:32:31.591Z
-pro_025,nod_062,usr_011,200,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-07-04T00:32:31.591Z,2026-07-04T00:32:31.591Z
-pro_026,nod_064,usr_033,170,"Hola, Lina. Te escribo por «Tutor de refuerzo», ¿lo tomas?",,aceptada,2026-05-04T00:32:31.591Z,2026-05-04T00:32:31.591Z
-pro_027,nod_066,usr_022,420,"Hola, Esteban. La IA de Belo te recomendó para «Computador para estudiar».",94,aceptada,2026-05-14T00:32:31.591Z,2026-05-14T00:32:31.591Z
-pro_028,nod_067,usr_063,310,"Hola, Claudia. La IA de Belo te recomendó para «Estudio de títulos».",89,aceptada,2026-09-29T00:32:31.591Z,2026-09-29T00:32:31.591Z
-pro_029,nod_071,usr_059,250,"Hola, Adriana. La IA de Belo te recomendó para «Acompañamiento y transporte».",87,aceptada,2026-03-06T00:32:31.591Z,2026-03-06T00:32:31.591Z
-pro_030,nod_075,usr_031,240,Te propongo «Fotos de producto».,63,rechazada,2026-10-14T00:32:31.591Z,2026-10-14T00:32:31.591Z
-pro_031,nod_075,usr_022,240,"Hola, Esteban. Te escribo por «Fotos de producto», ¿lo tomas?",,aceptada,2026-10-14T00:32:31.591Z,2026-10-14T00:32:31.591Z
-pro_032,nod_076,usr_032,760,Te propongo «Primer inventario».,67,rechazada,2026-10-19T00:32:31.591Z,2026-10-19T00:32:31.591Z
-pro_033,nod_076,usr_022,760,"Hola, Esteban. Te escribo por «Primer inventario», ¿lo tomas?",,aceptada,2026-10-19T00:32:31.591Z,2026-10-19T00:32:31.591Z
-pro_034,nod_081,usr_042,820,"Hola, Hernán. Te escribo por «Página web o tienda online», ¿lo tomas?",,aceptada,2026-07-04T00:32:31.591Z,2026-07-04T00:32:31.591Z
-pro_035,nod_084,usr_029,180,"Hola, Gabriela. La IA de Belo te recomendó para «Contabilidad del primer trimestre».",76,aceptada,2026-07-19T00:32:31.591Z,2026-07-19T00:32:31.591Z
-pro_036,nod_091,usr_064,100,Te propongo «Traducción de documentos para la visa».,58,rechazada,2026-02-08T00:32:31.591Z,2026-02-08T00:32:31.591Z
-pro_037,nod_091,usr_016,100,"Hola, David. Te escribo por «Traducción de documentos para la visa», ¿lo tomas?",,aceptada,2026-02-08T00:32:31.591Z,2026-02-08T00:32:31.591Z
-pro_038,nod_093,usr_011,1680,"Hola, Mariana. Te escribo por «Salón y comida», ¿lo tomas?",,aceptada,2026-08-29T00:32:31.591Z,2026-08-29T00:32:31.591Z
-pro_039,nod_094,usr_002,620,"Hola, Laura. La IA de Belo te recomendó para «Fotografía y video».",91,aceptada,2026-09-03T00:32:31.591Z,2026-09-03T00:32:31.591Z
-pro_040,nod_095,usr_059,290,"Hola, Adriana. La IA de Belo te recomendó para «Decoración».",86,aceptada,2026-09-08T00:32:31.591Z,2026-09-08T00:32:31.591Z
-pro_041,nod_098,usr_033,340,"Hola, Lina. Te escribo por «Tutor de refuerzo», ¿lo tomas?",,aceptada,2026-04-03T00:32:31.591Z,2026-04-03T00:32:31.591Z
-pro_042,nod_099,usr_016,220,Te propongo «Traducción oficial de diplomas».,62,rechazada,2026-04-08T00:32:31.591Z,2026-04-08T00:32:31.591Z
-pro_043,nod_099,usr_030,220,"Hola, Julián. La IA de Belo te recomendó para «Traducción oficial de diplomas».",75,aceptada,2026-04-08T00:32:31.591Z,2026-04-08T00:32:31.591Z
-pro_044,nod_102,usr_031,260,"Hola, Verónica. Te escribo por «Identidad de marca», ¿lo tomas?",,aceptada,2026-04-03T00:32:31.591Z,2026-04-03T00:32:31.591Z
-pro_045,nod_108,usr_002,310,"Hola, Laura. Te escribo por «Identidad de marca», ¿lo tomas?",,aceptada,2026-05-04T00:32:31.591Z,2026-05-04T00:32:31.591Z
-pro_046,nod_109,usr_015,280,"Hola, Natalia. Te escribo por «Fotos de producto», ¿lo tomas?",,aceptada,2026-05-09T00:32:31.591Z,2026-05-09T00:32:31.591Z
-pro_047,nod_110,usr_025,320,"Hola, Diana. Te propongo «Campaña de lanzamiento» por US$ 320.",84,enviada,2026-05-14T00:32:31.591Z,
-pro_048,nod_110,usr_009,320,"Hola, Sara. Te propongo «Campaña de lanzamiento» por US$ 320.",94,enviada,2026-05-14T00:32:31.591Z,
-pro_049,nod_115,usr_062,390,"Hola, Brayan. La IA de Belo te recomendó para «Tutor de refuerzo».",76,aceptada,2026-09-08T00:32:31.591Z,2026-09-08T00:32:31.591Z
-pro_050,nod_116,usr_065,130,Te propongo «Traducción oficial de diplomas».,69,rechazada,2026-09-13T00:32:31.591Z,2026-09-13T00:32:31.591Z
-pro_051,nod_116,usr_043,130,"Hola, Paola. La IA de Belo te recomendó para «Traducción oficial de diplomas».",86,aceptada,2026-09-13T00:32:31.591Z,2026-09-13T00:32:31.591Z
-pro_052,nod_119,usr_061,150,"Hola, Sofía. La IA de Belo te recomendó para «Traducción de documentos para la visa».",94,aceptada,2026-11-03T00:32:31.591Z,2026-11-03T00:32:31.591Z
-pro_053,nod_121,usr_037,130,"Hola, Ana. La IA de Belo te recomendó para «Acompañamiento y transporte».",95,aceptada,2026-02-03T00:32:31.591Z,2026-02-03T00:32:31.591Z
-pro_054,nod_126,usr_022,1190,"Hola, Esteban. Te propongo «Salón y comida» por US$ 1190.",90,enviada,2026-03-29T00:32:31.591Z,
-pro_055,nod_126,usr_037,1190,"Hola, Ana. Te propongo «Salón y comida» por US$ 1190.",77,enviada,2026-03-29T00:32:31.591Z,
-pro_056,nod_127,usr_026,460,"Hola, Miguel. Te escribo por «Fotografía y video», ¿lo tomas?",,aceptada,2026-04-03T00:32:31.591Z,2026-04-03T00:32:31.591Z
-pro_057,nod_128,usr_037,190,"Hola, Ana. La IA de Belo te recomendó para «Decoración».",90,aceptada,2026-04-08T00:32:31.591Z,2026-04-08T00:32:31.591Z
-pro_058,nod_132,usr_026,280,"Hola, Miguel. Te escribo por «Fotos de producto», ¿lo tomas?",,aceptada,2026-03-11T00:32:31.591Z,2026-03-11T00:32:31.591Z
-pro_059,nod_134,usr_009,500,"Hola, Sara. Te propongo «Campaña de lanzamiento» por US$ 500.",76,enviada,2026-03-21T00:32:31.591Z,
-pro_060,nod_134,usr_028,500,"Hola, Simón. Te propongo «Campaña de lanzamiento» por US$ 500.",84,enviada,2026-03-21T00:32:31.591Z,
-pro_061,nod_135,usr_029,220,Te propongo «Contabilidad del primer trimestre».,62,rechazada,2026-03-26T00:32:31.591Z,2026-03-26T00:32:31.591Z
-pro_062,nod_135,usr_019,220,"Hola, Manuela. La IA de Belo te recomendó para «Contabilidad del primer trimestre».",83,aceptada,2026-03-26T00:32:31.591Z,2026-03-26T00:32:31.591Z
-pro_063,nod_137,usr_002,650,"Hola, Laura. Te propongo «Fotografía y video» por US$ 650.",83,enviada,2026-10-04T00:32:31.591Z,
-pro_064,nod_137,usr_030,650,"Hola, Julián. Te propongo «Fotografía y video» por US$ 650.",75,enviada,2026-10-04T00:32:31.591Z,
-pro_065,nod_142,usr_059,270,"Hola, Adriana. La IA de Belo te recomendó para «Acompañamiento y transporte».",78,aceptada,2026-04-08T00:32:31.591Z,2026-04-08T00:32:31.591Z
-pro_066,nod_144,usr_009,270,"Hola, Sara. Te propongo «Identidad de marca» por US$ 270.",72,enviada,2026-08-03T00:32:31.591Z,
-pro_067,nod_144,usr_010,270,"Hola, Felipe. Te propongo «Identidad de marca» por US$ 270.",71,enviada,2026-08-03T00:32:31.591Z,
-pro_068,nod_145,usr_006,770,Te propongo «Página web o tienda online».,59,rechazada,2026-08-08T00:32:31.591Z,2026-08-08T00:32:31.591Z
-pro_069,nod_145,usr_004,770,"Hola, Santiago. Te escribo por «Página web o tienda online», ¿lo tomas?",,aceptada,2026-08-08T00:32:31.591Z,2026-08-08T00:32:31.591Z
-pro_070,nod_152,usr_036,380,Te propongo «Identidad de marca».,66,rechazada,2026-06-03T00:32:31.591Z,2026-06-03T00:32:31.591Z
-pro_071,nod_152,usr_002,380,"Hola, Laura. Te escribo por «Identidad de marca», ¿lo tomas?",,aceptada,2026-06-03T00:32:31.591Z,2026-06-03T00:32:31.591Z
-pro_072,nod_154,usr_063,180,Te propongo «Contabilidad del primer trimestre».,57,rechazada,2026-06-13T00:32:31.591Z,2026-06-13T00:32:31.591Z
-pro_073,nod_154,usr_017,180,"Hola, Paula. Te escribo por «Contabilidad del primer trimestre», ¿lo tomas?",,aceptada,2026-06-13T00:32:31.591Z,2026-06-13T00:32:31.591Z
-pro_074,nod_158,usr_016,100,"Hola, David. La IA de Belo te recomendó para «Traducción oficial de diplomas».",92,aceptada,2026-02-08T00:32:31.591Z,2026-02-08T00:32:31.591Z
-pro_075,nod_159,usr_037,930,"Hola, Ana. Te propongo «Salón y comida» por US$ 930.",82,enviada,2026-06-29T00:32:31.591Z,
-pro_076,nod_160,usr_031,380,Te propongo «Fotografía y video».,57,rechazada,2026-07-04T00:32:31.591Z,2026-07-04T00:32:31.591Z
-pro_077,nod_160,usr_022,380,"Hola, Esteban. La IA de Belo te recomendó para «Fotografía y video».",78,aceptada,2026-07-04T00:32:31.591Z,2026-07-04T00:32:31.591Z
-pro_078,nod_161,usr_011,210,"Hola, Mariana. La IA de Belo te recomendó para «Decoración».",91,aceptada,2026-07-09T00:32:31.591Z,2026-07-09T00:32:31.591Z
-pro_079,nod_165,usr_033,370,"Hola, Lina. La IA de Belo te recomendó para «Tutor de refuerzo».",73,aceptada,2026-08-08T00:32:31.591Z,2026-08-08T00:32:31.591Z
-pro_080,nod_166,usr_034,210,"Hola, Iván. La IA de Belo te recomendó para «Traducción oficial de diplomas».",85,aceptada,2026-08-13T00:32:31.591Z,2026-08-13T00:32:31.591Z
-pro_081,nod_170,usr_030,190,Te propongo «Traducción de documentos para la visa».,60,rechazada,2026-06-08T00:32:31.591Z,2026-06-08T00:32:31.591Z
-pro_082,nod_170,usr_041,190,"Hola, Ximena. La IA de Belo te recomendó para «Traducción de documentos para la visa».",74,aceptada,2026-06-08T00:32:31.591Z,2026-06-08T00:32:31.591Z
-pro_083,nod_175,usr_037,880,"Hola, Ana. La IA de Belo te recomendó para «Muebles».",80,aceptada,2026-03-16T00:32:31.591Z,2026-03-16T00:32:31.591Z
-pro_084,nod_176,usr_008,330,"Hola, Andrés. La IA de Belo te recomendó para «Escrituración».",75,aceptada,2026-03-21T00:32:31.591Z,2026-03-21T00:32:31.591Z
-pro_085,nod_177,usr_011,1090,"Hola, Mariana. La IA de Belo te recomendó para «Salón y comida».",82,aceptada,2026-10-29T00:32:31.591Z,2026-10-29T00:32:31.591Z
-pro_086,nod_179,usr_032,150,Te propongo «Decoración».,56,rechazada,2026-11-08T00:32:31.591Z,2026-11-08T00:32:31.591Z
-pro_087,nod_179,usr_037,150,"Hola, Ana. La IA de Belo te recomendó para «Decoración».",79,aceptada,2026-11-08T00:32:31.591Z,2026-11-08T00:32:31.591Z
-pro_088,nod_183,usr_027,170,"Hola, Catalina. La IA de Belo te recomendó para «Traducción de documentos para la visa».",96,aceptada,2026-05-09T00:32:31.591Z,2026-05-09T00:32:31.591Z
-pro_089,nod_186,usr_011,160,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-02-03T00:32:31.591Z,2026-02-03T00:32:31.591Z
-pro_090,nod_191,usr_018,560,Te propongo «Computador para estudiar».,72,rechazada,2026-02-13T00:32:31.591Z,2026-02-13T00:32:31.591Z
-pro_091,nod_191,usr_022,560,"Hola, Esteban. La IA de Belo te recomendó para «Computador para estudiar».",79,aceptada,2026-02-13T00:32:31.591Z,2026-02-13T00:32:31.591Z
-pro_092,nod_192,usr_011,840,"Hola, Mariana. Te escribo por «Salón y comida», ¿lo tomas?",,aceptada,2026-06-29T00:32:31.591Z,2026-06-29T00:32:31.591Z
-pro_093,nod_197,usr_009,540,"Hola, Sara. La IA de Belo te recomendó para «Identidad de marca».",89,aceptada,2026-10-04T00:32:31.591Z,2026-10-04T00:32:31.591Z
-pro_094,nod_199,usr_009,390,"Hola, Sara. La IA de Belo te recomendó para «Campaña de lanzamiento».",92,aceptada,2026-10-14T00:32:31.591Z,2026-10-14T00:32:31.591Z
-pro_095,nod_200,usr_012,190,Te propongo «Contabilidad del primer trimestre».,70,rechazada,2026-10-19T00:32:31.591Z,2026-10-19T00:32:31.591Z
-pro_096,nod_200,usr_020,190,"Hola, Alejandro. La IA de Belo te recomendó para «Contabilidad del primer trimestre».",83,aceptada,2026-10-19T00:32:31.591Z,2026-10-19T00:32:31.591Z
-pro_097,nod_202,usr_037,1120,Te propongo «Salón y comida».,75,rechazada,2026-04-29T00:32:31.591Z,2026-04-29T00:32:31.591Z
-pro_098,nod_202,usr_011,1120,"Hola, Mariana. La IA de Belo te recomendó para «Salón y comida».",87,aceptada,2026-04-29T00:32:31.591Z,2026-04-29T00:32:31.591Z
-pro_099,nod_203,usr_002,270,Te propongo «Fotografía y video».,76,rechazada,2026-05-04T00:32:31.591Z,2026-05-04T00:32:31.591Z
-pro_100,nod_203,usr_015,270,"Hola, Natalia. La IA de Belo te recomendó para «Fotografía y video».",86,aceptada,2026-05-04T00:32:31.591Z,2026-05-04T00:32:31.591Z
-pro_101,nod_204,usr_059,160,"Hola, Adriana. La IA de Belo te recomendó para «Decoración».",82,aceptada,2026-05-09T00:32:31.591Z,2026-05-09T00:32:31.591Z
+pro_001,nod_001,usr_002,250,"Hola, Laura. Te escribo por «Marca e identidad», ¿lo tomas?",,aceptada,2026-08-29T05:05:03.729Z,2026-08-29T05:05:03.729Z
+pro_002,nod_002,usr_064,350,"Hola, Wilson. La IA de Belo te recomendó para «Legal».",74,aceptada,2026-09-03T05:05:03.729Z,2026-09-03T05:05:03.729Z
+pro_003,nod_003,usr_009,400,"Hola, Sara. Te escribo por «Diseño UX», ¿lo tomas?",,aceptada,2026-09-08T05:05:03.729Z,2026-09-08T05:05:03.729Z
+pro_004,nod_007,usr_062,220,"Hola, Brayan. La IA de Belo te recomendó para «Tutor de conversación».",91,aceptada,2026-10-04T05:05:03.729Z,2026-10-04T05:05:03.729Z
+pro_005,nod_018,usr_062,160,"Hola, Brayan. La IA de Belo te recomendó para «Traducción oficial de diplomas».",80,aceptada,2026-11-08T05:05:03.729Z,2026-11-08T05:05:03.729Z
+pro_006,nod_020,usr_002,330,"Hola, Laura. La IA de Belo te recomendó para «Fotografía y video».",92,aceptada,2026-09-03T05:05:03.729Z,2026-09-03T05:05:03.729Z
+pro_007,nod_021,usr_037,430,Te propongo «Decoración».,56,rechazada,2026-09-08T05:05:03.729Z,2026-09-08T05:05:03.729Z
+pro_008,nod_021,usr_059,430,"Hola, Adriana. Te escribo por «Decoración», ¿lo tomas?",,aceptada,2026-09-08T05:05:03.729Z,2026-09-08T05:05:03.729Z
+pro_009,nod_025,usr_033,150,"Hola, Lina. La IA de Belo te recomendó para «Tutor de refuerzo».",88,aceptada,2026-08-08T05:05:03.729Z,2026-08-08T05:05:03.729Z
+pro_010,nod_032,usr_002,240,"Hola, Laura. La IA de Belo te recomendó para «Fotos de producto».",91,aceptada,2026-08-08T05:05:03.729Z,2026-08-08T05:05:03.729Z
+pro_011,nod_034,usr_012,350,"Hola, Sebastián. Te propongo «Contabilidad del primer trimestre» por US$ 350.",84,enviada,2026-08-18T05:05:03.729Z,
+pro_012,nod_037,usr_011,270,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-02-08T05:05:03.729Z,2026-02-08T05:05:03.729Z
+pro_013,nod_039,usr_060,230,"Hola, Kevin. La IA de Belo te recomendó para «Estudio de títulos».",85,aceptada,2026-07-29T05:05:03.729Z,2026-07-29T05:05:03.729Z
+pro_014,nod_040,usr_058,880,"Hola, Mauricio. Te propongo «Remodelación» por US$ 880.",85,enviada,2026-08-03T05:05:03.729Z,
+pro_015,nod_040,usr_023,880,"Hola, Luisa. Te propongo «Remodelación» por US$ 880.",75,enviada,2026-08-03T05:05:03.729Z,
+pro_016,nod_042,usr_061,320,"Hola, Sofía. Te escribo por «Escrituración», ¿lo tomas?",,aceptada,2026-08-13T05:05:03.729Z,2026-08-13T05:05:03.729Z
+pro_017,nod_043,usr_018,1260,"Hola, Tomás. Te propongo «Salón y comida» por US$ 1260.",90,enviada,2026-09-29T05:05:03.729Z,
+pro_018,nod_043,usr_032,1260,"Hola, Óscar. Te propongo «Salón y comida» por US$ 1260.",86,enviada,2026-09-29T05:05:03.729Z,
+pro_019,nod_044,usr_037,410,"Hola, Ana. La IA de Belo te recomendó para «Decoración».",77,aceptada,2026-10-04T05:05:03.729Z,2026-10-04T05:05:03.729Z
+pro_020,nod_050,usr_059,210,Te propongo «Acompañamiento y transporte».,67,rechazada,2026-11-03T05:05:03.729Z,2026-11-03T05:05:03.729Z
+pro_021,nod_050,usr_011,210,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-11-03T05:05:03.729Z,2026-11-03T05:05:03.729Z
+pro_022,nod_052,usr_059,1890,"Hola, Adriana. Te propongo «Salón y comida» por US$ 1890.",88,enviada,2026-03-01T05:05:03.729Z,
+pro_023,nod_057,usr_033,430,"Hola, Lina. La IA de Belo te recomendó para «Tutor de refuerzo».",91,aceptada,2026-05-09T05:05:03.729Z,2026-05-09T05:05:03.729Z
+pro_024,nod_058,usr_062,110,"Hola, Brayan. La IA de Belo te recomendó para «Traducción oficial de diplomas».",79,aceptada,2026-05-14T05:05:03.729Z,2026-05-14T05:05:03.729Z
+pro_025,nod_060,usr_011,200,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-07-04T05:05:03.729Z,2026-07-04T05:05:03.729Z
+pro_026,nod_062,usr_033,170,"Hola, Lina. Te escribo por «Tutor de refuerzo», ¿lo tomas?",,aceptada,2026-05-04T05:05:03.729Z,2026-05-04T05:05:03.729Z
+pro_027,nod_064,usr_022,420,"Hola, Esteban. La IA de Belo te recomendó para «Computador para estudiar».",94,aceptada,2026-05-14T05:05:03.729Z,2026-05-14T05:05:03.729Z
+pro_028,nod_065,usr_063,310,"Hola, Claudia. La IA de Belo te recomendó para «Estudio de títulos».",89,aceptada,2026-09-29T05:05:03.729Z,2026-09-29T05:05:03.729Z
+pro_029,nod_069,usr_059,250,"Hola, Adriana. La IA de Belo te recomendó para «Acompañamiento y transporte».",87,aceptada,2026-03-06T05:05:03.729Z,2026-03-06T05:05:03.729Z
+pro_030,nod_073,usr_031,240,Te propongo «Fotos de producto».,63,rechazada,2026-10-14T05:05:03.729Z,2026-10-14T05:05:03.729Z
+pro_031,nod_073,usr_022,240,"Hola, Esteban. Te escribo por «Fotos de producto», ¿lo tomas?",,aceptada,2026-10-14T05:05:03.729Z,2026-10-14T05:05:03.729Z
+pro_032,nod_074,usr_032,760,Te propongo «Primer inventario».,67,rechazada,2026-10-19T05:05:03.729Z,2026-10-19T05:05:03.729Z
+pro_033,nod_074,usr_022,760,"Hola, Esteban. Te escribo por «Primer inventario», ¿lo tomas?",,aceptada,2026-10-19T05:05:03.729Z,2026-10-19T05:05:03.729Z
+pro_034,nod_079,usr_042,820,"Hola, Hernán. Te escribo por «Página web o tienda online», ¿lo tomas?",,aceptada,2026-07-04T05:05:03.729Z,2026-07-04T05:05:03.729Z
+pro_035,nod_082,usr_029,180,"Hola, Gabriela. La IA de Belo te recomendó para «Contabilidad del primer trimestre».",76,aceptada,2026-07-19T05:05:03.729Z,2026-07-19T05:05:03.729Z
+pro_036,nod_089,usr_064,100,Te propongo «Traducción de documentos para la visa».,58,rechazada,2026-02-08T05:05:03.729Z,2026-02-08T05:05:03.729Z
+pro_037,nod_089,usr_016,100,"Hola, David. Te escribo por «Traducción de documentos para la visa», ¿lo tomas?",,aceptada,2026-02-08T05:05:03.729Z,2026-02-08T05:05:03.729Z
+pro_038,nod_091,usr_011,1680,"Hola, Mariana. Te escribo por «Salón y comida», ¿lo tomas?",,aceptada,2026-08-29T05:05:03.729Z,2026-08-29T05:05:03.729Z
+pro_039,nod_092,usr_002,620,"Hola, Laura. La IA de Belo te recomendó para «Fotografía y video».",91,aceptada,2026-09-03T05:05:03.729Z,2026-09-03T05:05:03.729Z
+pro_040,nod_093,usr_059,290,"Hola, Adriana. La IA de Belo te recomendó para «Decoración».",86,aceptada,2026-09-08T05:05:03.729Z,2026-09-08T05:05:03.729Z
+pro_041,nod_096,usr_033,340,"Hola, Lina. Te escribo por «Tutor de refuerzo», ¿lo tomas?",,aceptada,2026-04-03T05:05:03.729Z,2026-04-03T05:05:03.729Z
+pro_042,nod_097,usr_016,220,Te propongo «Traducción oficial de diplomas».,62,rechazada,2026-04-08T05:05:03.729Z,2026-04-08T05:05:03.729Z
+pro_043,nod_097,usr_030,220,"Hola, Julián. La IA de Belo te recomendó para «Traducción oficial de diplomas».",75,aceptada,2026-04-08T05:05:03.729Z,2026-04-08T05:05:03.729Z
+pro_044,nod_100,usr_031,260,"Hola, Verónica. Te escribo por «Identidad de marca», ¿lo tomas?",,aceptada,2026-04-03T05:05:03.729Z,2026-04-03T05:05:03.729Z
+pro_045,nod_106,usr_002,310,"Hola, Laura. Te escribo por «Identidad de marca», ¿lo tomas?",,aceptada,2026-05-04T05:05:03.729Z,2026-05-04T05:05:03.729Z
+pro_046,nod_107,usr_015,280,"Hola, Natalia. Te escribo por «Fotos de producto», ¿lo tomas?",,aceptada,2026-05-09T05:05:03.729Z,2026-05-09T05:05:03.729Z
+pro_047,nod_108,usr_025,320,"Hola, Diana. Te propongo «Campaña de lanzamiento» por US$ 320.",84,enviada,2026-05-14T05:05:03.729Z,
+pro_048,nod_108,usr_009,320,"Hola, Sara. Te propongo «Campaña de lanzamiento» por US$ 320.",94,enviada,2026-05-14T05:05:03.729Z,
+pro_049,nod_113,usr_062,390,"Hola, Brayan. La IA de Belo te recomendó para «Tutor de refuerzo».",76,aceptada,2026-09-08T05:05:03.729Z,2026-09-08T05:05:03.729Z
+pro_050,nod_114,usr_065,130,Te propongo «Traducción oficial de diplomas».,69,rechazada,2026-09-13T05:05:03.729Z,2026-09-13T05:05:03.729Z
+pro_051,nod_114,usr_043,130,"Hola, Paola. La IA de Belo te recomendó para «Traducción oficial de diplomas».",86,aceptada,2026-09-13T05:05:03.729Z,2026-09-13T05:05:03.729Z
+pro_052,nod_117,usr_061,150,"Hola, Sofía. La IA de Belo te recomendó para «Traducción de documentos para la visa».",94,aceptada,2026-11-03T05:05:03.729Z,2026-11-03T05:05:03.729Z
+pro_053,nod_119,usr_037,130,"Hola, Ana. La IA de Belo te recomendó para «Acompañamiento y transporte».",95,aceptada,2026-02-03T05:05:03.729Z,2026-02-03T05:05:03.729Z
+pro_054,nod_124,usr_022,1190,"Hola, Esteban. Te propongo «Salón y comida» por US$ 1190.",90,enviada,2026-03-29T05:05:03.729Z,
+pro_055,nod_124,usr_037,1190,"Hola, Ana. Te propongo «Salón y comida» por US$ 1190.",77,enviada,2026-03-29T05:05:03.729Z,
+pro_056,nod_125,usr_026,460,"Hola, Miguel. Te escribo por «Fotografía y video», ¿lo tomas?",,aceptada,2026-04-03T05:05:03.729Z,2026-04-03T05:05:03.729Z
+pro_057,nod_126,usr_037,190,"Hola, Ana. La IA de Belo te recomendó para «Decoración».",90,aceptada,2026-04-08T05:05:03.729Z,2026-04-08T05:05:03.729Z
+pro_058,nod_130,usr_026,280,"Hola, Miguel. Te escribo por «Fotos de producto», ¿lo tomas?",,aceptada,2026-03-11T05:05:03.729Z,2026-03-11T05:05:03.729Z
+pro_059,nod_132,usr_009,500,"Hola, Sara. Te propongo «Campaña de lanzamiento» por US$ 500.",76,enviada,2026-03-21T05:05:03.729Z,
+pro_060,nod_132,usr_028,500,"Hola, Simón. Te propongo «Campaña de lanzamiento» por US$ 500.",84,enviada,2026-03-21T05:05:03.729Z,
+pro_061,nod_133,usr_029,220,Te propongo «Contabilidad del primer trimestre».,62,rechazada,2026-03-26T05:05:03.729Z,2026-03-26T05:05:03.729Z
+pro_062,nod_133,usr_019,220,"Hola, Manuela. La IA de Belo te recomendó para «Contabilidad del primer trimestre».",83,aceptada,2026-03-26T05:05:03.729Z,2026-03-26T05:05:03.729Z
+pro_063,nod_135,usr_002,650,"Hola, Laura. Te propongo «Fotografía y video» por US$ 650.",83,enviada,2026-10-04T05:05:03.729Z,
+pro_064,nod_135,usr_030,650,"Hola, Julián. Te propongo «Fotografía y video» por US$ 650.",75,enviada,2026-10-04T05:05:03.729Z,
+pro_065,nod_140,usr_059,270,"Hola, Adriana. La IA de Belo te recomendó para «Acompañamiento y transporte».",78,aceptada,2026-04-08T05:05:03.729Z,2026-04-08T05:05:03.729Z
+pro_066,nod_142,usr_009,270,"Hola, Sara. Te propongo «Identidad de marca» por US$ 270.",72,enviada,2026-08-03T05:05:03.729Z,
+pro_067,nod_142,usr_010,270,"Hola, Felipe. Te propongo «Identidad de marca» por US$ 270.",71,enviada,2026-08-03T05:05:03.729Z,
+pro_068,nod_143,usr_006,770,Te propongo «Página web o tienda online».,59,rechazada,2026-08-08T05:05:03.729Z,2026-08-08T05:05:03.729Z
+pro_069,nod_143,usr_004,770,"Hola, Santiago. Te escribo por «Página web o tienda online», ¿lo tomas?",,aceptada,2026-08-08T05:05:03.729Z,2026-08-08T05:05:03.729Z
+pro_070,nod_150,usr_036,380,Te propongo «Identidad de marca».,66,rechazada,2026-06-03T05:05:03.729Z,2026-06-03T05:05:03.729Z
+pro_071,nod_150,usr_002,380,"Hola, Laura. Te escribo por «Identidad de marca», ¿lo tomas?",,aceptada,2026-06-03T05:05:03.729Z,2026-06-03T05:05:03.729Z
+pro_072,nod_152,usr_063,180,Te propongo «Contabilidad del primer trimestre».,57,rechazada,2026-06-13T05:05:03.729Z,2026-06-13T05:05:03.729Z
+pro_073,nod_152,usr_017,180,"Hola, Paula. Te escribo por «Contabilidad del primer trimestre», ¿lo tomas?",,aceptada,2026-06-13T05:05:03.729Z,2026-06-13T05:05:03.729Z
+pro_074,nod_156,usr_016,100,"Hola, David. La IA de Belo te recomendó para «Traducción oficial de diplomas».",92,aceptada,2026-02-08T05:05:03.729Z,2026-02-08T05:05:03.729Z
+pro_075,nod_157,usr_037,930,"Hola, Ana. Te propongo «Salón y comida» por US$ 930.",82,enviada,2026-06-29T05:05:03.729Z,
+pro_076,nod_158,usr_031,380,Te propongo «Fotografía y video».,57,rechazada,2026-07-04T05:05:03.729Z,2026-07-04T05:05:03.729Z
+pro_077,nod_158,usr_022,380,"Hola, Esteban. La IA de Belo te recomendó para «Fotografía y video».",78,aceptada,2026-07-04T05:05:03.729Z,2026-07-04T05:05:03.729Z
+pro_078,nod_159,usr_011,210,"Hola, Mariana. La IA de Belo te recomendó para «Decoración».",91,aceptada,2026-07-09T05:05:03.729Z,2026-07-09T05:05:03.729Z
+pro_079,nod_163,usr_033,370,"Hola, Lina. La IA de Belo te recomendó para «Tutor de refuerzo».",73,aceptada,2026-08-08T05:05:03.729Z,2026-08-08T05:05:03.729Z
+pro_080,nod_164,usr_034,210,"Hola, Iván. La IA de Belo te recomendó para «Traducción oficial de diplomas».",85,aceptada,2026-08-13T05:05:03.729Z,2026-08-13T05:05:03.729Z
+pro_081,nod_168,usr_030,190,Te propongo «Traducción de documentos para la visa».,60,rechazada,2026-06-08T05:05:03.729Z,2026-06-08T05:05:03.729Z
+pro_082,nod_168,usr_041,190,"Hola, Ximena. La IA de Belo te recomendó para «Traducción de documentos para la visa».",74,aceptada,2026-06-08T05:05:03.729Z,2026-06-08T05:05:03.729Z
+pro_083,nod_173,usr_037,880,"Hola, Ana. La IA de Belo te recomendó para «Muebles».",80,aceptada,2026-03-16T05:05:03.729Z,2026-03-16T05:05:03.729Z
+pro_084,nod_174,usr_008,330,"Hola, Andrés. La IA de Belo te recomendó para «Escrituración».",75,aceptada,2026-03-21T05:05:03.729Z,2026-03-21T05:05:03.729Z
+pro_085,nod_175,usr_011,1090,"Hola, Mariana. La IA de Belo te recomendó para «Salón y comida».",82,aceptada,2026-10-29T05:05:03.729Z,2026-10-29T05:05:03.729Z
+pro_086,nod_177,usr_032,150,Te propongo «Decoración».,56,rechazada,2026-11-08T05:05:03.729Z,2026-11-08T05:05:03.729Z
+pro_087,nod_177,usr_037,150,"Hola, Ana. La IA de Belo te recomendó para «Decoración».",79,aceptada,2026-11-08T05:05:03.729Z,2026-11-08T05:05:03.729Z
+pro_088,nod_181,usr_027,170,"Hola, Catalina. La IA de Belo te recomendó para «Traducción de documentos para la visa».",96,aceptada,2026-05-09T05:05:03.729Z,2026-05-09T05:05:03.729Z
+pro_089,nod_184,usr_011,160,"Hola, Mariana. Te escribo por «Acompañamiento y transporte», ¿lo tomas?",,aceptada,2026-02-03T05:05:03.729Z,2026-02-03T05:05:03.729Z
+pro_090,nod_189,usr_018,560,Te propongo «Computador para estudiar».,72,rechazada,2026-02-13T05:05:03.729Z,2026-02-13T05:05:03.729Z
+pro_091,nod_189,usr_022,560,"Hola, Esteban. La IA de Belo te recomendó para «Computador para estudiar».",79,aceptada,2026-02-13T05:05:03.729Z,2026-02-13T05:05:03.729Z
+pro_092,nod_190,usr_011,840,"Hola, Mariana. Te escribo por «Salón y comida», ¿lo tomas?",,aceptada,2026-06-29T05:05:03.729Z,2026-06-29T05:05:03.729Z
+pro_093,nod_195,usr_009,540,"Hola, Sara. La IA de Belo te recomendó para «Identidad de marca».",89,aceptada,2026-10-04T05:05:03.729Z,2026-10-04T05:05:03.729Z
+pro_094,nod_197,usr_009,390,"Hola, Sara. La IA de Belo te recomendó para «Campaña de lanzamiento».",92,aceptada,2026-10-14T05:05:03.729Z,2026-10-14T05:05:03.729Z
+pro_095,nod_198,usr_012,190,Te propongo «Contabilidad del primer trimestre».,70,rechazada,2026-10-19T05:05:03.729Z,2026-10-19T05:05:03.729Z
+pro_096,nod_198,usr_020,190,"Hola, Alejandro. La IA de Belo te recomendó para «Contabilidad del primer trimestre».",83,aceptada,2026-10-19T05:05:03.729Z,2026-10-19T05:05:03.729Z
+pro_097,nod_200,usr_037,1120,Te propongo «Salón y comida».,75,rechazada,2026-04-29T05:05:03.729Z,2026-04-29T05:05:03.729Z
+pro_098,nod_200,usr_011,1120,"Hola, Mariana. La IA de Belo te recomendó para «Salón y comida».",87,aceptada,2026-04-29T05:05:03.729Z,2026-04-29T05:05:03.729Z
+pro_099,nod_201,usr_002,270,Te propongo «Fotografía y video».,76,rechazada,2026-05-04T05:05:03.729Z,2026-05-04T05:05:03.729Z
+pro_100,nod_201,usr_015,270,"Hola, Natalia. La IA de Belo te recomendó para «Fotografía y video».",86,aceptada,2026-05-04T05:05:03.729Z,2026-05-04T05:05:03.729Z
+pro_101,nod_202,usr_059,160,"Hola, Adriana. La IA de Belo te recomendó para «Decoración».",82,aceptada,2026-05-09T05:05:03.729Z,2026-05-09T05:05:03.729Z

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { api, type DetalleCajita, type Plazo } from "../api";
 import { Aviso } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
+import { Recorrido } from "../componentes/Recorrido";
 import { NOMBRE_HABILIDAD, PLANTILLAS_INTENCION, PLAZOS_INTENCION, usd } from "../util";
 
 interface NodoBorrador {
@@ -90,6 +91,7 @@ export function NuevaCajita() {
 
   return (
     <div className="asistente">
+      <Recorrido paso={2} />
       <div className="cabecera-pagina">
         <span className="etiqueta">Paso {paso} de 3 · {paso === 1 ? "El propósito" : paso === 2 ? "Tu red de nodos" : "Confirmar"}</span>
         <h1>{paso === 1 ? "Crea tu cajita con intención" : paso === 2 ? "Arma tu red de nodos" : "Revisa y crea tu cajita"}</h1>

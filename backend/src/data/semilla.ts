@@ -243,11 +243,11 @@ export function generarDatos(semilla = 2026, hoy = new Date()): BaseDatos {
   };
 
   // Personas de la historia principal (ids fijos: usr_001 a usr_007).
-  const ana = crearUsuario("Ana Rodríguez", "ahorrador", "co", "Bogotá", [], {
+  const ana = crearUsuario("Ana Rodríguez", "ahorrador", "es", "Madrid", [], {
     verificado: true,
     saldoUsd: 1240,
     ingresoMensualUsd: 1450,
-    bio: "Migrante venezolana en Bogotá. Trabaja remoto como asistente virtual, cobra en dólares en Belo y quiere lanzar su tienda online de café y arepas.",
+    bio: "Migrante colombiana en España. Cobra en dólares digitales con Belo y quiere lanzar una app de entregas en Colombia.",
     fechaAlta: iso(sumarMeses(hoy, -14)),
   });
   const laura = crearUsuario("Laura Gómez", "freelancer", "co", "Medellín", ["diseno_marca", "fotografia"], {
@@ -301,7 +301,8 @@ export function generarDatos(semilla = 2026, hoy = new Date()): BaseDatos {
     }
   };
   conectar(ana, laura, "proyecto", 3);
-  conectar(ana, santiago, "agenda", 2);
+  conectar(ana, daniela, "proyecto", 2);
+  conectar(ana, santiago, "agenda", 1);
   conectar(ana, mateo, "proyecto", 2);
   conectar(laura, daniela, "proyecto", 3);
   const esDev = (u: Usuario) => u.habilidades.some((h) => h === "desarrollo_app" || h === "desarrollo_web");
@@ -477,49 +478,39 @@ export function generarDatos(semilla = 2026, hoy = new Date()): BaseDatos {
     return c;
   };
 
+  // «Mi app de entregas»: el ejemplo de Ana del documento (meta US$ 3.000 a 9 meses, aporte de US$ 330).
   const tienda = crearCajita(ana, {
-    titulo: "Lanzar mi tienda online de café y arepas",
+    titulo: "Mi app de entregas",
     categoria: "emprendimiento",
-    descripcion: "Vender café de origen colombiano y arepas congeladas por una app propia, con domicilios en Bogotá.",
-    metaUsd: 3200,
-    fechaInicio: iso(sumarMeses(hoy, -4)),
-    fechaObjetivo: iso(sumarMeses(hoy, 8)),
-    aporte: { montoUsd: 150, frecuencia: "quincenal", proximaFecha: iso(sumarDias(hoy, 3)), activo: true },
-    depositadoUsd: 1860,
+    descripcion: "Lanzar una app de entregas en Colombia: marca, empresa constituida, diseño, desarrollo y capital para el primer mes.",
+    metaUsd: 3000,
+    fechaInicio: iso(sumarMeses(hoy, -3)),
+    fechaObjetivo: iso(sumarMeses(hoy, 6)),
+    aporte: { montoUsd: 330, frecuencia: "mensual", proximaFecha: iso(sumarDias(hoy, 3)), activo: true },
+    depositadoUsd: 1850,
     color: "#5B3DF5",
   });
-  const especiales: (Partial<Nodo> & Pick<Nodo, "titulo" | "tipo" | "montoUsd" | "estado"> & { textos: string[] })[] = [
-    { titulo: "Registro de la empresa", tipo: "hito", montoUsd: 0, estado: "cumplido", icono: "documento", condicion: "Certificado de la Cámara de Comercio cargado", textos: ["Formulario diligenciado", "Certificado descargado"] },
-    { titulo: "Diseño de marca", tipo: "servicio", habilidad: "diseno_marca", montoUsd: 350, estado: "liberado", beneficiarioId: laura.id, condicion: "Logo, paleta y manual de marca aprobados", textos: ["Tres propuestas de logo", "Manual de marca en PDF", "Archivos editables"] },
-    { titulo: "Desarrollo de la app", tipo: "servicio", habilidad: "desarrollo_app", montoUsd: 1200, estado: "por_vincular", condicion: "App publicada en la tienda con pedidos, pagos de prueba y panel de inventario", descripcion: "App de pedidos para Android y iPhone, con catálogo, carrito, pagos de prueba y panel para el inventario.", textos: ["Prototipo aprobado", "App publicada en la tienda", "Pagos de prueba funcionando", "Entrega del código fuente"] },
-    { titulo: "Fotografía de producto", tipo: "servicio", habilidad: "fotografia", montoUsd: 280, estado: "fondeado", beneficiarioId: mateo.id, condicion: "30 fotos editadas en alta resolución", textos: ["Sesión realizada", "Fotos editadas entregadas"] },
-    { titulo: "Primer inventario", tipo: "compra", habilidad: "logistica", montoUsd: 600, estado: "por_vincular", condicion: "Mercancía recibida con factura", textos: ["Cotización aprobada", "Mercancía recibida", "Factura cargada"] },
-    { titulo: "Campaña de lanzamiento", tipo: "servicio", habilidad: "marketing_digital", montoUsd: 450, estado: "invitacion_enviada", condicion: "Campaña activa con reporte de la primera semana", textos: ["Plan de contenidos aprobado", "Campaña publicada", "Reporte de resultados"] },
-    { titulo: "Fondo de emergencia", tipo: "ahorro", montoUsd: 320, estado: "pendiente", icono: "alcancia", condicion: "Monto reservado en la cajita", textos: [] },
+  const disenadorUx = proveedores.find((u) => u.habilidades.includes("diseno_marca") && u.id !== laura.id && u.verificado) ?? laura;
+  const especiales: (Partial<Nodo> & Pick<Nodo, "titulo" | "tipo" | "montoUsd" | "estado"> & { textos: string[]; mes: number })[] = [
+    { titulo: "Marca e identidad", tipo: "servicio", habilidad: "diseno_marca", montoUsd: 250, estado: "liberado", beneficiarioId: laura.id, icono: "diseno", color: "#E0679A", condicion: "Logo y manual de marca entregados", textos: ["Tres propuestas de logo", "Manual de marca en PDF"], mes: 1 },
+    { titulo: "Legal", tipo: "servicio", habilidad: "legal", montoUsd: 350, estado: "liberado", icono: "documento", color: "#0891B2", condicion: "Empresa constituida", textos: ["Documentos radicados", "Certificado de existencia"], mes: 2 },
+    { titulo: "Diseño UX", tipo: "servicio", habilidad: "diseno_marca", montoUsd: 400, estado: "liberado", beneficiarioId: disenadorUx.id, icono: "diseno", color: "#7C3AED", condicion: "Prototipo aprobado", textos: ["Flujos principales", "Prototipo navegable"], mes: 3 },
+    { titulo: "Desarrollo de la app", tipo: "servicio", habilidad: "desarrollo_app", montoUsd: 1200, estado: "por_vincular", icono: "codigo", color: "#5B3DF5", condicion: "App v1 publicada y aprobada por Ana", descripcion: "App de entregas para Android y iPhone: pedidos, seguimiento del repartidor, pagos de prueba y panel de administración.", textos: ["App publicada en la tienda", "Pedidos de prueba", "Panel de administración"], mes: 6 },
+    { titulo: "Capital de trabajo", tipo: "ahorro", montoUsd: 800, estado: "pendiente", icono: "alcancia", color: "#0F9F74", condicion: "Primer mes de operación cubierto", textos: [], mes: 9 },
   ];
-  const nodosTienda = especiales.map(({ textos, ...d }, i) => {
+  const nodosTienda = especiales.map(({ textos, mes, ...d }, i) => {
     const n = crearNodo(tienda, d, i, especiales.length);
+    n.fechaLimite = iso(sumarMeses(new Date(tienda.fechaInicio), mes));
     marcarChecklist(n, textos);
     return n;
   });
-  nodosTienda[2].dependeDe = [nodosTienda[1].id];
-  nodosTienda[4].dependeDe = [nodosTienda[0].id];
-  nodosTienda[5].dependeDe = [nodosTienda[2].id, nodosTienda[3].id];
-  for (const n of nodosTienda) {
-    const origen: OrigenVinculo = n.id === nodosTienda[3].id ? "ia" : "contacto";
-    if (n.estado !== "invitacion_enviada") vincular(n, tienda, ana, origen);
+  nodosTienda[3].dependeDe = [nodosTienda[2].id];
+  nodosTienda.forEach((n, i) => {
+    const origen: OrigenVinculo = i === 1 ? "ia" : "contacto";
+    vincular(n, tienda, ana, origen);
     const lib = armarHistorial(n, ana);
     if (lib) liberados.push({ nodo: n, dueno: ana, fecha: lib });
-  }
-  // La invitación de la campaña es la que se muestra en la demo.
-  crearInvitacion(
-    {
-      invitadorId: ana.id, cajitaId: tienda.id, nodoId: nodosTienda[5].id, nombre: "Valeria Patiño",
-      telefono: "+57 315 000 0000", oficio: "marketing_digital", tono: "cercano", estado: "abierta",
-      creadaEn: iso(sumarDias(hoy, -2)),
-    },
-    nodosTienda[5],
-  );
+  });
   externo = 1;
 
   const ingles = crearCajita(ana, {

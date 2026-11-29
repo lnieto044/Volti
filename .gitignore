@@ -9,3 +9,5 @@ backend/data/db.json
 
 # Vercel
 .vercel
+.vercel
+.env*

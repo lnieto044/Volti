@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type AccionNodo, type DetalleCajita, type DetalleNodo } from "../api";
 import { Avatar, Aviso, Cargando, Cifra, Estado } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
+import { Recorrido, pasoDeNodo } from "../componentes/Recorrido";
 import { useSesion } from "../sesion";
 import { COMISION_PCT, NOMBRE_HABILIDAD, TIPO_NODO, fecha, fechaHora, requiereBeneficiario, usd, useApi } from "../util";
 
@@ -76,6 +77,7 @@ export function Nodo() {
 
   return (
     <>
+      {conPago && <Recorrido paso={pasoDeNodo(nodo.estado)} cajitaId={cajita.id} nodoId={nodo.id} />}
       <div className="migas">
         <Link to="/cajitas">Mis cajitas</Link> / <Link to={`/cajitas/${cajita.id}`}>{cajita.titulo}</Link> / {nodo.titulo}
       </div>

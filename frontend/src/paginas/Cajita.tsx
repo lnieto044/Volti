@@ -6,6 +6,7 @@ import { AporteFormulario } from "../componentes/Formularios";
 import { Icono } from "../componentes/Icono";
 import { NodoFormulario } from "../componentes/NodoFormulario";
 import { RedNodos } from "../componentes/RedNodos";
+import { Recorrido } from "../componentes/Recorrido";
 import { useSesion } from "../sesion";
 import { CATEGORIA, ESTADO, NOMBRE_HABILIDAD, PLAZO, TIPO_NODO, aporteMensualTexto, fecha, requiereBeneficiario, usd, useApi } from "../util";
 
@@ -50,6 +51,7 @@ export function Cajita() {
 
   return (
     <>
+      <Recorrido paso={3} cajitaId={c.id} nodoId={nodos.find((n) => ["por_vincular", "propuesta_enviada", "invitacion_enviada"].includes(n.estado))?.id} />
       <div className="migas"><Link to="/cajitas">Mis cajitas</Link> / {c.titulo}</div>
       <div className="cabecera-pagina fila-entre">
         <div>

@@ -4,6 +4,7 @@ import { api, type DetalleNodo, type Habilidad, type Invitacion, type Propuesta,
 import { Avatar, Aviso, Cargando, Modal } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { RedCandidatos } from "../componentes/RedCandidatos";
+import { Recorrido } from "../componentes/Recorrido";
 import { NOMBRE_HABILIDAD, fecha, usd, useApi } from "../util";
 
 /** Respuesta lista para la duda más común de quien recibe la invitación (vista 14). */
@@ -75,6 +76,7 @@ export function Vincular() {
 
   return (
     <>
+      <Recorrido paso={4} cajitaId={cajita.id} nodoId={nodo.id} />
       <div className="migas">
         <Link to={`/cajitas/${cajita.id}`}>{cajita.titulo}</Link> / <Link to={`/nodos/${nodo.id}`}>{nodo.titulo}</Link> / Vincular
       </div>

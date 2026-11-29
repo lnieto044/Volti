@@ -52,17 +52,17 @@ describe("IA de Belo (motor de puntaje)", () => {
   const nodoApp = db.nodos.find((n) => n.titulo === "Desarrollo de la app")!;
   const recs = motorPuntaje.recomendar({ nodo: nodoApp, duenoId: ana.id, usuarios: db.usuarios, contactos: db.contactos });
 
-  it("recomienda primero a un desarrollador de la red directa de Ana", () => {
-    expect(recs[0].usuario.nombre).toBe("Santiago Herrera");
+  it("como en el documento, propone a Daniela, de la red de Ana, con 94 % de afinidad", () => {
+    expect(recs[0].usuario.nombre).toBe("Daniela Ríos");
+    expect(recs[0].puntaje).toBe(94);
     expect(recs[0].relacion).toBe("directo");
     expect(recs[0].usuario.habilidades).toContain("desarrollo_app");
   });
 
   it("explica las recomendaciones de segundo grado con el contacto en común", () => {
-    const daniela = recs.find((r) => r.usuario.nombre === "Daniela Ríos")!;
-    expect(daniela.relacion).toBe("segundo_grado");
-    expect(daniela.conector).toBe("Laura Gómez");
-    expect(daniela.razones.join(" ")).toContain("Laura Gómez");
+    const segundo = recs.find((r) => r.relacion === "segundo_grado")!;
+    expect(segundo.conector).toBeTruthy();
+    expect(segundo.razones.join(" ")).toContain(segundo.conector!);
   });
 
   it("el puntaje es la suma del desglose y nunca pasa de 100", () => {

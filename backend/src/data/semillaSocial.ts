@@ -377,6 +377,9 @@ export function generarSocial(semilla: number, hoy: Date, usuarios: Usuario[], m
       if (dias(vence, 4) <= hoy) entregar(g, porTurno[p - 1], p);
     }
   }
+  // Vista 10: a Ana le llega el cobro de Atlas Studio (España) en su cuenta virtual en USD.
+  mov({ usuarioId: ana.id, tipo: "ingreso", montoUsd: 1200, fecha: iso(new Date(hoy.getTime() - 2 * 60000)), descripcion: "Cobro de Atlas Studio (España) · cuenta virtual USD" });
+
   // Movimientos de Ana en su junta (para que su historial muestre las cuotas)
   const juntaAna = grupos.find((g) => g.nombre === "Junta Emprende")!;
   for (const q of cuotas.filter((x) => x.grupoId === juntaAna.id && x.usuarioId === ana.id && x.estado === "pagada")) {

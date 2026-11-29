@@ -4,6 +4,7 @@ import { api, type Inicio, type ResumenCajita } from "../api";
 import { Aviso, Cargando, Cifra, Progreso } from "../componentes/Basicos";
 import { AporteFormulario } from "../componentes/Formularios";
 import { Icono } from "../componentes/Icono";
+import { Recorrido } from "../componentes/Recorrido";
 import { useSesion } from "../sesion";
 import { CATEGORIA, enMoneda, hace, usd, useApi } from "../util";
 
@@ -22,7 +23,7 @@ function sugerencia(cobroUsd: number, saldoUsd: number, cajitas: ResumenCajita[]
   const elegida = [...activas].sort((a, b) => a.mesesRestantes - b.mesesRestantes || b.avancePct - a.avancePct)[0];
   const pct = saldoUsd > cobroUsd * 0.6 ? 30 : 20;
   const monto = Math.max(10, Math.min(elegida.cajita.metaUsd - elegida.depositadoUsd, Math.round((cobroUsd * pct) / 100 / 10) * 10));
-  const meses = Math.max(1, Math.round(monto / Math.max(1, mensual(elegida))));
+  const meses = Math.max(1, Math.ceil(monto / Math.max(1, mensual(elegida))));
   return { cajita: elegida, pct, monto, meses };
 }
 
@@ -48,6 +49,7 @@ export function Ingreso() {
 
   return (
     <>
+      <Recorrido paso={1} cajitaId={s?.cajita.cajita.id} />
       <div className="cabecera-pagina">
         <span className="etiqueta">Cajitas con intención</span>
         <h1>Te llegó plata. ¿A dónde la diriges?</h1>
