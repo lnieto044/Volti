@@ -442,7 +442,7 @@ Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el co
 
 ## 👩‍💻 Autores
 
-- **Lizbeth Grisales Castro** - lizgricas@gmail.com - +573 008333775
+- **Lizbeth Grisales Castro** - lizgricas@gmail.com - +57 3008333775
 - **LUIS GUILLERMO NIETO** - guillermonieto.2003@gmail.com - +57 3133898638
 - **Paula Katerin Barrera Ravelo** - paubarrera2006@gmail.com - +57 3194037557
 - **Jhader**               - jhaderalvinogarcia4@gmail.com - +51 935 114 777
