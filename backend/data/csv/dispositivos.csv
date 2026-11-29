@@ -1,0 +1,122 @@
+﻿id,usuarioId,nombre,lugar,ultimoAcceso,estado
+dis_001,usr_201,iPhone 13 · app,"Arequipa, Perú",2026-11-29T00:32:31.591Z,confianza
+dis_002,usr_201,MacBook · navegador,"Arequipa, Perú",2026-11-27T00:32:31.591Z,confianza
+dis_003,usr_201,Android · navegador,"Lagos, Nigeria",2026-11-28T21:32:31.591Z,bloqueado
+dis_004,usr_001,iPhone 12 · app,"Bogotá, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_005,usr_001,Windows · navegador,"Bogotá, Colombia",2026-11-17T00:32:31.591Z,confianza
+dis_006,usr_002,iPhone 12 · app,"Medellín, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_007,usr_003,Motorola · app,"Medellín, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_008,usr_003,Windows · navegador,"Medellín, Colombia",2026-11-17T00:32:31.591Z,confianza
+dis_009,usr_004,Samsung Galaxy · app,"Medellín, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_010,usr_004,MacBook · navegador,"Medellín, Colombia",2026-11-04T00:32:31.591Z,confianza
+dis_011,usr_005,iPhone 12 · app,"Cali, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_012,usr_005,MacBook · navegador,"Cali, Colombia",2026-11-21T00:32:31.591Z,confianza
+dis_013,usr_006,iPhone 12 · app,"Bogotá, Colombia",2026-11-28T00:32:31.591Z,confianza
+dis_014,usr_007,Samsung Galaxy · app,"Lima, Perú",2026-11-23T00:32:31.591Z,confianza
+dis_015,usr_007,Windows · navegador,"Lima, Perú",2026-11-16T00:32:31.591Z,confianza
+dis_016,usr_008,Xiaomi · app,"Ciudad de México, México",2026-11-23T00:32:31.591Z,confianza
+dis_017,usr_009,Motorola · app,"Córdoba, Argentina",2026-11-23T00:32:31.591Z,confianza
+dis_018,usr_009,Windows · navegador,"Córdoba, Argentina",2026-10-30T00:32:31.591Z,confianza
+dis_019,usr_010,iPhone 12 · app,"Medellín, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_020,usr_011,Xiaomi · app,"Medellín, Colombia",2026-11-29T00:32:31.591Z,confianza
+dis_021,usr_011,Windows · navegador,"Medellín, Colombia",2026-11-08T00:32:31.591Z,confianza
+dis_022,usr_012,iPhone 14 · app,"Guadalajara, México",2026-11-23T00:32:31.591Z,confianza
+dis_023,usr_013,iPhone 14 · app,"Medellín, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_024,usr_013,Windows · navegador,"Medellín, Colombia",2026-11-03T00:32:31.591Z,confianza
+dis_025,usr_014,iPhone 14 · app,"Pereira, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_026,usr_014,MacBook · navegador,"Pereira, Colombia",2026-11-15T00:32:31.591Z,confianza
+dis_027,usr_015,iPhone 12 · app,"Bogotá, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_028,usr_015,MacBook · navegador,"Bogotá, Colombia",2026-11-20T00:32:31.591Z,confianza
+dis_029,usr_016,Motorola · app,"Guadalajara, México",2026-11-28T00:32:31.591Z,confianza
+dis_030,usr_017,iPhone 12 · app,"Cartagena, Colombia",2026-11-28T00:32:31.591Z,confianza
+dis_031,usr_018,iPhone 12 · app,"Quito, Ecuador",2026-11-29T00:32:31.591Z,confianza
+dis_032,usr_019,Xiaomi · app,"Medellín, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_033,usr_020,Samsung Galaxy · app,"Quito, Ecuador",2026-11-26T00:32:31.591Z,confianza
+dis_034,usr_020,Windows · navegador,"Quito, Ecuador",2026-11-09T00:32:31.591Z,confianza
+dis_035,usr_021,iPhone 12 · app,"Barranquilla, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_036,usr_022,iPhone 14 · app,"Pereira, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_037,usr_022,Windows · navegador,"Pereira, Colombia",2026-11-19T00:32:31.591Z,confianza
+dis_038,usr_023,Xiaomi · app,"Manizales, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_039,usr_024,Motorola · app,"Ciudad de México, México",2026-11-28T00:32:31.591Z,confianza
+dis_040,usr_025,Motorola · app,"Cartagena, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_041,usr_025,Windows · navegador,"Cartagena, Colombia",2026-11-03T00:32:31.591Z,confianza
+dis_042,usr_026,Xiaomi · app,"Barranquilla, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_043,usr_027,Motorola · app,"Medellín, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_044,usr_028,Samsung Galaxy · app,"Santa Marta, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_045,usr_028,MacBook · navegador,"Santa Marta, Colombia",2026-11-17T00:32:31.591Z,confianza
+dis_046,usr_029,iPhone 12 · app,"Barranquilla, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_047,usr_030,iPhone 14 · app,"Pereira, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_048,usr_031,Samsung Galaxy · app,"Quito, Ecuador",2026-11-25T00:32:31.591Z,confianza
+dis_049,usr_031,MacBook · navegador,"Quito, Ecuador",2026-11-03T00:32:31.591Z,confianza
+dis_050,usr_032,Xiaomi · app,"Bucaramanga, Colombia",2026-11-29T00:32:31.591Z,confianza
+dis_051,usr_033,iPhone 12 · app,"Pereira, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_052,usr_033,Windows · navegador,"Pereira, Colombia",2026-11-18T00:32:31.591Z,confianza
+dis_053,usr_034,Xiaomi · app,"Córdoba, Argentina",2026-11-23T00:32:31.591Z,confianza
+dis_054,usr_034,Windows · navegador,"Córdoba, Argentina",2026-11-03T00:32:31.591Z,confianza
+dis_055,usr_035,iPhone 12 · app,"Córdoba, Argentina",2026-11-26T00:32:31.591Z,confianza
+dis_056,usr_036,iPhone 12 · app,"Santiago, Chile",2026-11-24T00:32:31.591Z,confianza
+dis_057,usr_036,Windows · navegador,"Santiago, Chile",2026-10-31T00:32:31.591Z,confianza
+dis_058,usr_037,Xiaomi · app,"Medellín, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_059,usr_037,Windows · navegador,"Medellín, Colombia",2026-11-11T00:32:31.591Z,confianza
+dis_060,usr_038,iPhone 12 · app,"Bogotá, Colombia",2026-11-29T00:32:31.591Z,confianza
+dis_061,usr_039,iPhone 12 · app,"Cartagena, Colombia",2026-11-29T00:32:31.591Z,confianza
+dis_062,usr_040,iPhone 14 · app,"Medellín, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_063,usr_041,Xiaomi · app,"Pereira, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_064,usr_041,Windows · navegador,"Pereira, Colombia",2026-11-04T00:32:31.591Z,confianza
+dis_065,usr_042,Samsung Galaxy · app,"Lima, Perú",2026-11-26T00:32:31.591Z,confianza
+dis_066,usr_043,Xiaomi · app,"Cartagena, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_067,usr_043,MacBook · navegador,"Cartagena, Colombia",2026-11-11T00:32:31.591Z,confianza
+dis_068,usr_044,iPhone 14 · app,"Bogotá, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_069,usr_045,iPhone 14 · app,"Guadalajara, México",2026-11-26T00:32:31.591Z,confianza
+dis_070,usr_046,Xiaomi · app,"Guayaquil, Ecuador",2026-11-29T00:32:31.591Z,confianza
+dis_071,usr_047,iPhone 12 · app,"Santa Marta, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_072,usr_047,Windows · navegador,"Santa Marta, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_073,usr_048,Motorola · app,"Santa Marta, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_074,usr_049,iPhone 12 · app,"Córdoba, Argentina",2026-11-26T00:32:31.591Z,confianza
+dis_075,usr_050,iPhone 14 · app,"Barranquilla, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_076,usr_051,Motorola · app,"Quito, Ecuador",2026-11-28T00:32:31.591Z,confianza
+dis_077,usr_052,Samsung Galaxy · app,"Santiago, Chile",2026-11-29T00:32:31.591Z,confianza
+dis_078,usr_053,iPhone 14 · app,"Barranquilla, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_079,usr_054,Motorola · app,"Córdoba, Argentina",2026-11-29T00:32:31.591Z,confianza
+dis_080,usr_054,MacBook · navegador,"Córdoba, Argentina",2026-11-27T00:32:31.591Z,confianza
+dis_081,usr_055,Xiaomi · app,"Manizales, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_082,usr_055,Windows · navegador,"Manizales, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_083,usr_056,iPhone 14 · app,"Buenos Aires, Argentina",2026-11-26T00:32:31.591Z,confianza
+dis_084,usr_057,iPhone 12 · app,"Barranquilla, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_085,usr_058,iPhone 14 · app,"Cali, Colombia",2026-11-28T00:32:31.591Z,confianza
+dis_086,usr_059,Motorola · app,"Medellín, Colombia",2026-11-28T00:32:31.591Z,confianza
+dis_087,usr_060,Samsung Galaxy · app,"Barranquilla, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_088,usr_060,MacBook · navegador,"Barranquilla, Colombia",2026-11-16T00:32:31.591Z,confianza
+dis_089,usr_061,Motorola · app,"Arequipa, Perú",2026-11-24T00:32:31.591Z,confianza
+dis_090,usr_062,Samsung Galaxy · app,"Medellín, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_091,usr_063,Motorola · app,"Cali, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_092,usr_063,Windows · navegador,"Cali, Colombia",2026-11-21T00:32:31.591Z,confianza
+dis_093,usr_064,Motorola · app,"Santa Marta, Colombia",2026-11-23T00:32:31.591Z,confianza
+dis_094,usr_065,Motorola · app,"Pereira, Colombia",2026-11-29T00:32:31.591Z,confianza
+dis_095,usr_066,iPhone 14 · app,"Santa Marta, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_096,usr_066,Windows · navegador,"Santa Marta, Colombia",2026-11-12T00:32:31.591Z,confianza
+dis_097,usr_202,Motorola · app,"Lima, Perú",2026-11-27T00:32:31.591Z,confianza
+dis_098,usr_203,Xiaomi · app,"La Paz, Bolivia",2026-11-24T00:32:31.591Z,confianza
+dis_099,usr_204,Samsung Galaxy · app,"Santiago, Chile",2026-11-26T00:32:31.591Z,confianza
+dis_100,usr_205,iPhone 14 · app,"Cusco, Perú",2026-11-29T00:32:31.591Z,confianza
+dis_101,usr_206,Samsung Galaxy · app,"Barranquilla, Colombia",2026-11-25T00:32:31.591Z,confianza
+dis_102,usr_206,MacBook · navegador,"Barranquilla, Colombia",2026-11-12T00:32:31.591Z,confianza
+dis_103,usr_207,iPhone 14 · app,"Guadalajara, México",2026-11-24T00:32:31.591Z,confianza
+dis_104,usr_207,MacBook · navegador,"Guadalajara, México",2026-11-20T00:32:31.591Z,confianza
+dis_105,usr_208,Samsung Galaxy · app,"Córdoba, Argentina",2026-11-29T00:32:31.591Z,confianza
+dis_106,usr_208,MacBook · navegador,"Córdoba, Argentina",2026-11-03T00:32:31.591Z,confianza
+dis_107,usr_209,Xiaomi · app,"Madrid, España",2026-11-25T00:32:31.591Z,confianza
+dis_108,usr_209,MacBook · navegador,"Madrid, España",2026-11-05T00:32:31.591Z,confianza
+dis_109,usr_210,Samsung Galaxy · app,"Santiago, Chile",2026-11-28T00:32:31.591Z,confianza
+dis_110,usr_210,MacBook · navegador,"Santiago, Chile",2026-10-31T00:32:31.591Z,confianza
+dis_111,usr_211,iPhone 12 · app,"Nueva Jersey, Estados Unidos",2026-11-29T00:32:31.591Z,confianza
+dis_112,usr_212,iPhone 14 · app,"Bogotá, Colombia",2026-11-26T00:32:31.591Z,confianza
+dis_113,usr_212,MacBook · navegador,"Bogotá, Colombia",2026-11-22T00:32:31.591Z,confianza
+dis_114,usr_213,Xiaomi · app,"Medellín, Colombia",2026-11-29T00:32:31.591Z,confianza
+dis_115,usr_214,iPhone 14 · app,"Barranquilla, Colombia",2026-11-28T00:32:31.591Z,confianza
+dis_116,usr_214,MacBook · navegador,"Barranquilla, Colombia",2026-11-19T00:32:31.591Z,confianza
+dis_117,usr_215,Motorola · app,"Cali, Colombia",2026-11-28T00:32:31.591Z,confianza
+dis_118,usr_216,Motorola · app,"Bogotá, Colombia",2026-11-27T00:32:31.591Z,confianza
+dis_119,usr_216,Windows · navegador,"Bogotá, Colombia",2026-11-21T00:32:31.591Z,confianza
+dis_120,usr_217,iPhone 14 · app,"Cali, Colombia",2026-11-24T00:32:31.591Z,confianza
+dis_121,usr_218,iPhone 14 · app,"Bucaramanga, Colombia",2026-11-24T00:32:31.591Z,confianza

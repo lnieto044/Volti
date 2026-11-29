@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+
+# Secretos y datos locales
+.env
+backend/.env
+backend/data/db.json

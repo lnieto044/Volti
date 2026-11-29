@@ -1,0 +1,148 @@
+﻿id,poolId,usuarioId,rol,porcentaje,coordinacionPct,llaveBreB,aceptado
+int_001,pol_001,usr_004,Desarrollo,45,0,@santiagoh,true
+int_002,pol_001,usr_002,Diseño (líder),35,5,@laurag,true
+int_003,pol_001,usr_003,Contenido,20,0,@mateor,true
+int_004,pol_002,usr_033,Contenido (líder),37,3,@linar,true
+int_005,pol_002,usr_011,Desarrollo,31,0,@marianad,true
+int_006,pol_002,usr_013,Marketing,32,0,@isabellaq,true
+int_007,pol_003,usr_011,Desarrollo (líder),66,3,@marianad,true
+int_008,pol_003,usr_006,Desarrollo,34,0,@juanpc,true
+int_009,pol_004,usr_022,Contenido (líder),63,5,@estebanm,true
+int_010,pol_004,usr_014,Contenido,37,0,@nicolasz,true
+int_011,pol_005,usr_033,Contenido (líder),22,5,@linar,true
+int_012,pol_005,usr_039,Marketing,37,0,@melissac,true
+int_013,pol_005,usr_043,Contenido,41,0,@paolab,true
+int_014,pol_006,usr_033,Contenido (líder),44,0,@linar,true
+int_015,pol_006,usr_014,Contenido,37,0,@nicolasz,true
+int_016,pol_006,usr_004,Desarrollo,19,0,@santiagoh,true
+int_017,pol_007,usr_062,Contenido (líder),60,3,@brayanm,true
+int_018,pol_007,usr_013,Marketing,40,0,@isabellaq,true
+int_019,pol_008,usr_002,Diseño (líder),27,5,@laurag,true
+int_020,pol_008,usr_006,Desarrollo,73,0,@juanpc,true
+int_021,pol_009,usr_015,Desarrollo (líder),60,5,@nataliam,true
+int_022,pol_009,usr_004,Desarrollo,40,0,@santiagoh,true
+int_023,pol_010,usr_011,Desarrollo (líder),41,3,@marianad,true
+int_024,pol_010,usr_062,Contenido,59,0,@brayanm,true
+int_025,pol_011,usr_039,Marketing (líder),33,0,@melissac,true
+int_026,pol_011,usr_005,Desarrollo,50,0,@danielar,true
+int_027,pol_011,usr_062,Contenido,17,0,@brayanm,true
+int_028,pol_012,usr_022,Contenido (líder),41,5,@estebanm,true
+int_029,pol_012,usr_010,Diseño,31,0,@felipea,true
+int_030,pol_012,usr_014,Contenido,28,0,@nicolasz,true
+int_031,pol_013,usr_062,Contenido (líder),28,0,@brayanm,true
+int_032,pol_013,usr_014,Contenido,27,0,@nicolasz,true
+int_033,pol_013,usr_030,Contenido,22,0,@juliano,true
+int_034,pol_013,usr_040,Desarrollo,23,0,@fabiana,true
+int_035,pol_014,usr_011,Desarrollo (líder),30,3,@marianad,true
+int_036,pol_014,usr_065,Contenido,37,0,@yulianat,true
+int_037,pol_014,usr_006,Desarrollo,33,0,@juanpc,true
+int_038,pol_015,usr_015,Desarrollo (líder),44,0,@nataliam,true
+int_039,pol_015,usr_039,Marketing,56,0,@melissac,true
+int_040,pol_016,usr_006,Desarrollo (líder),50,3,@juanpc,true
+int_041,pol_016,usr_038,Contenido,50,0,@jorger,true
+int_042,pol_017,usr_040,Desarrollo (líder),31,0,@fabiana,true
+int_043,pol_017,usr_010,Diseño,17,0,@felipea,true
+int_044,pol_017,usr_011,Desarrollo,32,0,@marianad,true
+int_045,pol_017,usr_003,Contenido,20,0,@mateor,true
+int_046,pol_018,usr_030,Contenido (líder),30,0,@juliano,true
+int_047,pol_018,usr_039,Marketing,31,0,@melissac,true
+int_048,pol_018,usr_062,Contenido,39,0,@brayanm,true
+int_049,pol_019,usr_011,Desarrollo (líder),32,5,@marianad,true
+int_050,pol_019,usr_005,Desarrollo,32,0,@danielar,true
+int_051,pol_019,usr_015,Desarrollo,36,0,@nataliam,true
+int_052,pol_020,usr_026,Contenido (líder),50,0,@miguelt,true
+int_053,pol_020,usr_033,Contenido,50,0,@linar,true
+int_054,pol_021,usr_011,Desarrollo (líder),51,3,@marianad,true
+int_055,pol_021,usr_006,Desarrollo,49,0,@juanpc,true
+int_056,pol_022,usr_010,Diseño (líder),18,3,@felipea,true
+int_057,pol_022,usr_015,Desarrollo,34,0,@nataliam,true
+int_058,pol_022,usr_005,Desarrollo,14,0,@danielar,true
+int_059,pol_022,usr_028,Marketing,34,0,@simonv,true
+int_060,pol_023,usr_064,Contenido (líder),36,0,@wilsonb,true
+int_061,pol_023,usr_005,Desarrollo,33,0,@danielar,true
+int_062,pol_023,usr_002,Diseño,31,0,@laurag,true
+int_063,pol_024,usr_040,Desarrollo (líder),44,5,@fabiana,true
+int_064,pol_024,usr_043,Contenido,23,0,@paolab,true
+int_065,pol_024,usr_028,Marketing,33,0,@simonv,true
+int_066,pol_025,usr_004,Desarrollo (líder),18,3,@santiagoh,true
+int_067,pol_025,usr_014,Contenido,42,0,@nicolasz,true
+int_068,pol_025,usr_006,Desarrollo,40,0,@juanpc,true
+int_069,pol_026,usr_064,Contenido (líder),58,0,@wilsonb,true
+int_070,pol_026,usr_006,Desarrollo,42,0,@juanpc,true
+int_071,pol_027,usr_013,Marketing (líder),44,3,@isabellaq,true
+int_072,pol_027,usr_064,Contenido,56,0,@wilsonb,true
+int_073,pol_028,usr_010,Diseño (líder),17,3,@felipea,true
+int_074,pol_028,usr_038,Contenido,31,0,@jorger,true
+int_075,pol_028,usr_028,Marketing,23,0,@simonv,true
+int_076,pol_028,usr_015,Desarrollo,29,0,@nataliam,true
+int_077,pol_029,usr_064,Contenido (líder),22,0,@wilsonb,true
+int_078,pol_029,usr_015,Desarrollo,40,0,@nataliam,true
+int_079,pol_029,usr_065,Contenido,38,0,@yulianat,true
+int_080,pol_030,usr_062,Contenido (líder),44,0,@brayanm,true
+int_081,pol_030,usr_014,Contenido,32,0,@nicolasz,true
+int_082,pol_030,usr_038,Contenido,24,0,@jorger,true
+int_083,pol_031,usr_028,Marketing (líder),44,5,@simonv,true
+int_084,pol_031,usr_206,Contenido,56,0,@valeriar,true
+int_085,pol_032,usr_011,Desarrollo (líder),44,3,@marianad,true
+int_086,pol_032,usr_004,Desarrollo,23,0,@santiagoh,true
+int_087,pol_032,usr_206,Contenido,33,0,@valeriar,true
+int_088,pol_033,usr_038,Contenido (líder),53,3,@jorger,true
+int_089,pol_033,usr_025,Marketing,47,0,@dianap,true
+int_090,pol_034,usr_028,Marketing (líder),34,5,@simonv,true
+int_091,pol_034,usr_002,Diseño,27,0,@laurag,true
+int_092,pol_034,usr_011,Desarrollo,39,0,@marianad,true
+int_093,pol_035,usr_005,Desarrollo (líder),29,0,@danielar,true
+int_094,pol_035,usr_015,Desarrollo,35,0,@nataliam,true
+int_095,pol_035,usr_062,Contenido,21,0,@brayanm,true
+int_096,pol_035,usr_010,Diseño,15,0,@felipea,true
+int_097,pol_036,usr_014,Contenido (líder),47,0,@nicolasz,true
+int_098,pol_036,usr_030,Contenido,19,0,@juliano,true
+int_099,pol_036,usr_064,Contenido,34,0,@wilsonb,true
+int_100,pol_037,usr_206,Contenido (líder),47,3,@valeriar,true
+int_101,pol_037,usr_065,Contenido,53,0,@yulianat,true
+int_102,pol_038,usr_043,Contenido (líder),18,5,@paolab,true
+int_103,pol_038,usr_010,Diseño,31,0,@felipea,true
+int_104,pol_038,usr_039,Marketing,28,0,@melissac,true
+int_105,pol_038,usr_022,Contenido,23,0,@estebanm,true
+int_106,pol_039,usr_030,Contenido (líder),44,0,@juliano,true
+int_107,pol_039,usr_038,Contenido,56,0,@jorger,true
+int_108,pol_040,usr_062,Contenido (líder),52,3,@brayanm,true
+int_109,pol_040,usr_028,Marketing,48,0,@simonv,true
+int_110,pol_041,usr_011,Desarrollo (líder),65,5,@marianad,true
+int_111,pol_041,usr_005,Desarrollo,35,0,@danielar,true
+int_112,pol_042,usr_022,Contenido (líder),31,3,@estebanm,true
+int_113,pol_042,usr_014,Contenido,29,0,@nicolasz,true
+int_114,pol_042,usr_040,Desarrollo,12,0,@fabiana,true
+int_115,pol_042,usr_064,Contenido,28,0,@wilsonb,true
+int_116,pol_043,usr_206,Contenido (líder),61,3,@valeriar,true
+int_117,pol_043,usr_006,Desarrollo,39,0,@juanpc,true
+int_118,pol_044,usr_013,Marketing (líder),29,0,@isabellaq,true
+int_119,pol_044,usr_004,Desarrollo,27,0,@santiagoh,true
+int_120,pol_044,usr_065,Contenido,15,0,@yulianat,true
+int_121,pol_044,usr_028,Marketing,29,0,@simonv,true
+int_122,pol_045,usr_028,Marketing (líder),42,0,@simonv,true
+int_123,pol_045,usr_040,Desarrollo,39,0,@fabiana,true
+int_124,pol_045,usr_003,Contenido,19,0,@mateor,true
+int_125,pol_046,usr_010,Diseño (líder),13,3,@felipea,true
+int_126,pol_046,usr_062,Contenido,17,0,@brayanm,true
+int_127,pol_046,usr_005,Desarrollo,31,0,@danielar,true
+int_128,pol_046,usr_064,Contenido,39,0,@wilsonb,true
+int_129,pol_047,usr_206,Contenido (líder),24,0,@valeriar,true
+int_130,pol_047,usr_006,Desarrollo,27,0,@juanpc,true
+int_131,pol_047,usr_011,Desarrollo,23,0,@marianad,true
+int_132,pol_047,usr_014,Contenido,26,0,@nicolasz,true
+int_133,pol_048,usr_022,Contenido (líder),43,5,@estebanm,true
+int_134,pol_048,usr_015,Desarrollo,57,0,@nataliam,true
+int_135,pol_049,usr_026,Contenido (líder),41,3,@miguelt,true
+int_136,pol_049,usr_039,Marketing,28,0,@melissac,true
+int_137,pol_049,usr_005,Desarrollo,31,0,@danielar,true
+int_138,pol_050,usr_005,Desarrollo (líder),60,3,@danielar,true
+int_139,pol_050,usr_064,Contenido,40,0,@wilsonb,true
+int_140,pol_051,usr_011,Desarrollo (líder),66,5,@marianad,true
+int_141,pol_051,usr_003,Contenido,34,0,@mateor,true
+int_142,pol_052,usr_065,Contenido (líder),48,5,@yulianat,true
+int_143,pol_052,usr_040,Desarrollo,52,0,@fabiana,true
+int_144,pol_053,usr_015,Desarrollo (líder),20,0,@nataliam,true
+int_145,pol_053,usr_026,Contenido,23,0,@miguelt,true
+int_146,pol_053,usr_028,Marketing,23,0,@simonv,true
+int_147,pol_053,usr_005,Desarrollo,34,0,@danielar,true

@@ -1,0 +1,336 @@
+﻿id,codigo,mensaje,invitadorId,cajitaId,nodoId,nombre,telefono,oficio,tono,estado,creadaEn,aceptadaEn,usuarioCreadoId
+inv_001,INV2T20,"¡Hola, Valeria! 👋 Soy Ana.
+Estoy armando mi emprendimiento y me encantaría que te encargues de «Campaña de lanzamiento» 🙌
+Son US$ 450 y la entrega sería hasta el 6 de junio de 2027.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: campaña activa con reporte de la primera semana.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV2T20
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_001,caj_001,nod_006,Valeria Patiño,+57 315 000 0000,marketing_digital,cercano,abierta,2026-11-27T00:32:31.591Z,,
+inv_002,INV2U28,"¡Hola, Óscar! 👋 Soy Luis.
+Estoy armando un proyecto familiar y me encantaría que te encargues de «Salón y comida» 🙌
+Son US$ 860 y la entrega sería hasta el 17 de septiembre de 2026.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: evento realizado según el contrato.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV2U28
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_044,caj_004,nod_015,Óscar Navarro,+57 308 204 1011,logistica,cercano,aceptada,2026-04-29T00:32:31.591Z,2026-04-29T00:32:31.591Z,usr_032
+inv_003,INV2V37,"Hola, Wilson. Le escribe María José Blanco.
+Estoy organizando mis estudios («Universidad de mi hija») en Belo y busco a alguien con experiencia en traducción.
+Propuesta: Traducción oficial de diplomas.
+Valor: US$ 150. Fecha de entrega: 28 de noviembre de 2027.
+El pago ya está reservado en mi cajita y se libera cuando se cumpla esta condición: «Traducciones oficiales entregadas».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV2V37
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_047,caj_007,nod_028,Wilson Barrios,+57 309 526 1854,traduccion,profesional,aceptada,2026-08-13T00:32:31.591Z,2026-08-13T00:32:31.591Z,usr_064
+inv_004,INV2W39,"Hola, Jhon. Le escribe Rosa Ríos.
+Estoy organizando mi emprendimiento («Taller de bicicletas») en Belo y busco a alguien con experiencia en marketing digital.
+Propuesta: Campaña de lanzamiento.
+Valor: US$ 660. Fecha de entrega: 21 de diciembre de 2028.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Campaña activa con reporte de la primera semana».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV2W39
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_049,caj_009,nod_035,Jhon Fredy Arias,+57 312 847 1240,marketing_digital,profesional,abierta,2026-08-13T00:32:31.591Z,,
+inv_005,INV2X15,"¡Hola, Marcela! 👋 Soy Daniel.
+Estoy armando mi vivienda y me encantaría que te encargues de «Muebles» 🙌
+Son US$ 870 y la entrega sería hasta el 29 de octubre de 2026.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: muebles entregados e instalados.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV2X15
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_051,caj_011,nod_043,Marcela Rueda,+57 312 736 3252,logistica,cercano,abierta,2026-08-08T00:32:31.591Z,,
+inv_006,INV2Y80,"¡Hola, Brayan! 👋 Soy Jesús.
+Estoy armando un viaje que estoy planeando y me encantaría que te encargues de «Traducción de documentos para la visa» 🙌
+Son US$ 70 y la entrega sería hasta el 13 de septiembre de 2026.
+El pago ya está reservado en mi cajita en Belo y se libera apenas cumplas lo acordado: documentos traducidos entregados.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV2Y80
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_053,caj_013,nod_049,Brayan Molina,+57 328 444 2982,traduccion,cercano,aceptada,2026-05-09T00:32:31.591Z,2026-05-09T00:32:31.591Z,usr_062
+inv_007,INV2Z41,"¡Hola, Mateo! 👋 Soy Ronald.
+Estoy armando un proyecto familiar y me encantaría que te encargues de «Fotografía y video» 🙌
+Son US$ 420 y la entrega sería hasta el 9 de abril de 2027.
+El pago ya está reservado en mi cajita en Belo y se libera apenas cumplas lo acordado: fotos y video editados entregados.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV2Z41
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_055,caj_015,nod_055,Mateo Restrepo,+57 304 357 6637,fotografia,cercano,aceptada,2026-03-06T00:32:31.591Z,2026-03-06T00:32:31.591Z,usr_003
+inv_008,INV3044,"¡Hola, Sofía! 👋 Soy Adriana.
+Estoy armando mi vivienda y me encantaría que te encargues de «Escrituración» 🙌
+Son US$ 400 y la entrega sería hasta el 28 de noviembre de 2027.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: escritura firmada y registrada.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3044
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_059,caj_019,nod_069,Sofía Cabrera,+57 301 849 1134,legal,cercano,aceptada,2026-10-09T00:32:31.591Z,2026-10-09T00:32:31.591Z,usr_061
+inv_009,INV3128,"Hola, Sara. Le escribe Sofía Cabrera.
+Estoy organizando mi emprendimiento («Food truck de arepas») en Belo y busco a alguien con experiencia en diseño de marca.
+Propuesta: Identidad de marca.
+Valor: US$ 560. Fecha de entrega: 29 de julio de 2027.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Logo, paleta y manual de marca aprobados».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3128
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_061,caj_021,nod_073,Sara Castaño,+57 320 596 1308,diseno_marca,profesional,aceptada,2026-10-04T00:32:31.591Z,2026-10-04T00:32:31.591Z,usr_009
+inv_010,INV3238,"Hola, Cristian. Le escribe Sofía Cabrera.
+Estoy organizando mi emprendimiento («Food truck de arepas») en Belo y busco a alguien con experiencia en desarrollo web.
+Propuesta: Página web o tienda online.
+Valor: US$ 1.390. Fecha de entrega: 28 de diciembre de 2027.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Sitio publicado con pagos de prueba funcionando».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3238
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_061,caj_021,nod_074,Cristian Vélez,+57 310 752 0267,desarrollo_web,profesional,abierta,2026-10-09T00:32:31.591Z,,
+inv_011,INV3332,"Hola, Ana. Le escribe Claudia Hoyos.
+Estoy organizando mi emprendimiento («Panadería de barrio») en Belo y busco a alguien con experiencia en proveedores y logística.
+Propuesta: Primer inventario.
+Valor: US$ 350. Fecha de entrega: 16 de octubre de 2026.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Mercancía recibida con factura».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3332
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_063,caj_023,nod_082,Ana María Franco,+57 304 398 4144,logistica,profesional,aceptada,2026-07-09T00:32:31.591Z,2026-07-09T00:32:31.591Z,usr_037
+inv_012,INV3498,"¡Hola, Tomás! 👋 Soy Wilson.
+Estoy armando un proyecto familiar y me encantaría que te encargues de «Salón y comida» 🙌
+Son US$ 1.610 y la entrega sería hasta el 27 de diciembre de 2026.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: evento realizado según el contrato.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3498
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_064,caj_024,nod_085,Tomás Echeverri,+57 301 713 8632,logistica,cercano,aceptada,2026-03-29T00:32:31.591Z,2026-03-29T00:32:31.591Z,usr_018
+inv_013,INV3532,"Hola, Yurani. Le escribe Wilson Barrios.
+Estoy organizando un proyecto familiar («Fiesta de grado») en Belo y busco a alguien con experiencia en fotografía.
+Propuesta: Fotografía y video.
+Valor: US$ 590. Fecha de entrega: 27 de septiembre de 2027.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Fotos y video editados entregados».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3532
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_064,caj_024,nod_086,Yurani Ortiz,+57 317 577 4676,fotografia,profesional,enviada,2026-04-03T00:32:31.591Z,,
+inv_014,INV3674,"¡Hola, Óscar! 👋 Soy Luis.
+Estoy armando mis estudios y me encantaría que te encargues de «Computador para estudiar» 🙌
+Son US$ 410 y la entrega sería hasta el 28 de mayo de 2027.
+El pago ya está reservado en mi cajita en Belo y se libera apenas cumplas lo acordado: equipo entregado con factura.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3674
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_044,caj_027,nod_100,Óscar Navarro,+57 308 204 1011,logistica,cercano,aceptada,2026-04-13T00:32:31.591Z,2026-04-13T00:32:31.591Z,usr_032
+inv_015,INV3791,"¡Hola, Miguel! 👋 Soy Yesenia.
+Estoy armando mi emprendimiento y me encantaría que te encargues de «Fotos de producto» 🙌
+Son US$ 260 y la entrega sería hasta el 28 de agosto de 2026.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: 30 fotos editadas en alta resolución.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3791
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_045,caj_028,nod_103,Miguel Torres,+57 303 138 0801,fotografia,cercano,aceptada,2026-04-08T00:32:31.591Z,2026-04-08T00:32:31.591Z,usr_026
+inv_016,INV3850,"¡Hola, Ana! 👋 Soy Yesenia.
+Estoy armando mi emprendimiento y me encantaría que te encargues de «Primer inventario» 🙌
+Son US$ 520 y la entrega sería hasta el 18 de octubre de 2026.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: mercancía recibida con factura.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3850
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_045,caj_028,nod_104,Ana María Franco,+57 304 398 4144,logistica,cercano,aceptada,2026-04-13T00:32:31.591Z,2026-04-13T00:32:31.591Z,usr_037
+inv_017,INV3933,"Hola, Claudia. Le escribe Carlos Contreras.
+Estoy organizando mi emprendimiento («Estudio de uñas») en Belo y busco a alguien con experiencia en contabilidad.
+Propuesta: Contabilidad del primer trimestre.
+Valor: US$ 350. Fecha de entrega: 28 de octubre de 2028.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Declaraciones presentadas a tiempo».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3933
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_046,caj_029,nod_111,Claudia Hoyos,+57 328 672 0309,contabilidad,profesional,aceptada,2026-05-19T00:32:31.591Z,2026-05-19T00:32:31.591Z,usr_063
+inv_018,INV3A23,"Hola, Tomás. Le escribe María José Blanco.
+Estoy organizando mis estudios («Diplomado en marketing») en Belo y busco a alguien con experiencia en proveedores y logística.
+Propuesta: Computador para estudiar.
+Valor: US$ 640. Fecha de entrega: 28 de febrero de 2029.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Equipo entregado con factura».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3A23
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_047,caj_030,nod_117,Tomás Echeverri,+57 301 713 8632,logistica,profesional,aceptada,2026-09-18T00:32:31.591Z,2026-09-18T00:32:31.591Z,usr_018
+inv_019,INV3B44,"Hola, Santiago. Le escribe Marisol Chacón.
+Estoy organizando mi emprendimiento («Estudio de uñas (Marisol)») en Belo y busco a alguien con experiencia en desarrollo web.
+Propuesta: Página web o tienda online.
+Valor: US$ 600. Fecha de entrega: 1 de marzo de 2027.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Sitio publicado con pagos de prueba funcionando».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3B44
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_052,caj_035,nod_131,Santiago Herrera,+57 319 708 6291,desarrollo_web,profesional,aceptada,2026-03-06T00:32:31.591Z,2026-03-06T00:32:31.591Z,usr_004
+inv_020,INV3C34,"Hola, Laura. Le escribe Elena Paredes.
+Estoy organizando mi emprendimiento («Tienda online de artesanías») en Belo y busco a alguien con experiencia en fotografía.
+Propuesta: Fotos de producto.
+Valor: US$ 180. Fecha de entrega: 28 de octubre de 2026.
+El pago ya está reservado en mi cajita y se libera cuando se cumpla esta condición: «30 fotos editadas en alta resolución».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3C34
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_056,caj_039,nod_146,Laura Gómez,+57 304 928 5650,fotografia,profesional,aceptada,2026-08-13T00:32:31.591Z,2026-08-13T00:32:31.591Z,usr_002
+inv_021,INV3D59,"Hola, Esteban. Le escribe Kevin Ospino.
+Estoy organizando mis estudios («Curso de programación (Kevin)») en Belo y busco a alguien con experiencia en proveedores y logística.
+Propuesta: Computador para estudiar.
+Valor: US$ 510. Fecha de entrega: 28 de marzo de 2028.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Equipo entregado con factura».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3D59
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_060,caj_043,nod_167,Esteban Muñoz,+57 327 538 0824,logistica,profesional,aceptada,2026-08-18T00:32:31.591Z,2026-08-18T00:32:31.591Z,usr_022
+inv_022,INV3E49,"Hola, Luisa. Le escribe Brayan Molina.
+Estoy organizando mi vivienda («Cuota inicial de casa (Brayan)») en Belo y busco a alguien con experiencia en construcción y remodelación.
+Propuesta: Remodelación.
+Valor: US$ 2.370. Fecha de entrega: 18 de diciembre de 2027.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Obra terminada y recibida a satisfacción».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3E49
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_062,caj_045,nod_174,Luisa Cárdenas,+57 305 552 4344,construccion,profesional,aceptada,2026-03-11T00:32:31.591Z,2026-03-11T00:32:31.591Z,usr_023
+inv_023,INV3F61,"¡Hola, Óscar! 👋 Soy Claudia.
+Estoy armando un proyecto familiar y me encantaría que te encargues de «Fotografía y video» 🙌
+Son US$ 650 y la entrega sería hasta el 28 de abril de 2028.
+El pago se reserva en mi cajita antes de que empieces en Belo y se libera apenas cumplas lo acordado: fotos y video editados entregados.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3F61
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_063,caj_046,nod_178,Óscar Lemus,+57 317 404 0979,fotografia,cercano,abierta,2026-11-03T00:32:31.591Z,,
+inv_024,INV3G83,"Hola, Angélica. Le escribe Edgar Villamizar.
+Estoy organizando mis estudios («Universidad de mi hija (Edgar)») en Belo y busco a alguien con experiencia en traducción.
+Propuesta: Traducción oficial de diplomas.
+Valor: US$ 100. Fecha de entrega: 13 de diciembre de 2027.
+El pago se reserva en mi cajita antes de que empieces y se libera cuando se cumpla esta condición: «Traducciones oficiales entregadas».
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3G83
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_066,caj_049,nod_190,Angélica Pava,+57 312 397 2498,traduccion,profesional,abierta,2026-02-08T00:32:31.591Z,,
+inv_025,INV3H27,"Hola, Rosa. Le escribe Ana Rodríguez.
+Estoy organizando mi emprendimiento («Lanzar mi tienda online de café y arepas») en Belo y busco a alguien con experiencia en proveedores y logística.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3H27
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_001,caj_001,,Rosa Ríos,+57 328 153 1359,logistica,profesional,aceptada,2026-08-22T00:32:31.591Z,2026-08-22T00:32:31.591Z,usr_049
+inv_026,INV3I42,"¡Hola, Héctor! 👋 Soy Ana.
+Estoy usando Belo para mi emprendimiento y quiero sumarte a mi red de proveedores y logística.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3I42
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_001,caj_001,,Héctor Guzmán,+57 312 583 6051,logistica,cercano,aceptada,2026-09-17T00:32:31.591Z,2026-09-17T00:32:31.591Z,usr_050
+inv_027,INV3J12,"¡Hola, Daniel! 👋 Soy Elena.
+Estoy usando Belo para mis estudios y quiero sumarte a mi red de proveedores y logística.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3J12
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_056,caj_016,,Daniel Suárez,+57 327 755 5080,logistica,cercano,aceptada,2026-11-05T00:32:31.591Z,2026-11-05T00:32:31.591Z,usr_051
+inv_028,INV3K48,"¡Hola, Marisol! 👋 Soy Luis.
+Estoy usando Belo para un proyecto familiar y quiero sumarte a mi red de proveedores y logística.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3K48
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_044,caj_004,,Marisol Chacón,+57 325 304 8273,logistica,cercano,aceptada,2026-10-26T00:32:31.591Z,2026-10-26T00:32:31.591Z,usr_052
+inv_029,INV3L56,"¡Hola, Jesús! 👋 Soy Yuliana.
+Estoy usando Belo para un viaje que estoy planeando y quiero sumarte a mi red de proveedores y logística.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3L56
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_065,caj_025,,Jesús Peña,+57 324 381 4054,logistica,cercano,aceptada,2026-11-02T00:32:31.591Z,2026-11-02T00:32:31.591Z,usr_053
+inv_030,INV3M95,"Hola, Liliana. Le escribe Marisol Chacón.
+Estoy organizando un proyecto familiar («Quince años de Valentina») en Belo y busco a alguien con experiencia en proveedores y logística.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3M95
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_052,caj_012,,Liliana Mora,+57 310 801 0701,logistica,profesional,aceptada,2026-06-29T00:32:31.591Z,2026-06-29T00:32:31.591Z,usr_054
+inv_031,INV3N85,"Hola, Ronald. Le escribe Luis Martínez.
+Estoy organizando un proyecto familiar («Boda en diciembre») en Belo y busco a alguien con experiencia en proveedores y logística.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3N85
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_044,caj_004,,Ronald Vivas,+57 325 888 0291,logistica,profesional,aceptada,2026-11-18T00:32:31.591Z,2026-11-18T00:32:31.591Z,usr_055
+inv_032,INV3O59,"Hola, Elena. Le escribe Marisol Chacón.
+Estoy organizando un proyecto familiar («Quince años de Valentina») en Belo y busco a alguien con experiencia en proveedores y logística.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3O59
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_052,caj_012,,Elena Paredes,+57 305 275 5106,logistica,profesional,aceptada,2026-11-09T00:32:31.591Z,2026-11-09T00:32:31.591Z,usr_056
+inv_033,INV3P81,"Hola, Tatiana. Le escribe Kevin Ospino.
+Estoy organizando un tema de salud de mi familia («Lentes y exámenes (Kevin)») en Belo y busco a alguien con experiencia en asesoría legal.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3P81
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_060,caj_020,,Tatiana Lozano,+57 322 111 8286,legal,profesional,aceptada,2026-08-21T00:32:31.591Z,2026-08-21T00:32:31.591Z,usr_057
+inv_034,INV3Q50,"¡Hola, Mauricio! 👋 Soy Yesenia.
+Estoy usando Belo para mis estudios y quiero sumarte a mi red de construcción y remodelación.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3Q50
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_045,caj_005,,Mauricio Gil,+57 325 754 5596,construccion,cercano,aceptada,2026-06-29T00:32:31.591Z,2026-06-29T00:32:31.591Z,usr_058
+inv_035,INV3R57,"¡Hola, Adriana! 👋 Soy Brayan.
+Estoy usando Belo para un viaje que estoy planeando y quiero sumarte a mi red de proveedores y logística.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3R57
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_062,caj_022,,Adriana Bravo,+57 319 268 2060,logistica,cercano,aceptada,2026-06-02T00:32:31.591Z,2026-06-02T00:32:31.591Z,usr_059
+inv_036,INV3S97,"¡Hola, Kevin! 👋 Soy Adriana.
+Estoy usando Belo para mi vivienda y quiero sumarte a mi red de construcción y remodelación.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3S97
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_059,caj_019,,Kevin Ospino,+57 325 394 3614,construccion,cercano,aceptada,2026-06-28T00:32:31.591Z,2026-06-28T00:32:31.591Z,usr_060
+inv_037,INV3T89,"Hola, Yuliana. Le escribe Claudia Hoyos.
+Estoy organizando mi emprendimiento («Panadería de barrio») en Belo y busco a alguien con experiencia en construcción y remodelación.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3T89
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_063,caj_023,,Yuliana Toro,+57 329 444 6061,construccion,profesional,aceptada,2026-09-22T00:32:31.591Z,2026-09-22T00:32:31.591Z,usr_065
+inv_038,INV3U26,"Hola, Edgar. Le escribe Marisol Chacón.
+Estoy organizando un proyecto familiar («Quince años de Valentina») en Belo y busco a alguien con experiencia en asesoría legal.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3U26
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_052,caj_012,,Edgar Villamizar,+57 300 127 0926,legal,profesional,aceptada,2026-06-11T00:32:31.591Z,2026-06-11T00:32:31.591Z,usr_066
+inv_039,INV3V52,"¡Hola, Diego! 👋 Soy Yesenia.
+Estoy usando Belo para mis estudios y quiero sumarte a mi red de video.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3V52
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_045,caj_005,,Diego Narváez,+57 311 386 5373,video,cercano,enviada,2026-08-29T00:32:31.591Z,,
+inv_040,INV3W53,"Hola, Leidy. Le escribe Jesús Peña.
+Estoy organizando un viaje que estoy planeando («Visita a mis papás en Caracas») en Belo y busco a alguien con experiencia en proveedores y logística.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3W53
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_053,caj_013,,Leidy Benavides,+57 315 574 6449,logistica,profesional,vencida,2026-08-26T00:32:31.591Z,,
+inv_041,INV3X67,"Hola, Wilmer. Le escribe Jesús Peña.
+Estoy organizando un viaje que estoy planeando («Visita a mis papás en Caracas») en Belo y busco a alguien con experiencia en fotografía.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV3X67
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_053,caj_013,,Wilmer Castaño,+57 319 447 2065,fotografia,profesional,abierta,2026-09-04T00:32:31.591Z,,
+inv_042,INV3Y24,"¡Hola, Karen! 👋 Soy Marisol.
+Estoy usando Belo para un proyecto familiar y quiero sumarte a mi red de contabilidad.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3Y24
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_052,caj_012,,Karen Polanco,+57 319 749 8835,contabilidad,cercano,enviada,2026-09-03T00:32:31.591Z,,
+inv_043,INV3Z12,"¡Hola, Jairo! 👋 Soy Yuliana.
+Estoy usando Belo para un viaje que estoy planeando y quiero sumarte a mi red de traducción.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV3Z12
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_065,caj_025,,Jairo Tapias,+57 312 306 9571,traduccion,cercano,vencida,2026-08-07T00:32:31.591Z,,
+inv_044,INV4053,"¡Hola, Estefanía! 👋 Soy Carlos.
+Estoy usando Belo para un proyecto familiar y quiero sumarte a mi red de asesoría legal.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV4053
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_046,caj_006,,Estefanía Ruiz,+57 312 443 2453,legal,cercano,vencida,2026-08-20T00:32:31.591Z,,
+inv_045,INV4144,"Hola, Harold. Le escribe Jesús Peña.
+Estoy organizando un viaje que estoy planeando («Visita a mis papás en Caracas») en Belo y busco a alguien con experiencia en proveedores y logística.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4144
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_053,caj_013,,Harold Mena,+57 318 986 8660,logistica,profesional,vencida,2026-09-15T00:32:31.591Z,,
+inv_046,INV4299,"Hola, Nathaly. Le escribe Daniel Suárez.
+Estoy organizando mi vivienda («Amoblar el apartamento») en Belo y busco a alguien con experiencia en construcción y remodelación.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4299
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_051,caj_011,,Nathaly Garcés,+57 310 100 7393,construccion,profesional,abierta,2026-10-26T00:32:31.591Z,,
+inv_047,INV4331,"¡Hola, Edwin! 👋 Soy Pedro.
+Estoy usando Belo para un tema de salud de mi familia y quiero sumarte a mi red de traducción.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV4331
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_048,caj_008,,Edwin Saavedra,+57 319 886 3385,traduccion,cercano,enviada,2026-10-21T00:32:31.591Z,,
+inv_048,INV4475,"Hola, Lorena. Le escribe Jesús Peña.
+Estoy organizando un viaje que estoy planeando («Visita a mis papás en Caracas») en Belo y busco a alguien con experiencia en contabilidad.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4475
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_053,caj_013,,Lorena Quiroga,+57 312 338 6393,contabilidad,profesional,vencida,2026-11-13T00:32:31.591Z,,
+inv_049,INV4589,"Hola, Johana. Le escribe Luis Martínez.
+Estoy organizando un proyecto familiar («Boda en diciembre») en Belo y busco a alguien con experiencia en construcción y remodelación.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4589
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_044,caj_004,,Johana Lizarazo,+57 310 871 7733,construccion,profesional,vencida,2026-10-02T00:32:31.591Z,,
+inv_050,INV4637,"Hola, Andrés. Le escribe Adriana Bravo.
+Estoy organizando mi vivienda («Cuota inicial de casa») en Belo y busco a alguien con experiencia en diseño de marca.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4637
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_059,caj_019,,Andrés Felipe Gil,+57 317 888 6989,diseno_marca,profesional,vencida,2026-09-08T00:32:31.591Z,,
+inv_051,INV4736,"¡Hola, Mónica! 👋 Soy Edgar.
+Estoy usando Belo para un proyecto familiar y quiero sumarte a mi red de marketing digital.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV4736
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_066,caj_026,,Mónica Ibarra,+57 310 779 3463,marketing_digital,cercano,abierta,2026-08-24T00:32:31.591Z,,
+inv_052,INV4829,"Hola, Ramiro. Le escribe María José Blanco.
+Estoy organizando mis estudios («Universidad de mi hija») en Belo y busco a alguien con experiencia en desarrollo web.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4829
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_047,caj_007,,Ramiro Duarte,+57 316 346 1257,desarrollo_web,profesional,abierta,2026-10-07T00:32:31.591Z,,
+inv_053,INV4987,"Hola, Zulma. Le escribe Luis Martínez.
+Estoy organizando un proyecto familiar («Boda en diciembre») en Belo y busco a alguien con experiencia en asesoría legal.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4987
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_044,caj_004,,Zulma Cárdenas,+57 310 922 6501,legal,profesional,abierta,2026-08-15T00:32:31.591Z,,
+inv_054,INV4A39,"Hola, Brayan. Le escribe María José Blanco.
+Estoy organizando mis estudios («Universidad de mi hija») en Belo y busco a alguien con experiencia en construcción y remodelación.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4A39
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_047,caj_007,,Brayan Estupiñán,+57 314 227 8903,construccion,profesional,abierta,2026-11-13T00:32:31.591Z,,
+inv_055,INV4B15,"Hola, Daniela. Le escribe Jesús Peña.
+Estoy organizando un viaje que estoy planeando («Visita a mis papás en Caracas») en Belo y busco a alguien con experiencia en tutoría.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4B15
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_053,caj_013,,Daniela Orozco,+57 316 499 6108,tutoria,profesional,abierta,2026-10-06T00:32:31.591Z,,
+inv_056,INV4C23,"Hola, Fredy. Le escribe Yesenia Pérez.
+Estoy organizando mis estudios («Certificación en inglés») en Belo y busco a alguien con experiencia en marketing digital.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4C23
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_045,caj_005,,Fredy Albarracín,+57 311 637 8057,marketing_digital,profesional,vencida,2026-08-19T00:32:31.591Z,,
+inv_057,INV4D87,"Hola, Patricia. Le escribe Edgar Villamizar.
+Estoy organizando un proyecto familiar («Quince años de Valentina (Edgar)») en Belo y busco a alguien con experiencia en diseño de marca.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4D87
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_066,caj_026,,Patricia Henao,+57 310 564 3410,diseno_marca,profesional,abierta,2026-11-07T00:32:31.591Z,,
+inv_058,INV4E35,"¡Hola, Camilo! 👋 Soy Adriana.
+Estoy usando Belo para mi vivienda y quiero sumarte a mi red de tutoría.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV4E35
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_059,caj_019,,Camilo Rivas,+57 314 308 7965,tutoria,cercano,vencida,2026-08-15T00:32:31.591Z,,
+inv_059,INV4F31,"Hola, Yeimy. Le escribe Claudia Hoyos.
+Estoy organizando mi emprendimiento («Panadería de barrio») en Belo y busco a alguien con experiencia en video.
+Puede ver el detalle y aceptar aquí: https://volti.app/unirse/INV4F31
+Si todavía no tiene cuenta en Belo, la puede abrir en unos minutos con su documento.
+Quedo atento.",usr_063,caj_023,,Yeimy Galvis,+57 316 879 7669,video,profesional,abierta,2026-10-01T00:32:31.591Z,,
+inv_060,INV4G11,"¡Hola, Germán! 👋 Soy Pedro.
+Estoy usando Belo para un tema de salud de mi familia y quiero sumarte a mi red de diseño de marca.
+Mira la propuesta y acepta aquí 👉 https://volti.app/unirse/INV4G11
+Si no tienes Belo, te creas la cuenta en minutos. ¿Te animas?",usr_048,caj_008,,Germán Ordóñez,+57 316 329 6087,diseno_marca,cercano,vencida,2026-10-05T00:32:31.591Z,,
