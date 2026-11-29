@@ -70,6 +70,9 @@ VOLTI es un **monorepo** con npm workspaces (`backend` y `frontend`) que se desp
 
 En el diagrama, **Belo** y el **aliado regulado** aparecen como las integraciones que tendría la propuesta en producción; en este repositorio no están integrados.
 
+<details>
+<summary>Ver el diagrama de componentes como texto (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     U(["📱 Persona en su celular"]) -->|HTTPS| W["Web · React + Vite<br/>(Vercel, CDN)"]
@@ -84,6 +87,8 @@ flowchart LR
     S -.->|"propuesta, no integrado"| B["Belo: KYC, cuentas USD,<br/>alcancías, intercambio"]
     S -.->|"propuesta, no integrado"| AL["Aliado regulado:<br/>custodia y pagos"]
 ```
+
+</details>
 
 **Decisiones de diseño**
 
@@ -101,6 +106,11 @@ flowchart LR
 <p align="center"><img src="docs/img/cajita-social-3d.svg" alt="Cajita social en 3D: 8 personas, el pozo del mes y la reserva solidaria" width="100%" /></p>
 
 Ejemplo del prototipo: **«Freelancers del Sur»**, 8 personas en 6 países, cuota de **US$ 50** más **10 %** de reserva. Cada mes el pozo es de **US$ 400** y una persona lo recibe completo; la líder recibe al final.
+
+<p align="center"><img src="docs/img/flujo-cajita-social.svg" alt="Secuencia animada de la cajita social: armar, invitar, sortear turnos, pagar cuotas y entregar el pozo" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -123,7 +133,14 @@ sequenceDiagram
     V->>M: Al cerrar, devuelve la reserva si nadie falló
 ```
 
+</details>
+
 **Si alguien no paga: la cascada de 6 pasos**
+
+<p align="center"><img src="docs/img/flujo-cascada-atraso.svg" alt="Cascada animada de 6 pasos cuando alguien no paga" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 flowchart LR
@@ -136,9 +153,16 @@ flowchart LR
     style C fill:#a16207,color:#fff,stroke:#ffcf80
 ```
 
+</details>
+
 **Puntaje de la líder (0 a 100)**: cajitas cerradas sin mora (hasta 50) + puntualidad de sus cuotas (hasta 30) + antigüedad como líder (hasta 10) + sin reclamos (hasta 10; máximo 5 si cerró menos de 10 cajitas). En los datos de demostración, Carmen tiene **94 = 50 + 29 + 10 + 5**.
 
 ### 2. Primera vez, sin banco (invitación por WhatsApp)
+
+<p align="center"><img src="docs/img/flujo-alta-sin-banco.svg" alt="Secuencia animada del alta sin banco por WhatsApp" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -157,6 +181,8 @@ sequenceDiagram
     V-->>Ro: ¡Listo! Ya es parte de la cajita, en un par de minutos
 ```
 
+</details>
+
 ### 3. Cajita con intención: del ingreso al pago liberado
 
 <p align="center"><img src="docs/img/flujo-dinero-3d.svg" alt="Flujo del dinero en 3D: cobro, cajita, nodos, vínculo, pago reservado y liberación" width="100%" /></p>
@@ -170,6 +196,11 @@ sequenceDiagram
 7. Revisar el entregable y simular el check y la liberación del pago.
 
 **Caso de uso:** Ana, migrante en España, quiere lanzar una app de entregas en Colombia. Cobra **US$ 1.200**, crea **«Mi app de entregas»** (meta de US$ 3.000 en 9 meses) y la divide en nodos: marca, legal, diseño UX, desarrollo y capital de trabajo. Para el desarrollo explora perfiles compatibles o invita a un freelancer por WhatsApp.
+
+<p align="center"><img src="docs/img/flujo-cajita-intencion.svg" alt="Secuencia animada de la cajita con intención, del cobro al pago liberado" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -191,7 +222,14 @@ sequenceDiagram
     V-->>S: Liberación del pago (simulada) · comisión 1,5 % a cargo de Ana
 ```
 
+</details>
+
 **Estados de un nodo**
+
+<p align="center"><img src="docs/img/flujo-estados-nodo.svg" alt="Recorrido animado por los estados de un nodo" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 stateDiagram-v2
@@ -211,9 +249,16 @@ stateDiagram-v2
     cumplido --> [*]
 ```
 
+</details>
+
 **Cómo recomienda la «IA de Belo»**: es un motor de puntaje explicable y simulado, de 0 a 100, que suma habilidad para el nodo (40), cercanía en la red de contactos (25), reputación (20), tarifa frente al presupuesto (10) y disponibilidad (5). Cada recomendación muestra sus razones; la decisión es de la persona.
 
 ### 4. Seguridad y verificador de estafas
+
+<p align="center"><img src="docs/img/flujo-verificador.svg" alt="Recorrido animado del verificador de estafas" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 flowchart TD
@@ -227,9 +272,16 @@ flowchart TD
     S -->|bajo| Z["🟢 Parece una invitación real"]
 ```
 
+</details>
+
 El **centro de seguridad** combina capas: un nivel de protección de 60 a 95 (llave de acceso +10, huella +10, cuarentena de destinatarios nuevos +8, palabra antiphishing +7), tope de US$ 200 en 24 h para destinatarios nuevos, límite por operación, modo viaje, dispositivos de confianza y alertas con «qué podés hacer». El mensaje verificado no se guarda.
 
 ### 5. Project Pool: empresa y freelancers (flujo conceptual)
+
+<p align="center"><img src="docs/img/flujo-project-pool.svg" alt="Secuencia animada de Project Pool" width="100%" /></p>
+
+<details>
+<summary>Ver como texto (Mermaid)</summary>
 
 ```mermaid
 sequenceDiagram
@@ -252,6 +304,8 @@ sequenceDiagram
     AL-->>E: Cada integrante cobra su parte por Bre-B
     Note over V,AL: Propuesta: Belo cobraría 1,5 % al cliente y nunca recibiría la plata
 ```
+
+</details>
 
 Estados de un hito: `por_fondear → fondeado → entregado → aprobado → pagado`, con `en_disputa` para congelar solo ese hito.
 
