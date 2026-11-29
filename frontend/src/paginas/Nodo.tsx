@@ -67,7 +67,12 @@ export function Nodo() {
       cancelar: "Nodo cancelado.",
       desvincular: "Se quitó a quien recibe. Puedes vincular a otra persona.",
     };
-    ejecutar(() => api.post<DetalleNodo>(`/nodos/${nodo.id}/acciones/${a}`, {}, como), textos[a]);
+    // Si la acción la hace la otra parte (por ejemplo «Daniela entrega»), la respuesta trae su vista;
+    // se recarga la del dueño para que vea sus propias acciones (como «Liberar el pago»).
+    ejecutar(async () => {
+      const r = await api.post<DetalleNodo>(`/nodos/${nodo.id}/acciones/${a}`, {}, como);
+      return como ? undefined : r;
+    }, textos[a]);
   };
 
   const marcar = (itemId: string, hecho: boolean, como?: string) =>

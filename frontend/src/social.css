@@ -498,3 +498,24 @@
 /* Red de turnos interactiva: la ficha va debajo de la red */
 .turnos-interactivo { min-width: 0; }
 .turnos-interactivo .ficha-persona { max-width: 640px; margin: 4px auto 6px; }
+
+/* Asistente de cajita con intención: plan libre (aporte, frecuencia y plazo) y nodos propios */
+.plan-ahorro { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #ddd4ff; border-radius: 18px; background: #fbfaff; }
+.plan-titulo { display: flex; flex-direction: column; gap: 2px; }
+.plan-titulo strong { font-size: 1rem; color: var(--noche); }
+.chips-plazo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chips-plazo button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border: 1.5px solid var(--linea); border-radius: 14px; background: #fff; font-weight: 700; font-size: 0.9rem; color: var(--noche); cursor: pointer; transition: all 0.2s; }
+.chips-plazo button small { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+.chips-plazo button.activo { background: var(--violeta); border-color: var(--violeta); color: #fff; box-shadow: 0 6px 16px rgba(91, 61, 245, 0.25); }
+.chips-plazo button.activo small { color: rgba(255, 255, 255, 0.8); }
+.paso-numero { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.paso-numero button { width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--linea); background: #fff; font-size: 1.2rem; font-weight: 800; color: var(--violeta); cursor: pointer; }
+.paso-numero input { width: 90px !important; text-align: center; font-weight: 800; }
+.nodo-plantilla { grid-template-columns: auto 1fr 120px 110px auto; }
+.nodo-plantilla .tipo-nodo { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+.agregar-nodo { width: 100%; margin-top: 4px; border: 1.5px dashed #cfc6fb !important; }
+@media (max-width: 640px) {
+  .chips-plazo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nodo-plantilla { grid-template-columns: auto 1fr; }
+  .nodo-plantilla .quitar-nodo { grid-column: 1; grid-row: 2; align-self: start; }
+}
