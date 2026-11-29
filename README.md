@@ -445,6 +445,6 @@ Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el co
 - **Lizbeth Grisales Castro** - lizgricas@gmail.com - +57 3008333775
 - **LUIS GUILLERMO NIETO** - guillermonieto.2003@gmail.com - +57 3133898638
 - **Paula Katerin Barrera Ravelo** - paubarrera2006@gmail.com - +57 3194037557
-- **Jhader**               - jhaderalvinogarcia4@gmail.com - +51 935 114 777
+- **Jhader Alvino Garcia**  - jhaderalvinogarcia4@gmail.com - +51 935 114 777
 
 <div align="center"><br/><b>VOLTI — Ahorra con propósito, construye sin fronteras.</b></div>
