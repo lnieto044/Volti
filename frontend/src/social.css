@@ -356,3 +356,93 @@
   .lateral .quien small { color: rgba(255, 255, 255, 0.6); font-size: 0.74rem; }
 }
 .quien { display: none; }
+/* ---------- Barra superior como en el documento: VOLTI a la izquierda; país y cuenta a la derecha ---------- */
+.barra-derecha { gap: 8px; }
+.barra-pais select { appearance: none; -webkit-appearance: none; padding: 8px 32px 8px 14px; border-radius: 99px; border: 1px solid var(--linea); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314122b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; font-weight: 600; font-size: 0.86rem; color: var(--noche); max-width: 168px; text-overflow: ellipsis; cursor: pointer; }
+.barra-pais select:focus { outline: none; border-color: var(--violeta); box-shadow: 0 0 0 3px var(--violeta-suave); }
+
+/* Selector de cuenta */
+.cuenta { position: relative; }
+.cuenta-boton { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+.cuenta-barra .cuenta-boton { gap: 2px; padding: 2px 4px 2px 2px; border-radius: 99px; border: 1px solid var(--linea); background: #fff; }
+.cuenta-barra .cuenta-boton:hover { border-color: var(--violeta-medio); }
+.cuenta-flecha { flex: none; color: var(--muted); }
+.cuenta-texto { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.cuenta-texto strong { font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cuenta-texto small { font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cuenta-menu { position: absolute; z-index: 60; width: 300px; max-width: calc(100vw - 24px); background: #fff; border: 1px solid var(--linea); border-radius: 18px; box-shadow: 0 20px 50px rgba(20, 18, 43, 0.22); padding: 8px; animation: aparecer 0.18s ease both; color: var(--texto); }
+.cuenta-barra .cuenta-menu { top: calc(100% + 8px); right: 0; }
+.cuenta-lateral .cuenta-menu { bottom: calc(100% + 10px); left: 0; width: 100%; min-width: 260px; }
+.cuenta-lista { display: flex; flex-direction: column; gap: 2px; max-height: min(70vh, 520px); overflow-y: auto; }
+.cuenta-actual { display: flex; align-items: center; gap: 12px; padding: 10px 10px 12px; border-bottom: 1px solid var(--linea); margin-bottom: 4px; }
+.cuenta-actual div { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.cuenta-actual strong { font-size: 0.95rem; color: var(--noche); }
+.cuenta-actual small { font-size: 0.76rem; color: var(--muted); }
+.cuenta-actual b { color: var(--noche); }
+.cuenta-titulo { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris-claro); padding: 6px 10px 4px; }
+.cuenta-opcion { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; padding: 8px 10px; border-radius: 12px; cursor: pointer; text-align: left; font: inherit; color: var(--texto); transition: background 0.15s; }
+.cuenta-opcion:hover { background: var(--fondo); }
+.cuenta-opcion.actual { background: var(--violeta-suave); }
+.cuenta-opcion > span { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.cuenta-opcion strong { font-size: 0.86rem; color: var(--noche); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cuenta-opcion small { font-size: 0.74rem; color: var(--muted); }
+.cuenta-opcion svg { color: var(--violeta); flex: none; }
+.hoja-cuenta { border: 1px solid var(--linea); border-radius: 18px; padding: 6px; margin-bottom: 12px; }
+.hoja-cuenta .cuenta-lista { max-height: 38vh; }
+@media (min-width: 1024px) {
+  .lateral .cuenta-lateral .cuenta-boton { padding: 4px; border-radius: 12px; }
+  .lateral .cuenta-lateral .cuenta-boton:hover { background: rgba(255, 255, 255, 0.07); }
+  .lateral .cuenta-texto strong { color: #fff; }
+  .lateral .cuenta-texto small { color: rgba(255, 255, 255, 0.62); }
+  .lateral .cuenta-flecha { color: rgba(255, 255, 255, 0.6); }
+}
+
+/* Flujo de Project Pool en el celular: pasos en vertical */
+.flujo-movil .flujo-leyenda { display: flex; flex-direction: column; gap: 6px; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+.flujo-movil .flujo-leyenda span { display: flex; align-items: center; gap: 8px; }
+.flujo-movil .flujo-leyenda i { width: 26px; height: 0; border-top: 3px dashed var(--violeta); flex: none; }
+.flujo-movil .flujo-leyenda i.dinero { border-top: 3px solid var(--menta); }
+.flujo-movil ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.flujo-movil li { position: relative; display: flex; gap: 12px; padding: 0 0 16px; }
+.flujo-movil li:not(:last-child)::before { content: ""; position: absolute; left: 13px; top: 30px; bottom: 2px; border-left: 2px dashed #cfc6fb; }
+.flujo-movil li.dinero:not(:last-child)::before { border-left: 3px solid #7fd1b4; }
+.flujo-movil li .num-circulo { flex: none; }
+.flujo-movil li.dinero .num-circulo { background: var(--menta); }
+.flujo-movil li div { display: flex; flex-direction: column; min-width: 0; }
+.flujo-movil li strong { font-size: 0.9rem; color: var(--noche); }
+.flujo-movil li small { font-size: 0.8rem; color: var(--muted); }
+
+/* Si la tarjeta destacada ocupa toda la fila, la última que queda sola también (celular y tablet) */
+@media (max-width: 899px) {
+  .stats-cuatro > .stat.destacado:first-child ~ .stat:last-child:nth-child(even),
+  .stats-grid > .stat.destacado:first-child ~ .stat:last-child:nth-child(even) { grid-column: 1 / -1; }
+}
+
+/* Valores a la derecha en las listas de datos */
+.lineas li > :last-child:not(:first-child) { text-align: right; min-width: 0; }
+.lineas li > :first-child:not(:last-child) { flex: none; max-width: 55%; }
+.devolucion strong { white-space: nowrap; }
+
+/* ---------- Celular (hasta 639 px): nada se corta ni se sale de la pantalla ---------- */
+@media (max-width: 639px) {
+  .barra { padding: 10px 14px; }
+  .barra .logo { font-size: 1.08rem; }
+  .barra .logo img { width: 28px; height: 28px; }
+  .barra-pais select { max-width: 150px; font-size: 0.82rem; padding: 7px 28px 7px 12px; background-position: right 10px center; }
+  .contenido { padding: 16px 14px 120px; }
+  .cabecera-pagina h1 { font-size: 1.6rem; line-height: 1.15; }
+  .tarjeta { padding: 16px; }
+
+  /* Cifras: siempre en una línea y del tamaño que quepa */
+  .stats-tres .stat-valor, .stats-cuatro .stat-valor, .stats-grid .stat-valor { white-space: nowrap; word-break: normal; overflow: hidden; text-overflow: ellipsis; font-size: clamp(1.02rem, 4.8vw, 1.3rem); }
+  .stats-tres .stat.destacado .stat-valor, .stats-cuatro .stat.destacado .stat-valor, .stats-grid .stat.destacado .stat-valor { font-size: clamp(1.5rem, 7.4vw, 1.9rem); }
+  .stat { padding: 14px; }
+
+  .alerta-item .pildora { align-self: start; justify-self: end; }
+  .segmentado.grande button { padding: 9px 6px; font-size: 0.82rem; white-space: nowrap; }
+  .acciones-cuatro, .acciones-intencion { gap: 8px; }
+  .flotante-verificar { right: 14px; bottom: 82px; }
+  .flotante-verificar button { width: 50px; height: 50px; }
+  .lineas li { font-size: 0.86rem; }
+  .botones > .boton:not(.chico):not(.enlace) { flex: 1 1 auto; }
+}

@@ -17,10 +17,11 @@ const mensual = (c: ResumenCajita) => {
 };
 
 /** Sugerencia de la IA de Belo: cuánto apartar del cobro y a qué cajita. La decisión es de la persona. */
-function sugerencia(cobroUsd: number, saldoUsd: number, cajitas: ResumenCajita[]) {
+function sugerencia(cobroUsd: number, saldoUsd: number, cajitas: ResumenCajita[], principalId?: string) {
   const activas = cajitas.filter((c) => c.cajita.estado === "activa" && c.depositadoUsd < c.cajita.metaUsd);
   if (!activas.length || cobroUsd <= 0) return null;
-  const elegida = [...activas].sort((a, b) => a.mesesRestantes - b.mesesRestantes || b.avancePct - a.avancePct)[0];
+  // Primero la cajita principal (la que la persona tiene en el centro de su inicio); si no, la más próxima a cumplirse.
+  const elegida = activas.find((c) => c.cajita.id === principalId) ?? [...activas].sort((a, b) => a.mesesRestantes - b.mesesRestantes || b.avancePct - a.avancePct)[0];
   const pct = saldoUsd > cobroUsd * 0.6 ? 30 : 20;
   const monto = Math.max(10, Math.min(elegida.cajita.metaUsd - elegida.depositadoUsd, Math.round((cobroUsd * pct) / 100 / 10) * 10));
   const meses = Math.max(1, Math.ceil(monto / Math.max(1, mensual(elegida))));
@@ -37,7 +38,7 @@ export function Ingreso() {
   if (error) return <Aviso tipo="error">{error}</Aviso>;
   if (!datos) return <Cargando />;
   const cobro = datos.ultimoIngreso;
-  const s = cobro ? sugerencia(cobro.montoUsd, datos.usuario.saldoUsd, datos.cajitas) : null;
+  const s = cobro ? sugerencia(cobro.montoUsd, datos.usuario.saldoUsd, datos.cajitas, datos.principal?.resumen.cajita.id) : null;
   const [origen, detalle] = (cobro?.descripcion ?? "").split(" · ");
 
   async function registrarCobro() {

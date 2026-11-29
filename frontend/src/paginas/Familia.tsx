@@ -2,9 +2,10 @@ import { Link } from "react-router-dom";
 import { type DetalleGrupo, type ResumenGrupo } from "../api";
 import { Avatar, Aviso, Bandera, Cargando } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
-import { PAISES, usd, useApi } from "../util";
+import { PAISES, usd, useApi, useEsMovil } from "../util";
 
 export function Familia() {
+  const movil = useEsMovil();
   const grupos = useApi<ResumenGrupo[]>("/grupos");
   const familiar = grupos.datos?.find((g) => g.grupo.tipo === "familia" && g.grupo.estado !== "cerrada");
   const det = useApi<DetalleGrupo>(familiar ? `/grupos/${familiar.grupo.id}` : null);
@@ -36,6 +37,38 @@ export function Familia() {
 
       <section className="tarjeta">
         <h3>{nombreFamiliar.split(" ")[0]}, desde {PAISES[paisFamiliar]?.nombre ?? "el exterior"}, cubre la cuota de su mamá</h3>
+        {movil ? (
+        <svg className="familia-diagrama" viewBox="0 0 420 560" role="img" aria-label="Un familiar en el exterior cubre la cuota de Rosa">
+          <defs>
+            <marker id="flecha-fam-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#7b8196" />
+            </marker>
+            <marker id="flecha-verde-fam-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#0f9f74" />
+            </marker>
+          </defs>
+          <g className="red-nodo aparece">
+            <rect x="20" y="12" width="380" height="84" rx="22" fill="#fff" stroke="#e0679a" strokeWidth="3" />
+            <circle cx="70" cy="54" r="24" fill="#fde7f0" />
+            <text x="70" y="62" textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: "#e0679a" }}>{nombreFamiliar[0]}</text>
+            <text x="108" y="48" style={{ fontSize: 19, fontWeight: 800, fill: "#14122b" }}>{nombreFamiliar}</text>
+            <text x="108" y="76" style={{ fontSize: 17, fontWeight: 800, fill: "#e0679a" }}>{enMonedaFamiliar} {simbolo} · {PAISES[paisFamiliar]?.nombre}</text>
+          </g>
+          <line x1="210" y1="98" x2="210" y2="150" stroke="#e8a3c2" strokeWidth="3" markerEnd="url(#flecha-fam-m)" className="flujo" strokeDasharray="8 6" />
+          <circle cx="210" cy="262" r="108" fill="#efebff" className="respira" style={{ transformOrigin: "210px 262px" }} />
+          <circle cx="210" cy="262" r="92" fill="#fff" stroke="#5b3df5" strokeWidth="12" />
+          <text x="210" y="228" textAnchor="middle" style={{ fontSize: 17, fontWeight: 700, fill: "#5b6075" }}>Cuota de Rosa</text>
+          <text x="210" y="272" textAnchor="middle" style={{ fontSize: 42, fontWeight: 800, fill: "#14122b" }}>100%</text>
+          <text x="210" y="302" textAnchor="middle" style={{ fontSize: 16, fill: "#5b6075" }}>{usd(cuota)} de {usd(cuota)}</text>
+          <line x1="210" y1="372" x2="210" y2="440" stroke="#0f9f74" strokeWidth="4" markerEnd="url(#flecha-verde-fam-m)" />
+          <text x="222" y="412" style={{ fontSize: 15, fill: "#5b6075" }}>pago directo</text>
+          <g className="red-nodo aparece" style={{ animationDelay: "0.3s" }}>
+            <rect x="60" y="452" width="300" height="88" rx="22" fill="#fff" stroke="#0f9f74" strokeWidth="3" />
+            <text x="210" y="490" textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: "#14122b" }}>Pozo de la cajita</text>
+            <text x="210" y="518" textAnchor="middle" style={{ fontSize: 16, fill: "#5b6075" }}>a nombre de Rosa</text>
+          </g>
+        </svg>
+        ) : (
         <svg className="familia-diagrama" viewBox="0 0 900 420" role="img" aria-label="Un familiar en el exterior cubre la cuota de Rosa">
           <defs>
             <marker id="flecha-fam" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -67,6 +100,7 @@ export function Familia() {
             <text x="710" y="275" style={{ fontSize: 14, fill: "#5b6075" }}>a nombre de Rosa</text>
           </g>
         </svg>
+        )}
       </section>
 
       <div className="dos-tarjetas">

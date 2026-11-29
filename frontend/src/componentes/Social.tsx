@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { api, type MiembroVista, type UsuarioPublico } from "../api";
-import { EJEMPLOS, iniciales, usd, useFlotar } from "../util";
+import { EJEMPLOS, iniciales, usd, useEsMovil, useFlotar } from "../util";
 import { Aviso, BANDERAS, Modal, VERTICALES } from "./Basicos";
 import { Icono, IconoSvg } from "./Icono";
 
@@ -95,16 +95,21 @@ export function Globo({ miembros }: { miembros: { usuario: UsuarioPublico; turno
 
 /** Vista 2: orden de turnos, visible para todos. El pozo en el centro y cada miembro con su número de turno. */
 export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { miembros: MiembroVista[]; periodo: number; pozoUsd: number; cuotaUsd: number; receptor?: UsuarioPublico }) {
-  const W = 760;
-  const H = 580;
+  // En el celular la red es más alta que ancha y los círculos un poco más chicos: el texto se lee.
+  const movil = useEsMovil();
+  const s = movil ? 0.78 : 1;
+  const W = movil ? 420 : 760;
+  const H = movil ? 560 : 580;
   const CX = W / 2;
   const CY = H / 2;
-  const RP = 118;
+  const RP = movil ? 68 : 118;
+  const OX = movil ? 168 : 250;
+  const OY = movil ? 200 : 218;
   const n = Math.max(miembros.length, 1);
   const mov = useFlotar(n, 3);
   const pos = (i: number) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
-    return { x: CX + 228 * Math.cos(a) + (mov[i]?.dx ?? 0), y: CY + 218 * Math.sin(a) + (mov[i]?.dy ?? 0), a };
+    return { x: CX + OX * Math.cos(a) + (mov[i]?.dx ?? 0), y: CY + OY * Math.sin(a) + (mov[i]?.dy ?? 0), a };
   };
   const ordenados = [...miembros].sort((a, b) => (a.miembro.turno || 99) - (b.miembro.turno || 99));
   return (
@@ -120,7 +125,7 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
           <path d="M0 0L10 5L0 10z" fill="#0f9f74" />
         </marker>
       </defs>
-      <circle cx={CX} cy={CY} r={228} fill="none" stroke="#e7e5f2" strokeDasharray="3 9" strokeWidth="1.5" />
+      <ellipse cx={CX} cy={CY} rx={OX} ry={OY} fill="none" stroke="#e7e5f2" strokeDasharray="3 9" strokeWidth="1.5" />
       {ordenados.map((m, i) => {
         const p = pos(i);
         const ux = Math.cos(p.a);
@@ -129,18 +134,18 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
         if (m.esReceptor) {
           return (
             <g key={`l-${m.miembro.id}`}>
-              <line x1={CX + ux * (RP + 36)} y1={CY + uy * (RP + 36)} x2={p.x - ux * 52} y2={p.y - uy * 52} stroke="#0f9f74" strokeWidth="5" markerEnd="url(#flecha-verde)" />
-              <line className="flujo" x1={CX + ux * (RP + 36)} y1={CY + uy * (RP + 36)} x2={p.x - ux * 56} y2={p.y - uy * 56} stroke="#fff" strokeWidth="2" strokeDasharray="4 14" strokeLinecap="round" />
+              <line x1={CX + ux * (RP + 36 * s)} y1={CY + uy * (RP + 36 * s)} x2={p.x - ux * 52 * s} y2={p.y - uy * 52 * s} stroke="#0f9f74" strokeWidth="5" markerEnd="url(#flecha-verde)" />
+              <line className="flujo" x1={CX + ux * (RP + 36 * s)} y1={CY + uy * (RP + 36 * s)} x2={p.x - ux * 56 * s} y2={p.y - uy * 56 * s} stroke="#fff" strokeWidth="2" strokeDasharray="4 14" strokeLinecap="round" />
             </g>
           );
         }
         return (
           <line
             key={`l-${m.miembro.id}`}
-            x1={p.x - ux * 46}
-            y1={p.y - uy * 46}
-            x2={CX + ux * (RP + 34)}
-            y2={CY + uy * (RP + 34)}
+            x1={p.x - ux * 46 * s}
+            y1={p.y - uy * 46 * s}
+            x2={CX + ux * (RP + 34 * s)}
+            y2={CY + uy * (RP + 34 * s)}
             stroke={cubierta ? "#a16207" : "#a7abbd"}
             strokeWidth={cubierta ? 2.4 : 2}
             strokeDasharray={cubierta ? "6 6" : undefined}
@@ -148,12 +153,12 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
           />
         );
       })}
-      <circle cx={CX} cy={CY} r={RP + 30} fill="#efebff" className="respira" style={{ transformOrigin: `${CX}px ${CY}px` }} />
+      <circle cx={CX} cy={CY} r={RP + 30 * s} fill="#efebff" className="respira" style={{ transformOrigin: `${CX}px ${CY}px` }} />
       <circle cx={CX} cy={CY} r={RP} fill="#fff" stroke="#5b3df5" strokeWidth="4" />
-      <text x={CX} y={CY - 36} textAnchor="middle" className="pozo-et">Pozo del mes {periodo}</text>
-      <text x={CX} y={CY + 6} textAnchor="middle" className="pozo-monto">{usd(pozoUsd)}</text>
-      <text x={CX} y={CY + 32} textAnchor="middle" className="pozo-sub">{n} cuotas de {usd(cuotaUsd)}</text>
-      {receptor && <text x={CX} y={CY + 56} textAnchor="middle" className="pozo-recibe">recibe {receptor.nombre.split(" ")[0]}</text>}
+      <text x={CX} y={CY - 36 * s} textAnchor="middle" className="pozo-et" style={movil ? { fontSize: 11 } : undefined}>Pozo del mes {periodo}</text>
+      <text x={CX} y={CY + 6 * s} textAnchor="middle" className="pozo-monto" style={movil ? { fontSize: 25 } : undefined}>{usd(pozoUsd)}</text>
+      <text x={CX} y={CY + 30 * s} textAnchor="middle" className="pozo-sub" style={movil ? { fontSize: 10.5 } : undefined}>{n} cuotas de {usd(cuotaUsd)}</text>
+      {receptor && <text x={CX} y={CY + 54 * s} textAnchor="middle" className="pozo-recibe" style={movil ? { fontSize: 12.5 } : undefined}>recibe {receptor.nombre.split(" ")[0]}</text>}
       {ordenados.map((m, i) => {
         const p = pos(i);
         const cubierta = !!m.cuota && ["cubierta_reserva", "cubierta_grupo", "descontada"].includes(m.cuota.estado);
@@ -161,23 +166,23 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
         const arriba = p.y < CY + 10;
         return (
           <g key={m.miembro.id} className="red-nodo aparece" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>
-            {m.esReceptor && <circle cx={p.x} cy={p.y} r={44} fill="none" stroke="#0f9f74" strokeWidth="2" className="onda" />}
-            <circle cx={p.x} cy={p.y} r={44} fill="#fff" stroke={borde} strokeWidth={borde === "#e7e5f2" ? 2 : 4} />
-            <circle cx={p.x} cy={p.y} r={34} fill={m.usuario.color} opacity="0.16" />
-            <text x={p.x} y={p.y + 6} textAnchor="middle" className="turno-iniciales" fill={m.usuario.color}>{iniciales(m.usuario.nombre)}</text>
+            {m.esReceptor && <circle cx={p.x} cy={p.y} r={44 * s} fill="none" stroke="#0f9f74" strokeWidth="2" className="onda" />}
+            <circle cx={p.x} cy={p.y} r={44 * s} fill="#fff" stroke={borde} strokeWidth={borde === "#e7e5f2" ? 2 : 4} />
+            <circle cx={p.x} cy={p.y} r={34 * s} fill={m.usuario.color} opacity="0.16" />
+            <text x={p.x} y={p.y + 6 * s} textAnchor="middle" className="turno-iniciales" fill={m.usuario.color} style={movil ? { fontSize: 15 } : undefined}>{iniciales(m.usuario.nombre)}</text>
             {m.recibio && !m.esReceptor ? (
               <g>
-                <circle cx={p.x - 34} cy={p.y - 34} r={13} fill="#0f9f74" stroke="#fff" strokeWidth="2" />
-                <path d={`M${p.x - 40} ${p.y - 34} l4 4 l7 -8`} stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+                <circle cx={p.x - 34 * s} cy={p.y - 34 * s} r={12} fill="#0f9f74" stroke="#fff" strokeWidth="2" />
+                <path d={`M${p.x - 34 * s - 6} ${p.y - 34 * s} l4 4 l7 -8`} stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
               </g>
             ) : (
               <g>
-                <circle cx={p.x - 34} cy={p.y - 34} r={13} fill={m.esReceptor ? "#0f9f74" : "#5b3df5"} stroke="#fff" strokeWidth="2" />
-                <text x={p.x - 34} y={p.y - 30} textAnchor="middle" className="turno-num">{m.miembro.turno || "?"}</text>
+                <circle cx={p.x - 34 * s} cy={p.y - 34 * s} r={12} fill={m.esReceptor ? "#0f9f74" : "#5b3df5"} stroke="#fff" strokeWidth="2" />
+                <text x={p.x - 34 * s} y={p.y - 34 * s + 4} textAnchor="middle" className="turno-num">{m.miembro.turno || "?"}</text>
               </g>
             )}
-            <BanderaSvg pais={m.usuario.pais} x={p.x + 32} y={p.y + 30} r={11} />
-            <text x={p.x} y={arriba ? p.y - 56 : p.y + 70} textAnchor="middle" className="turno-nombre">
+            <BanderaSvg pais={m.usuario.pais} x={p.x + 32 * s} y={p.y + 30 * s} r={10} />
+            <text x={p.x} y={arriba ? p.y - 54 * s : p.y + 68 * s} textAnchor="middle" className="turno-nombre">
               {m.usuario.nombre.split(" ")[0]}{m.esLider ? " · líder" : ""}
             </text>
           </g>

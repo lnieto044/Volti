@@ -1,5 +1,5 @@
 import type { Nodo, Recomendacion } from "../api";
-import { iniciales, usd } from "../util";
+import { iniciales, usd, useEsMovil } from "../util";
 import { IconoSvg } from "./Icono";
 
 interface Props {
@@ -10,11 +10,6 @@ interface Props {
   onInvitar: () => void;
 }
 
-const W = 640;
-const H = 430;
-const CX = W / 2;
-const CY = H / 2 - 4;
-
 const nombreCorto = (n: string) => {
   const [a, b] = n.split(" ");
   return b ? `${a} ${b[0]}.` : a;
@@ -22,11 +17,19 @@ const nombreCorto = (n: string) => {
 
 /** El nodo en el centro y, alrededor, las personas que la IA de Belo recomienda; un último punto para invitar por WhatsApp. */
 export function RedCandidatos({ nodo, candidatos, elegido, onElegir, onInvitar }: Props) {
+  // En el celular la red se hace más alta que ancha para que los nombres no se pisen.
+  const movil = useEsMovil();
+  const W = movil ? 420 : 640;
+  const H = movil ? 500 : 430;
+  const CX = W / 2;
+  const CY = H / 2 - 4;
+  const RX = movil ? 142 : 225;
+  const RY = movil ? 172 : 150;
   const lista = candidatos.slice(0, 5);
   const total = lista.length + 1;
   const pos = (i: number) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / total;
-    return { x: CX + 225 * Math.cos(a), y: CY + 150 * Math.sin(a) };
+    return { x: CX + RX * Math.cos(a), y: CY + RY * Math.sin(a) };
   };
   const wa = pos(lista.length);
 
@@ -43,7 +46,7 @@ export function RedCandidatos({ nodo, candidatos, elegido, onElegir, onInvitar }
         </radialGradient>
       </defs>
 
-      <ellipse cx={CX} cy={CY} rx={225} ry={150} fill="none" stroke="var(--linea)" strokeDasharray="3 8" strokeWidth="1.5" />
+      <ellipse cx={CX} cy={CY} rx={RX} ry={RY} fill="none" stroke="var(--linea)" strokeDasharray="3 8" strokeWidth="1.5" />
 
       {lista.map((r, i) => {
         const p = pos(i);
@@ -58,8 +61,8 @@ export function RedCandidatos({ nodo, candidatos, elegido, onElegir, onInvitar }
       <line x1={CX} y1={CY} x2={wa.x} y2={wa.y} stroke="var(--menta)" strokeOpacity="0.55" strokeWidth={1.6} strokeDasharray="5 6" />
 
       {/* Nodo a vincular */}
-      <circle cx={CX} cy={CY} r={96} fill="url(#halo-cand)" className="respira" style={{ transformOrigin: `${CX}px ${CY}px` }} />
-      <circle cx={CX} cy={CY} r={64} fill="url(#grad-centro)" />
+      <circle cx={CX} cy={CY} r={movil ? 84 : 96} fill="url(#halo-cand)" className="respira" style={{ transformOrigin: `${CX}px ${CY}px` }} />
+      <circle cx={CX} cy={CY} r={movil ? 58 : 64} fill="url(#grad-centro)" />
       <IconoSvg nombre={nodo.icono} x={CX} y={CY - 22} tam={24} color="#ffffff" />
       <text x={CX} y={CY + 10} textAnchor="middle" fill="#fff" style={{ fontSize: 20, fontWeight: 800 }}>{usd(nodo.montoUsd)}</text>
       <text x={CX} y={CY + 30} textAnchor="middle" fill="rgba(255,255,255,0.8)" style={{ fontSize: 11, fontWeight: 700 }}>¿Quién lo recibe?</text>
@@ -88,7 +91,7 @@ export function RedCandidatos({ nodo, candidatos, elegido, onElegir, onInvitar }
               <rect x={p.x + 14} y={p.y - 36} width={34} height={20} rx={10} fill={sel || i === 0 ? "var(--violeta)" : "#fff"} stroke="var(--violeta)" strokeWidth="1.5" />
               <text x={p.x + 31} y={p.y - 22} textAnchor="middle" fill={sel || i === 0 ? "#fff" : "var(--violeta)"} style={{ fontSize: 11.5, fontWeight: 800 }}>{r.puntaje}</text>
             </g>
-            <text x={p.x} y={yTexto} textAnchor="middle" className="red-nodo-titulo" style={{ fontSize: 13.5 }}>{nombreCorto(r.usuario.nombre)}</text>
+            <text x={p.x} y={yTexto} textAnchor="middle" className="red-nodo-titulo" style={{ fontSize: 13.5 }}>{movil ? r.usuario.nombre.split(" ")[0] : nombreCorto(r.usuario.nombre)}</text>
             <text x={p.x} y={yTexto + 16} textAnchor="middle" className="red-nodo-sub" fill={r.relacion === "directo" ? "var(--menta)" : r.relacion === "segundo_grado" ? "var(--violeta)" : "var(--muted)"}>
               {r.relacion === "directo" ? "En tu red" : r.relacion === "segundo_grado" ? "2.º grado" : "Fuera de tu red"}
             </text>
@@ -108,7 +111,7 @@ export function RedCandidatos({ nodo, candidatos, elegido, onElegir, onInvitar }
       >
         <circle className="burbuja-nodo" cx={wa.x} cy={wa.y} r={29} fill="var(--menta-suave)" stroke="var(--menta)" strokeWidth="2" strokeDasharray="5 5" />
         <IconoSvg nombre="chat" x={wa.x} y={wa.y} tam={22} color="#0f9f74" />
-        <text x={wa.x} y={wa.y > CY + 10 ? wa.y + 50 : wa.y - 46} textAnchor="middle" className="red-nodo-titulo" style={{ fontSize: 13, fill: "var(--menta)" }}>Invitar por WhatsApp</text>
+        <text x={wa.x} y={wa.y > CY + 10 ? wa.y + 50 : wa.y - 46} textAnchor="middle" className="red-nodo-titulo" style={{ fontSize: 13, fill: "var(--menta)" }}>{movil ? "Invitar" : "Invitar por WhatsApp"}</text>
       </g>
     </svg>
   );

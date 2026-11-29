@@ -5,17 +5,21 @@ import type { Categoria, EstadoNodo, Plazo, TipoMovimiento, TipoNodo } from "./a
 export { NOMBRE_HABILIDAD, COMISION_PCT, CUSTODIO, requiereBeneficiario } from "../../backend/src/domain/reglas";
 export { PAISES, PAISES_BELO, calcularGrupo, cascadaAtraso, PASOS_CASCADA, ESTADO_CUOTA, MIN_PERSONAS, MAX_PERSONAS } from "../../backend/src/domain/social";
 export { EJEMPLOS } from "../../backend/src/domain/verificador";
-export { ESTADO_HITO, cop } from "../../backend/src/domain/pool";
+export { ESTADO_HITO } from "../../backend/src/domain/pool";
+import { cop as copBase } from "../../backend/src/domain/pool";
 export { PLANTILLAS_INTENCION, PLAZOS_INTENCION } from "../../backend/src/domain/plantillas";
 import { PAISES } from "../../backend/src/domain/social";
+
+/** Pesos colombianos sin cortar la cifra entre líneas. */
+export const cop = (x: number) => copBase(x).replace(" ", "\u00a0");
 
 /** Monto en la moneda local del país (cotización de referencia). */
 export function enMoneda(usdMonto: number, pais: string) {
   const p = PAISES[pais];
-  if (!p || p.moneda === "USD") return `US$ ${usdMonto.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  if (!p || p.moneda === "USD") return `US$${NBSP}${usdMonto.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const v = usdMonto * p.cotizacion;
   const decimales = v >= 1000 && ["COP", "CLP", "ARS"].includes(p.moneda) ? 0 : 2;
-  return `${p.simbolo} ${v.toLocaleString("es-CO", { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}`;
+  return `${p.simbolo}${NBSP}${v.toLocaleString("es-CO", { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}`;
 }
 
 /** Nombre del mes corto: «nov», «dic». */
@@ -31,8 +35,11 @@ export function hace(iso: string) {
   return `hace ${Math.round(s / 86400)} días`;
 }
 
+/** Espacio que no se corta: «US$ 3.000» nunca queda partido en dos líneas. */
+const NBSP = "\u00a0";
+
 export const usd = (x: number, decimales = false) =>
-  `US$ ${x.toLocaleString("es-CO", { minimumFractionDigits: decimales ? 2 : 0, maximumFractionDigits: 2 })}`;
+  `US$${NBSP}${x.toLocaleString("es-CO", { minimumFractionDigits: decimales ? 2 : 0, maximumFractionDigits: 2 })}`;
 
 export const fecha = (iso: string | null | undefined, conAnio = true) =>
   iso ? new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "short", ...(conAnio ? { year: "numeric" } : {}) }) : "—";
@@ -161,3 +168,17 @@ export const iniciales = (nombre: string) =>
     .map((p) => p[0])
     .join("")
     .toUpperCase();
+
+/** ¿Pantalla de celular? Las redes y diagramas cambian de geometría para que el texto se lea. */
+export function useEsMovil(ancho = 640) {
+  const consulta = `(max-width: ${ancho}px)`;
+  const [movil, setMovil] = useState(() => typeof window !== "undefined" && window.matchMedia(consulta).matches);
+  useEffect(() => {
+    const m = window.matchMedia(consulta);
+    const cambio = () => setMovil(m.matches);
+    cambio();
+    m.addEventListener("change", cambio);
+    return () => m.removeEventListener("change", cambio);
+  }, [consulta]);
+  return movil;
+}

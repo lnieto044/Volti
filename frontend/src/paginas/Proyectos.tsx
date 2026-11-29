@@ -4,12 +4,45 @@ import { api, type DetallePool, type Pagina, type ResumenPool, type UsuarioPubli
 import { Aviso, Cargando, Modal, Progreso } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { useSesion } from "../sesion";
-import { cop, useApi } from "../util";
+import { cop, useApi, useEsMovil } from "../util";
 
 const ROL: Record<string, string> = { cliente: "Eres el cliente", lider: "Eres líder", integrante: "Estás en el equipo", ninguno: "" };
 
+/** Pasos del flujo, en orden, para el celular: quién hace qué y si se mueve dinero o información. */
+const PASOS_FLUJO: { de: string; a: string; texto: string; dinero: boolean }[] = [
+  { de: "Equipo", a: "Belo", texto: "El líder crea el pool, el reparto y las fechas de cada hito.", dinero: false },
+  { de: "Cliente", a: "Aliado regulado", texto: "Fondea el hito antes de que el equipo trabaje.", dinero: true },
+  { de: "Equipo", a: "Cliente", texto: "Entrega el trabajo del hito.", dinero: false },
+  { de: "Cliente", a: "Belo", texto: "Aprueba el entregable (o se aprueba solo a los 5 días hábiles).", dinero: false },
+  { de: "Belo", a: "Aliado regulado", texto: "Envía la orden de pago con el reparto. Belo nunca recibe la plata.", dinero: false },
+  { de: "Aliado regulado", a: "Equipo", texto: "Cada integrante cobra su parte directo por Bre\u2011B.", dinero: true },
+];
+
+function FlujoPoolMovil() {
+  return (
+    <div className="flujo-movil">
+      <div className="flujo-leyenda">
+        <span><i className="dinero" /> Dinero (solo pasa por el aliado)</span>
+        <span><i /> Información e instrucciones (Belo)</span>
+      </div>
+      <ol>
+        {PASOS_FLUJO.map((p, i) => (
+          <li key={i} className={p.dinero ? "dinero" : ""}>
+            <span className="num-circulo">{i + 1}</span>
+            <div>
+              <strong>{p.de} <span aria-hidden>→</span> {p.a}</strong>
+              <small>{p.texto}</small>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 /** Flujo del dinero de Project Pool: el dinero solo pasa por el aliado; Belo organiza y ordena los pagos. */
 export function FlujoPool() {
+  const movil = useEsMovil();
   const caja = (x: number, y: number, w: number, h: number, etiqueta: string, titulo: string, texto: string[], tono: "violeta" | "menta" | "blanco") => (
     <g className="red-nodo aparece">
       <rect x={x} y={y} width={w} height={h} rx={18} fill={tono === "violeta" ? "#efebff" : "#fff"} stroke={tono === "menta" ? "#0f9f74" : tono === "violeta" ? "#5b3df5" : "#e7e5f2"} strokeWidth={tono === "blanco" ? 1.5 : 2.5} />
@@ -27,6 +60,7 @@ export function FlujoPool() {
       <text x={x} y={y + 5} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: menta ? "#0f9f74" : "#5b3df5" }}>{texto}</text>
     </g>
   );
+  if (movil) return <FlujoPoolMovil />;
   return (
     <svg className="flujo-pool" viewBox="0 0 1000 560" role="img" aria-label="Flujo del dinero en Project Pool">
       <defs>

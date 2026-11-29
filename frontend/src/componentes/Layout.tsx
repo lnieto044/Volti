@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useSesion } from "../sesion";
 import { PAISES, PAISES_BELO, enMoneda, usd } from "../util";
@@ -71,23 +71,88 @@ export function Logo({ blanco }: { blanco?: boolean }) {
   );
 }
 
-function Perfil() {
-  const { usuario, usuariosDemo, cambiar } = useSesion();
+/** Qué hace cada cuenta, en palabras de la app. */
+const rolDe = (u: { rol: string; habilidades: string[] }) =>
+  u.rol === "empresa" ? "Empresa cliente" : u.rol === "ahorrador" ? "Ahorro" : u.habilidades.length ? "Freelancer" : u.rol.charAt(0).toUpperCase() + u.rol.slice(1);
+
+/** Lista de cuentas para cambiar de persona (como el selector de cuentas de una app empresarial). */
+function ListaCuentas({ onElegir }: { onElegir?: () => void }) {
+  const { usuario, usuariosDemo, cambiar, pais } = useSesion();
   if (!usuario) return null;
-  const rol = (u: { rol: string; habilidades: string[] }) =>
-    u.rol === "empresa" ? "cliente" : u.rol === "ahorrador" ? "ahorro" : u.habilidades.length ? "freelancer" : u.rol;
+  const lista = usuariosDemo.some((u) => u.id === usuario.id) ? usuariosDemo : [usuario, ...usuariosDemo];
   return (
-    <label className="ver-como">
-      <span>Perfil</span>
-      <select value={usuario.id} onChange={(e) => cambiar(e.target.value)}>
-        {usuariosDemo.map((u) => (
-          <option key={u.id} value={u.id}>
-            {u.nombre} · {rol(u)}
-          </option>
-        ))}
-        {!usuariosDemo.some((u) => u.id === usuario.id) && <option value={usuario.id}>{usuario.nombre}</option>}
-      </select>
-    </label>
+    <div className="cuenta-lista" role="menu">
+      <div className="cuenta-actual">
+        <Avatar usuario={usuario} tam={40} />
+        <div>
+          <strong>{usuario.nombre}</strong>
+          <small>{usuario.belotag} · {PAISES[usuario.pais]?.nombre ?? ""}</small>
+          <small>Saldo Belo <b>{usd(usuario.saldoUsd, true)}</b> · {enMoneda(usuario.saldoUsd, pais)}</small>
+        </div>
+      </div>
+      <div className="cuenta-titulo">Cambiar de cuenta</div>
+      {lista.map((u) => {
+        const actual = u.id === usuario.id;
+        return (
+          <button
+            key={u.id}
+            type="button"
+            role="menuitem"
+            className={"cuenta-opcion" + (actual ? " actual" : "")}
+            onClick={() => {
+              if (!actual) cambiar(u.id);
+              onElegir?.();
+            }}
+          >
+            <Avatar usuario={u} tam={30} />
+            <span><strong>{u.nombre}</strong><small>{rolDe(u)} · {PAISES[u.pais]?.nombre ?? ""}</small></span>
+            {actual && <Icono nombre="check" tam={16} />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** La persona con su saldo; al tocarla se abre el selector de cuentas. */
+function SelectorCuenta({ variante }: { variante: "lateral" | "barra" }) {
+  const { usuario } = useSesion();
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!abierto) return;
+    const fuera = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setAbierto(false);
+    };
+    const escape = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
+    document.addEventListener("mousedown", fuera);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", fuera);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [abierto]);
+  if (!usuario) return null;
+  return (
+    <div className={`cuenta cuenta-${variante}`} ref={ref}>
+      <button type="button" className="cuenta-boton" onClick={() => setAbierto((a) => !a)} aria-expanded={abierto} aria-haspopup="menu" aria-label={`Cuenta de ${usuario.nombre}`}>
+        <Avatar usuario={usuario} tam={variante === "barra" ? 34 : 36} />
+        {variante === "lateral" && (
+          <span className="cuenta-texto">
+            <strong>{usuario.nombre}</strong>
+            <small>Saldo Belo {usd(usuario.saldoUsd, true)}</small>
+          </span>
+        )}
+        <svg className="cuenta-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d={variante === "lateral" ? "M7 14l5-5 5 5" : "M7 10l5 5 5-5"} />
+        </svg>
+      </button>
+      {abierto && (
+        <div className="cuenta-menu">
+          <ListaCuentas onElegir={() => setAbierto(false)} />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -111,7 +176,7 @@ function VivoEn({ compacto }: { compacto?: boolean }) {
 }
 
 export function Layout() {
-  const { usuario, error, version, pais } = useSesion();
+  const { error, version } = useSesion();
   const [mas, setMas] = useState(false);
   const ubicacion = useLocation();
   const enMas = !MOVIL.some((m) => (m.a === "/" ? ubicacion.pathname === "/" : ubicacion.pathname.startsWith(m.a)));
@@ -136,17 +201,8 @@ export function Layout() {
           ))}
         </nav>
         <div className="lateral-pie">
-          {usuario && (
-            <div className="quien">
-              <Avatar usuario={usuario} tam={36} />
-              <div>
-                <strong>{usuario.nombre}</strong>
-                <small>Saldo Belo {usd(usuario.saldoUsd, true)} · {enMoneda(usuario.saldoUsd, pais)}</small>
-              </div>
-            </div>
-          )}
+          <SelectorCuenta variante="lateral" />
           <VivoEn />
-          <Perfil />
           <p><Icono nombre="candado" tam={14} /> La plata de las cajitas queda en Belo y con su aliado regulado: nadie la mueve por fuera, ni la líder.</p>
         </div>
       </aside>
@@ -157,19 +213,8 @@ export function Layout() {
             <Logo />
           </NavLink>
           <div className="barra-derecha">
-            <div className="solo-tablet">
-              <Perfil />
-            </div>
-            <span className="solo-movil"><VivoEn compacto /></span>
-            {usuario && (
-              <div className="barra-usuario">
-                <div className="barra-saldo">
-                  <small>Saldo Belo · {enMoneda(usuario.saldoUsd, pais)}</small>
-                  <strong>{usd(usuario.saldoUsd, true)}</strong>
-                </div>
-                <Avatar usuario={usuario} tam={34} />
-              </div>
-            )}
+            <VivoEn compacto />
+            <SelectorCuenta variante="barra" />
           </div>
         </header>
         <nav className="pestanas">
@@ -179,9 +224,6 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="solo-movil ver-como-movil">
-          <Perfil />
-        </div>
         <main className="contenido">
           {error ? <div className="aviso error">{error}</div> : <Outlet key={version} />}
         </main>
@@ -204,6 +246,9 @@ export function Layout() {
         <div className="hoja-fondo" onClick={() => setMas(false)}>
           <div className="hoja" onClick={(e) => e.stopPropagation()}>
             <div className="hoja-asa" />
+            <div className="hoja-cuenta">
+              <ListaCuentas onElegir={() => setMas(false)} />
+            </div>
             {SECCIONES.map((s) => (
               <div key={s.titulo} style={{ marginBottom: 10 }}>
                 <div className="menu-seccion">{s.titulo}</div>
@@ -217,7 +262,6 @@ export function Layout() {
                 </div>
               </div>
             ))}
-            <VivoEn />
           </div>
         </div>
       )}
