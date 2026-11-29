@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import type { Inicio } from "../api";
 import { useSesion } from "../sesion";
-import { PAISES, PAISES_BELO, enMoneda, usd } from "../util";
+import { PAISES, PAISES_BELO, enMoneda, usd, useApi } from "../util";
 import { Avatar } from "./Basicos";
 import { Icono, type NombreIcono } from "./Icono";
 import { BotonVerificar } from "./Social";
@@ -55,12 +56,37 @@ const SECCIONES: { titulo: string; enlaces: Enlace[] }[] = [
 ];
 
 const TODOS = SECCIONES.flatMap((s) => s.enlaces);
+/** Menú inferior del celular, como en el documento: uno para las cajitas sociales (vistas 1 a 9)… */
 const MOVIL: Enlace[] = [
   { a: "/", texto: "Inicio", icono: "inicio" },
   { a: "/mi-cajita", texto: "Mi cajita", icono: "alcancia" },
   { a: "/garantia", texto: "Garantía", icono: "escudo" },
   { a: "/lider", texto: "Líder", icono: "lider" },
 ];
+/** …y otro para las cajitas con intención (vistas 10 a 15): Inicio, Intención, Red y Grupos. */
+const movilIntencion = (red: string): Enlace[] => [
+  { a: "/", texto: "Inicio", icono: "inicio" },
+  { a: "/cajitas", texto: "Intención", icono: "objetivo" },
+  { a: red, texto: "Red", icono: "red" },
+  { a: "/mi-cajita", texto: "Grupos", icono: "referidos" },
+];
+const RUTA_INTENCION = /^\/(ingreso|cajitas|nodos|por-recibir|referidos)(\/|$)/;
+const RUTA_SOCIAL = /^\/(mi-cajita|garantia|lider|familia|seguridad|conexion|chat)(\/|$)/;
+
+/** Qué pestaña del menú inferior queda marcada para la ruta actual. */
+function pestanaActiva(ruta: string, intencion: boolean): string | null {
+  if (ruta === "/") return "Inicio";
+  if (intencion) {
+    if (/^\/(cajitas\/(?!nueva)[^/]+|nodos\/)/.test(ruta)) return "Red";
+    if (/^\/(cajitas|ingreso)(\/|$)/.test(ruta)) return "Intención";
+    if (/^\/(mi-cajita|garantia|lider)(\/|$)/.test(ruta)) return "Grupos";
+    return null;
+  }
+  if (/^\/mi-cajita(\/|$)/.test(ruta)) return "Mi cajita";
+  if (/^\/garantia(\/|$)/.test(ruta)) return "Garantía";
+  if (/^\/lider(\/|$)/.test(ruta)) return "Líder";
+  return null;
+}
 
 export function Logo({ blanco }: { blanco?: boolean }) {
   return (
@@ -178,8 +204,13 @@ function VivoEn({ compacto }: { compacto?: boolean }) {
 export function Layout() {
   const { error, version } = useSesion();
   const [mas, setMas] = useState(false);
-  const ubicacion = useLocation();
-  const enMas = !MOVIL.some((m) => (m.a === "/" ? ubicacion.pathname === "/" : ubicacion.pathname.startsWith(m.a)));
+  const ruta = useLocation().pathname;
+  // Quien tiene cajitas con intención ve el menú de intención en su inicio (como Ana en el documento).
+  const inicio = useApi<Inicio>(`/inicio?v=${version}`);
+  const principal = inicio.datos?.principal?.resumen.cajita.id;
+  const intencion = RUTA_INTENCION.test(ruta) || (!RUTA_SOCIAL.test(ruta) && (inicio.datos?.cajitas.length ?? 0) > 0);
+  const menuMovil = intencion ? movilIntencion(principal ? `/cajitas/${principal}` : "/cajitas") : MOVIL;
+  const activa = pestanaActiva(ruta, intencion);
   return (
     <div className="app">
       <aside className="lateral">
@@ -230,13 +261,13 @@ export function Layout() {
       </div>
 
       <nav className="menu-movil">
-        {MOVIL.map((m) => (
-          <NavLink key={m.a} to={m.a} end={m.a === "/"} className="enlace-movil">
+        {menuMovil.map((m) => (
+          <NavLink key={m.texto} to={m.a} className={() => "enlace-movil" + (activa === m.texto ? " active" : "")}>
             <Icono nombre={m.icono} />
             {m.texto}
           </NavLink>
         ))}
-        <button className={"enlace-movil" + (enMas ? " active" : "")} onClick={() => setMas(true)} style={{ border: 0, background: enMas ? undefined : "none", cursor: "pointer" }}>
+        <button className={"enlace-movil" + (activa === null ? " active" : "")} onClick={() => setMas(true)} style={{ border: 0, background: activa === null ? undefined : "none", cursor: "pointer" }}>
           <Icono nombre="menu" />
           Más
         </button>

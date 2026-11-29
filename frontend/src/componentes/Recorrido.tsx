@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { EstadoNodo } from "../api";
+import { useEsMovil } from "../util";
 
 /** El recorrido de punta a punta de una cajita con intención (8 pasos del documento). */
 export const PASOS_RECORRIDO = ["Ingreso", "Intención", "Red", "Vincular", "Aceptación", "Ahorro", "Check", "Liberación"] as const;
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function Recorrido({ paso, cajitaId, nodoId }: Props) {
+  const movil = useEsMovil();
   const destino = (i: number): string | null => {
     switch (i) {
       case 1: return "/ingreso";
@@ -29,6 +31,29 @@ export function Recorrido({ paso, cajitaId, nodoId }: Props) {
       default: return nodoId ? `/nodos/${nodoId}` : null;
     }
   };
+  // En el celular, una sola línea: «Paso 3 de 8 · Red» y 8 segmentos (nada queda cortado).
+  if (movil) {
+    return (
+      <nav className="recorrido-compacto" aria-label="Recorrido de la cajita con intención">
+        <div className="recorrido-compacto-texto">
+          <span>Paso {paso} de {PASOS_RECORRIDO.length}</span>
+          <strong>{PASOS_RECORRIDO[paso - 1]}</strong>
+        </div>
+        <div className="recorrido-segmentos">
+          {PASOS_RECORRIDO.map((p, k) => {
+            const i = k + 1;
+            const clase = i === paso ? "actual" : i < paso ? "hecho" : "";
+            const a = destino(i);
+            return a ? (
+              <Link key={p} to={a} className={clase} aria-label={`Paso ${i}: ${p}`} aria-current={i === paso ? "step" : undefined} />
+            ) : (
+              <span key={p} className={clase} aria-label={`Paso ${i}: ${p}`} />
+            );
+          })}
+        </div>
+      </nav>
+    );
+  }
   return (
     <nav className="recorrido" aria-label="Recorrido de la cajita con intención">
       {PASOS_RECORRIDO.map((p, k) => {

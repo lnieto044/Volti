@@ -86,7 +86,6 @@ export function MiCajita() {
 
   return (
     <>
-      <SelectorGrupo lista={lista.datos} activo={g.id} base="/mi-cajita" />
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Cajita social con líder</span>
         <h1>Cajita «{g.nombre}»</h1>
@@ -95,6 +94,7 @@ export function MiCajita() {
           {g.estado === "activa" ? ` · turno ${g.turnoActual} de ${g.personas}` : g.estado === "invitando" ? ` · faltan ${g.personas - d.miembrosCount} para empezar` : " · cerrada"}
         </p>
       </div>
+      <SelectorGrupo lista={lista.datos} activo={g.id} base="/mi-cajita" />
 
       {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
       {g.estado === "invitando" && (

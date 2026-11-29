@@ -69,12 +69,12 @@ export function Garantia() {
 
   return (
     <>
-      <SelectorGrupo lista={lista.datos} activo={g.id} base="/garantia" />
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Garantía solidaria</span>
         <h1>Si alguien falla, el grupo no pierde</h1>
         <p className="muted">Cada persona deja el {g.reservaPct} % de su cuota en una reserva bloqueada. Es una alcancía de Belo, pero del grupo. Así el atraso de uno no perjudica al resto.</p>
       </div>
+      <SelectorGrupo lista={lista.datos} activo={g.id} base="/garantia" />
 
       <div className="stats-cuatro">
         <Stat destacado etiqueta="Reserva disponible" valor={<Cifra valor={d.reserva.disponibleUsd} formato={(v) => usd(Math.round(v))} />} />

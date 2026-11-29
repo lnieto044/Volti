@@ -418,6 +418,9 @@
   .stats-grid > .stat.destacado:first-child ~ .stat:last-child:nth-child(even) { grid-column: 1 / -1; }
 }
 
+/* Las etiquetas de las alertas no se estiran (en computador y celular) */
+.alerta-item .pildora { align-self: start; justify-self: end; }
+
 /* Valores a la derecha en las listas de datos */
 .lineas li > :last-child:not(:first-child) { text-align: right; min-width: 0; }
 .lineas li > :first-child:not(:last-child) { flex: none; max-width: 55%; }
@@ -438,7 +441,6 @@
   .stats-tres .stat.destacado .stat-valor, .stats-cuatro .stat.destacado .stat-valor, .stats-grid .stat.destacado .stat-valor { font-size: clamp(1.5rem, 7.4vw, 1.9rem); }
   .stat { padding: 14px; }
 
-  .alerta-item .pildora { align-self: start; justify-self: end; }
   .segmentado.grande button { padding: 9px 6px; font-size: 0.82rem; white-space: nowrap; }
   .acciones-cuatro, .acciones-intencion { gap: 8px; }
   .flotante-verificar { right: 14px; bottom: 82px; }
@@ -446,3 +448,14 @@
   .lineas li { font-size: 0.86rem; }
   .botones > .boton:not(.chico):not(.enlace) { flex: 1 1 auto; }
 }
+/* Recorrido compacto del celular */
+.recorrido-compacto { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 10px 14px; background: #fff; border: 1px solid var(--linea); border-radius: 14px; }
+.recorrido-compacto-texto { display: flex; flex-direction: column; line-height: 1.2; flex: none; }
+.recorrido-compacto-texto span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.recorrido-compacto-texto strong { font-size: 0.92rem; color: var(--violeta); }
+.recorrido-segmentos { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.recorrido-segmentos > * { display: block; height: 22px; padding: 8px 0; background: var(--linea); background-clip: content-box; border-radius: 99px; }
+.recorrido-segmentos > .hecho { background-color: #b9a9ff; }
+.recorrido-segmentos > .actual { background-color: var(--violeta); }
+/* En el celular, como en el documento, cada vista empieza directo con su título (sin migas de pan) */
+@media (max-width: 639px) { .migas { display: none; } }
