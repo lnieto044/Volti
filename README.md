@@ -8,7 +8,7 @@
 
 Propuesta fintech para el reto **«Plata sin fronteras» de Belo** · hackathon **30X Makers** · mercado de entrada: Colombia
 
-[**▶ Probar el prototipo en vivo**](https://volti-ruby.vercel.app) · [Arquitectura](#arquitectura) · [Flujos](#flujos-principales) · [Ejecutar localmente](#ejecutar-localmente) · [Alcance](#seguridad-alcance-y-límites)
+[**▶ Probar el prototipo en vivo**](https://volti-ruby.vercel.app) · [Arquitectura](#arquitectura) · [Flujos](#flujos-principales) · [Ejecutar localmente](#ejecutar-localmente) · [Alcance](#seguridad-alcance-y-límites) · [Equipo](#equipo)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)
@@ -440,39 +440,56 @@ vercel.json             reescrituras, encabezados de seguridad y caché
 
 Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el contexto del hackathon **30X Makers**.
 
-### Video de demo, infografía y pitch
+### Entregables del reto
 
-- [Ver video de demo, infografía de uso de las Cajitas con intención y pitch](https://drive.google.com/drive/folders/12fuvTIsto3n2wrz6eAykSJkLMcS3uyE7?usp=drive_link)
+| Entregable | Estado | Dónde verlo |
+|---|:---:|---|
+| Repositorio público con todo el código fuente | ✅ | Este repositorio |
+| README que explica la aplicación, sus flujos y su arquitectura | ✅ | [Qué propone](#qué-propone-volti) · [Arquitectura](#arquitectura) · [Flujos](#flujos-principales) |
+| Solución hecha con código, no con herramientas no-code | ✅ | TypeScript de punta a punta, 44 pruebas automáticas |
+| Prototipo funcionando y publicado | ✅ | [volti-ruby.vercel.app](https://volti-ruby.vercel.app) |
+| Video de demo, infografía de uso de las cajitas con intención y pitch | ✅ | [Carpeta en Google Drive](https://drive.google.com/drive/folders/12fuvTIsto3n2wrz6eAykSJkLMcS3uyE7?usp=drive_link) |
 
-## 👩‍💻 Autores
+## Equipo
+
+Somos cuatro personas y trabajamos en los **cuatro roles que define el documento del reto**; todo el equipo participó en cada uno, incluido el desarrollo de la plataforma.
+
+| Rol | Responsabilidades |
+|---|---|
+| **Producto y pitch** | Narrativa, guion de 3 minutos, ensayo y respuestas a preguntas del jurado |
+| **Frontend y UX** | Vistas de la plataforma, pruebas en celular y demo en vivo |
+| **Datos, IA y seguridad** | Verificador de estafas, casos de prueba, datos de demostración y checklist de cumplimiento |
+| **Investigación y documentación** | Fuentes en APA, documento del proyecto, repositorio público y publicaciones de Construye en Público |
+
+<p align="center"><img src="docs/img/equipo.svg" alt="Equipo VOLTI: Jhader Alvino Garcia, Lizbeth Grisales Castro, Luis Guillermo Nieto y Paula Katerin Barrera Ravelo, con los logros del equipo" width="100%" /></p>
 
 <table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="docs/img/lizbeth-grisales.png" width="150" height="150" alt="Lizbeth Grisales Castro" style="object-fit: cover; border-radius: 50%;" /><br />
-      <strong>Lizbeth Grisales Castro</strong><br />
-      lizgricas@gmail.com<br />
-      +57 3008333775
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/img/luis-guillermo-nieto.jpg" width="150" height="150" alt="Luis Guillermo Nieto" style="object-fit: cover; border-radius: 50%;" /><br />
-      <strong>Luis Guillermo Nieto</strong><br />
-      guillermonieto.2003@gmail.com<br />
-      +57 3133898638
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/img/paula-katerin-barrera.jpeg" width="150" height="150" alt="Paula Katerin Barrera Ravelo" style="object-fit: cover; border-radius: 50%;" /><br />
-      <strong>Paula Katerin Barrera Ravelo</strong><br />
-      paubarrera2006@gmail.com<br />
-      +57 3194037557
-    </td>
-    <td align="center" width="25%">
-      <div style="width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#583DF5,#14122B);display:flex;align-items:center;justify-content:center;color:white;font-size:48px;font-weight:700;">JA</div><br />
-      <strong>Jhader Alvino Garcia</strong><br />
-      jhaderalvinogarcia4@gmail.com<br />
-      +51 935 114 777
-    </td>
-  </tr>
+<tr>
+<td align="center" valign="top" width="25%">
+<img src="docs/img/equipo/jhader.svg" width="150" alt="Jhader Alvino Garcia" /><br/>
+<b>Jhader Alvino Garcia</b><br/>
+<sub>Desarrollo full stack</sub><br/><br/>
+<sub>Producto y pitch · Frontend y UX · Datos, IA y seguridad · Investigación y documentación</sub>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/img/equipo/lizbeth-grisales-castro.jpg" width="150" alt="Lizbeth Grisales Castro" /><br/>
+<b>Lizbeth Grisales Castro</b><br/>
+<sub>Desarrolladora Full Stack · Data &amp; AI</sub><br/><br/>
+<sub>React · JavaScript · TypeScript · Node.js · Python · SQL · Firebase · APIs REST · análisis e integración de datos · dashboards · automatización con n8n y Make · inteligencia artificial · documentación técnica</sub>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/img/equipo/luis-guillermo-nieto.jpg" width="150" alt="Luis Guillermo Nieto" /><br/>
+<b>Luis Guillermo Nieto</b><br/>
+<sub>Ingeniero de Sistemas · Full Stack</sub><br/><br/>
+<sub>Node.js · Next.js · React · TypeScript · APIs REST · IA y seguridad · fintech · inclusión financiera · IA aplicada · ciberseguridad y pagos en LATAM</sub>
+</td>
+<td align="center" valign="top" width="25%">
+<img src="docs/img/equipo/paula-katerin-barrera-ravelo.jpg" width="150" alt="Paula Katerin Barrera Ravelo" /><br/>
+<b>Paula Katerin Barrera Ravelo</b><br/>
+<sub>Desarrollo full stack</sub><br/><br/>
+<sub>Producto y pitch · Frontend y UX · Datos, IA y seguridad · Investigación y documentación</sub>
+</td>
+</tr>
 </table>
 
 <div align="center"><br/><b>VOLTI — Ahorra con propósito, construye sin fronteras.</b></div>
