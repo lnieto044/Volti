@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-495.2 -709.7 1265.8 966.7" width="1266" height="967" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Arquitectura de VOLTI">
+<title>Arquitectura de VOLTI</title>
+<defs>
+  <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1745"/><stop offset="1" stop-color="#0d0b22"/></linearGradient>
+  <radialGradient id="brillo" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#5b3df5" stop-opacity="0.35"/><stop offset="1" stop-color="#5b3df5" stop-opacity="0"/></radialGradient>
+  <pattern id="malla" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.08)"/></pattern>
+</defs>
+<style>.flota{animation:flota 4s ease-in-out infinite}.flota2{animation:flota 4s ease-in-out -2s infinite}@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.late{animation:late 1.6s ease-in-out infinite}@keyframes late{0%,100%{opacity:1}50%{opacity:.35}}</style>
+<rect x="-495.2" y="-709.7" width="1265.8" height="966.7" rx="26" fill="url(#fondo)"/>
+<rect x="-495.2" y="-709.7" width="1265.8" height="966.7" rx="26" fill="url(#malla)"/>
+<rect x="-495.2" y="-709.7" width="1265.8" height="966.7" rx="26" fill="url(#brillo)"/>
+<text x="-461.2" y="-663.7" font-size="26" font-weight="800" fill="#ffffff">Arquitectura de VOLTI</text>
+<text x="-461.2" y="-637.7" font-size="15" fill="rgba(255,255,255,0.65)">Cuatro capas en un solo repositorio · la plata siempre queda en Belo y con su aliado regulado</text>
+<g class=""><polygon points="-147.2,85.0 88.3,221.0 88.3,202.3 -147.2,66.3" fill="#0d8c66"/><polygon points="235.6,136.0 88.3,221.0 88.3,202.3 235.6,117.3" fill="#096348"/><polygon points="0.0,-18.7 235.6,117.3 88.3,202.3 -147.2,66.3" fill="#3ab08d" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></g>
+<g class="flota"><polygon points="-75.1,43.4 -32.4,68.0 -32.4,51.0 -75.1,26.4" fill="#42a185"/><polygon points="11.8,42.5 -32.4,68.0 -32.4,51.0 11.8,25.5" fill="#2f715e"/><polygon points="-30.9,0.9 11.8,25.5 -32.4,51.0 -75.1,26.4" fill="#6bc4aa" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="-31.8" y="29.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Usuarios</text>
+<g class="flota2"><polygon points="-19.1,75.7 23.6,100.3 23.6,83.3 -19.1,58.7" fill="#42a185"/><polygon points="67.7,74.8 23.6,100.3 23.6,83.3 67.7,57.8" fill="#2f715e"/><polygon points="25.0,33.2 67.7,57.8 23.6,83.3 -19.1,58.7" fill="#6bc4aa" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="24.1" y="62.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Cajitas</text>
+<g class="flota"><polygon points="36.8,107.9 79.5,132.6 79.5,115.6 36.8,90.9" fill="#42a185"/><polygon points="123.7,107.1 79.5,132.6 79.5,115.6 123.7,90.1" fill="#2f715e"/><polygon points="81.0,65.4 123.7,90.1 79.5,115.6 36.8,90.9" fill="#6bc4aa" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="80.1" y="94.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Cuotas</text>
+<g class="flota2"><polygon points="92.8,140.3 135.4,164.9 135.4,147.9 92.8,123.2" fill="#42a185"/><polygon points="179.6,139.4 135.4,164.9 135.4,147.9 179.6,122.4" fill="#2f715e"/><polygon points="136.9,97.7 179.6,122.4 135.4,147.9 92.8,123.2" fill="#6bc4aa" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="136.0" y="126.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Hitos</text>
+<text x="-165.2" y="69.7" text-anchor="end" font-size="17" font-weight="800" fill="#ffffff" class="">Datos · PostgreSQL (Neon)</text>
+<text x="-165.2" y="89.7" text-anchor="end" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.62)" class="">17 colecciones · 4.059 registros</text>
+<g class=""><polygon points="-147.2,-57.8 88.3,78.2 88.3,59.5 -147.2,-76.5" fill="#3729a2"/><polygon points="235.6,-6.8 88.3,78.2 88.3,59.5 235.6,-25.5" fill="#271d72"/><polygon points="0.0,-161.5 235.6,-25.5 88.3,59.5 -147.2,-76.5" fill="#6254c5" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></g>
+<g class="flota"><polygon points="-75.1,-99.4 -32.4,-74.8 -32.4,-91.8 -75.1,-116.4" fill="#6257b2"/><polygon points="11.8,-100.3 -32.4,-74.8 -32.4,-91.8 11.8,-117.3" fill="#453d7d"/><polygon points="-30.9,-141.9 11.8,-117.3 -32.4,-91.8 -75.1,-116.4" fill="#897fd4" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="-31.8" y="-113.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Turnos</text>
+<g class="flota2"><polygon points="-19.1,-67.1 23.6,-42.5 23.6,-59.5 -19.1,-84.1" fill="#6257b2"/><polygon points="67.7,-68.0 23.6,-42.5 23.6,-59.5 67.7,-85.0" fill="#453d7d"/><polygon points="25.0,-109.6 67.7,-85.0 23.6,-59.5 -19.1,-84.1" fill="#897fd4" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="24.1" y="-80.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Reserva</text>
+<g class="flota"><polygon points="36.8,-34.9 79.5,-10.2 79.5,-27.2 36.8,-51.9" fill="#6257b2"/><polygon points="123.7,-35.7 79.5,-10.2 79.5,-27.2 123.7,-52.7" fill="#453d7d"/><polygon points="81.0,-77.4 123.7,-52.7 79.5,-27.2 36.8,-51.9" fill="#897fd4" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="80.1" y="-48.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Nodos</text>
+<g class="flota2"><polygon points="92.8,-2.6 135.4,22.1 135.4,5.1 92.8,-19.6" fill="#6257b2"/><polygon points="179.6,-3.4 135.4,22.1 135.4,5.1 179.6,-20.4" fill="#453d7d"/><polygon points="136.9,-45.1 179.6,-20.4 135.4,5.1 92.8,-19.6" fill="#897fd4" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="136.0" y="-16.1" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Pool</text>
+<text x="-165.2" y="-73.2" text-anchor="end" font-size="17" font-weight="800" fill="#ffffff" class="">Dominio y servicios</text>
+<text x="-165.2" y="-53.2" text-anchor="end" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.62)" class="">reglas puras en TypeScript, con 44 pruebas</text>
+<g class=""><polygon points="-147.2,-200.6 88.3,-64.6 88.3,-83.3 -147.2,-219.3" fill="#5036d8"/><polygon points="235.6,-149.6 88.3,-64.6 88.3,-83.3 235.6,-168.3" fill="#382698"/><polygon points="0.0,-304.3 235.6,-168.3 88.3,-83.3 -147.2,-219.3" fill="#7960f7" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></g>
+<g class="flota"><polygon points="-75.1,-242.3 -32.4,-217.6 -32.4,-234.6 -75.1,-259.3" fill="#7461da"/><polygon points="11.8,-243.1 -32.4,-217.6 -32.4,-234.6 11.8,-260.1" fill="#52449a"/><polygon points="-30.9,-284.8 11.8,-260.1 -32.4,-234.6 -75.1,-259.3" fill="#9a88f9" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="-31.8" y="-255.8" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Rutas</text>
+<g class="flota2"><polygon points="-19.1,-209.9 23.6,-185.3 23.6,-202.3 -19.1,-226.9" fill="#7461da"/><polygon points="67.7,-210.8 23.6,-185.3 23.6,-202.3 67.7,-227.8" fill="#52449a"/><polygon points="25.0,-252.4 67.7,-227.8 23.6,-202.3 -19.1,-226.9" fill="#9a88f9" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="24.1" y="-223.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Sesión</text>
+<g class="flota"><polygon points="36.8,-177.7 79.5,-153.0 79.5,-170.0 36.8,-194.7" fill="#7461da"/><polygon points="123.7,-178.5 79.5,-153.0 79.5,-170.0 123.7,-195.5" fill="#52449a"/><polygon points="81.0,-220.2 123.7,-195.5 79.5,-170.0 36.8,-194.7" fill="#9a88f9" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="80.1" y="-191.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">zod</text>
+<g class="flota2"><polygon points="92.8,-145.4 135.4,-120.7 135.4,-137.7 92.8,-162.4" fill="#7461da"/><polygon points="179.6,-146.2 135.4,-120.7 135.4,-137.7 179.6,-163.2" fill="#52449a"/><polygon points="136.9,-187.9 179.6,-163.2 135.4,-137.7 92.8,-162.4" fill="#9a88f9" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="136.0" y="-158.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Webhook</text>
+<text x="-165.2" y="-216.0" text-anchor="end" font-size="17" font-weight="800" fill="#ffffff" class="">API · Express en Vercel</text>
+<text x="-165.2" y="-196.0" text-anchor="end" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.62)" class="">60+ rutas · validación zod · webhooks</text>
+<g class=""><polygon points="-147.2,-343.4 88.3,-207.4 88.3,-226.1 -147.2,-362.1" fill="#6d51e0"/><polygon points="235.6,-292.4 88.3,-207.4 88.3,-226.1 235.6,-311.1" fill="#4d399e"/><polygon points="0.0,-447.1 235.6,-311.1 88.3,-226.1 -147.2,-362.1" fill="#9479ff" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></g>
+<g class="flota"><polygon points="-75.1,-385.1 -32.4,-360.4 -32.4,-377.4 -75.1,-402.1" fill="#8a75e0"/><polygon points="11.8,-385.9 -32.4,-360.4 -32.4,-377.4 11.8,-402.9" fill="#61529e"/><polygon points="-30.9,-427.6 11.8,-402.9 -32.4,-377.4 -75.1,-402.1" fill="#af9bff" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="-31.8" y="-398.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Inicio</text>
+<g class="flota2"><polygon points="-19.1,-352.8 23.6,-328.1 23.6,-345.1 -19.1,-369.8" fill="#8a75e0"/><polygon points="67.7,-353.6 23.6,-328.1 23.6,-345.1 67.7,-370.6" fill="#61529e"/><polygon points="25.0,-395.3 67.7,-370.6 23.6,-345.1 -19.1,-369.8" fill="#af9bff" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="24.1" y="-366.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Cajitas</text>
+<g class="flota"><polygon points="36.8,-320.5 79.5,-295.8 79.5,-312.8 36.8,-337.5" fill="#8a75e0"/><polygon points="123.7,-321.3 79.5,-295.8 79.5,-312.8 123.7,-338.3" fill="#61529e"/><polygon points="81.0,-363.0 123.7,-338.3 79.5,-312.8 36.8,-337.5" fill="#af9bff" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="80.1" y="-334.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Nodos</text>
+<g class="flota2"><polygon points="92.8,-288.2 135.4,-263.5 135.4,-280.5 92.8,-305.2" fill="#8a75e0"/><polygon points="179.6,-289.0 135.4,-263.5 135.4,-280.5 179.6,-306.0" fill="#61529e"/><polygon points="136.9,-330.7 179.6,-306.0 135.4,-280.5 92.8,-305.2" fill="#af9bff" stroke="rgba(255,255,255,0.6)" stroke-width="1"/></g>
+<text x="136.0" y="-301.7" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="">Seguridad</text>
+<text x="-165.2" y="-358.8" text-anchor="end" font-size="17" font-weight="800" fill="#ffffff" class="">Web · React 18 + Vite</text>
+<text x="-165.2" y="-338.8" text-anchor="end" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.62)" class="">15 vistas · celular, tablet y computador</text>
+<path d="M82.4,-224.4 Q82.4,-162.4 82.4,-100.3" fill="none" stroke="#c9bdff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#c9bdff" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.6s" begin="0s" repeatCount="indefinite" path="M82.4,-224.4 Q82.4,-162.4 82.4,-100.3"/></circle>
+<circle r="4.5" fill="#4fd1a5" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M64.8,-110.5 Q64.8,-172.6 64.8,-234.6"/></circle>
+<path d="M82.4,-81.6 Q82.4,-19.6 82.4,42.5" fill="none" stroke="#c9bdff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#c9bdff" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M82.4,-81.6 Q82.4,-19.6 82.4,42.5"/></circle>
+<circle r="4.5" fill="#4fd1a5" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.6s" begin="1.2000000000000002s" repeatCount="indefinite" path="M64.8,32.3 Q64.8,-29.8 64.8,-91.8"/></circle>
+<path d="M82.4,61.2 Q82.4,123.3 82.4,185.3" fill="none" stroke="#c9bdff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#c9bdff" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M82.4,61.2 Q82.4,123.3 82.4,185.3"/></circle>
+<circle r="4.5" fill="#4fd1a5" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.6s" begin="1.6s" repeatCount="indefinite" path="M64.8,175.1 Q64.8,113.0 64.8,51.0"/></circle>
+<g class="flota"><polygon points="195.8,-492.2 234.1,-470.1 234.1,-558.5 195.8,-580.6" fill="#252154"/><polygon points="244.4,-476.0 234.1,-470.1 234.1,-558.5 244.4,-564.4" fill="#1a173c"/><polygon points="206.1,-586.5 244.4,-564.4 234.1,-558.5 195.8,-580.6" fill="#504c7d" stroke="rgba(255,255,255,0.7)" stroke-width="1"/></g>
+<text x="220.8" y="-589.7" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" class="">La persona, en su celular</text>
+<path d="M213.5,-483.7 Q148.7,-434.4 83.9,-385.1" fill="none" stroke="#c9bdff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#c9bdff" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M213.5,-483.7 Q148.7,-434.4 83.9,-385.1"/></circle>
+<g class="flota"><polygon points="424.0,-156.4 477.0,-125.8 477.0,-163.2 424.0,-193.8" fill="#1b944b"/><polygon points="530.0,-156.4 477.0,-125.8 477.0,-163.2 530.0,-193.8" fill="#136835"/><polygon points="477.0,-224.4 530.0,-193.8 477.0,-163.2 424.0,-193.8" fill="#47b874" stroke="rgba(255,255,255,0.35)" stroke-width="1"/></g>
+<text x="519.5" y="-163.8" text-anchor="start" font-size="15" font-weight="800" fill="#ffffff" class="">WhatsApp Business</text>
+<text x="519.5" y="-145.8" text-anchor="start" font-size="12" font-weight="500" fill="rgba(255,255,255,0.62)" class="">Cloud API de Meta · invitaciones</text>
+<path d="M161.9,39.1 Q306.2,-93.7 450.5,-190.4" fill="none" stroke="#1fa855" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#1fa855" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M161.9,39.1 Q306.2,-93.7 450.5,-190.4"/></circle>
+<g class="flota2"><polygon points="350.4,-73.1 403.4,-42.5 403.4,-79.9 350.4,-110.5" fill="#bf6926"/><polygon points="456.4,-73.1 403.4,-42.5 403.4,-79.9 456.4,-110.5" fill="#874a1b"/><polygon points="403.4,-141.1 456.4,-110.5 403.4,-79.9 350.4,-110.5" fill="#e08f51" stroke="rgba(255,255,255,0.35)" stroke-width="1"/></g>
+<text x="445.9" y="-80.5" text-anchor="start" font-size="15" font-weight="800" fill="#ffffff" class="">IA · Claude</text>
+<text x="445.9" y="-62.5" text-anchor="start" font-size="12" font-weight="500" fill="rgba(255,255,255,0.62)" class="">verificador de estafas</text>
+<path d="M161.9,30.6 Q269.4,-56.3 376.9,-107.1" fill="none" stroke="#d9772b" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#d9772b" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite" path="M161.9,30.6 Q269.4,-56.3 376.9,-107.1"/></circle>
+<g class="flota"><polygon points="276.8,10.2 329.8,40.8 329.8,3.4 276.8,-27.2" fill="#6d51e0"/><polygon points="382.8,10.2 329.8,40.8 329.8,3.4 382.8,-27.2" fill="#4d399e"/><polygon points="329.8,-57.8 382.8,-27.2 329.8,3.4 276.8,-27.2" fill="#9479ff" stroke="rgba(255,255,255,0.35)" stroke-width="1"/></g>
+<text x="372.3" y="2.8" text-anchor="start" font-size="15" font-weight="800" fill="#ffffff" class="">Belo</text>
+<text x="372.3" y="20.8" text-anchor="start" font-size="12" font-weight="500" fill="rgba(255,255,255,0.62)" class="">KYC · cuentas USD · alcancías</text>
+<path d="M161.9,22.1 Q232.6,-18.9 303.3,-23.8" fill="none" stroke="#7c5cff" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#7c5cff" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite" path="M161.9,22.1 Q232.6,-18.9 303.3,-23.8"/></circle>
+<g class="flota2"><polygon points="203.2,93.5 256.2,124.1 256.2,86.7 203.2,56.1" fill="#07809d"/><polygon points="309.2,93.5 256.2,124.1 256.2,86.7 309.2,56.1" fill="#055a6e"/><polygon points="256.2,25.5 309.2,56.1 256.2,86.7 203.2,56.1" fill="#34a5c0" stroke="rgba(255,255,255,0.35)" stroke-width="1"/></g>
+<text x="298.7" y="86.1" text-anchor="start" font-size="15" font-weight="800" fill="#ffffff" class="">Aliado regulado</text>
+<text x="298.7" y="104.1" text-anchor="start" font-size="12" font-weight="500" fill="rgba(255,255,255,0.62)" class="">custodia y pagos</text>
+<path d="M161.9,13.6 Q195.8,18.5 229.7,59.5" fill="none" stroke="#0891b2" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 7"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<circle r="4.5" fill="#0891b2" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite" path="M161.9,13.6 Q195.8,18.5 229.7,59.5"/></circle>
+</svg>

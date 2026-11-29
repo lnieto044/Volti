@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-127.0 -314.8 967.6 488.8" width="968" height="489" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Flujo del dinero · cajita con intención">
+<title>Flujo del dinero · cajita con intención</title>
+<defs>
+  <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1745"/><stop offset="1" stop-color="#0d0b22"/></linearGradient>
+  <radialGradient id="brillo" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#5b3df5" stop-opacity="0.35"/><stop offset="1" stop-color="#5b3df5" stop-opacity="0"/></radialGradient>
+  <pattern id="malla" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.08)"/></pattern>
+</defs>
+<style>.flota{animation:flota 4s ease-in-out infinite}.flota2{animation:flota 4s ease-in-out -2s infinite}@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.late{animation:late 1.6s ease-in-out infinite}@keyframes late{0%,100%{opacity:1}50%{opacity:.35}}</style>
+<rect x="-127.0" y="-314.8" width="967.6" height="488.8" rx="26" fill="url(#fondo)"/>
+<rect x="-127.0" y="-314.8" width="967.6" height="488.8" rx="26" fill="url(#malla)"/>
+<rect x="-127.0" y="-314.8" width="967.6" height="488.8" rx="26" fill="url(#brillo)"/>
+<text x="-93.0" y="-268.8" font-size="26" font-weight="800" fill="#ffffff">Flujo del dinero · cajita con intención</text>
+<text x="-93.0" y="-242.8" font-size="15" fill="rgba(255,255,255,0.65)">Del cobro en dólares al pago liberado: la plata nunca sale de Belo ni la toca nadie por fuera</text>
+<g class=""><polygon points="-62.4,36.0 0.0,72.0 0.0,43.2 -62.4,7.2" fill="#6d51e0"/><polygon points="62.4,36.0 0.0,72.0 0.0,43.2 62.4,7.2" fill="#4d399e"/><polygon points="0.0,-28.8 62.4,7.2 0.0,43.2 -62.4,7.2" fill="#9479ff" stroke="rgba(255,255,255,0.55)" stroke-width="1"/></g>
+<circle cx="0.0" cy="7.2" r="15" fill="#ffffff"/><text x="0.0" y="12.2" text-anchor="middle" font-size="15" font-weight="800" fill="#7c5cff">1</text>
+<text x="0.0" y="-84.8" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="">Te llega un cobro</text>
+<text x="0.0" y="-64.8" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">US$ 1.200 en tu cuenta</text>
+<text x="0.0" y="-48.8" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">virtual en dólares de Belo</text>
+<line x1="0.0" y1="-40.8" x2="0.0" y2="-12.8" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 4"/>
+<g class=""><polygon points="81.1,36.0 143.4,72.0 143.4,16.2 81.1,-19.8" fill="#5d43e0"/><polygon points="205.8,36.0 143.4,72.0 143.4,16.2 205.8,-19.8" fill="#422f9e"/><polygon points="143.4,-55.8 205.8,-19.8 143.4,16.2 81.1,-19.8" fill="#856cff" stroke="rgba(255,255,255,0.55)" stroke-width="1"/></g>
+<circle cx="143.4" cy="-19.8" r="15" fill="#ffffff"/><text x="143.4" y="-14.8" text-anchor="middle" font-size="15" font-weight="800" fill="#6a4cff">2</text>
+<text x="143.4" y="98.0" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="">Lo diriges</text>
+<text x="143.4" y="118.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">a una cajita con propósito,</text>
+<text x="143.4" y="134.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">meta, plazo y aporte</text>
+<g class=""><polygon points="224.5,36.0 286.8,72.0 286.8,-10.8 224.5,-46.8" fill="#5036d8"/><polygon points="349.2,36.0 286.8,72.0 286.8,-10.8 349.2,-46.8" fill="#382698"/><polygon points="286.8,-82.8 349.2,-46.8 286.8,-10.8 224.5,-46.8" fill="#7960f7" stroke="rgba(255,255,255,0.55)" stroke-width="1"/></g>
+<circle cx="286.8" cy="-46.8" r="15" fill="#ffffff"/><text x="286.8" y="-41.8" text-anchor="middle" font-size="15" font-weight="800" fill="#5b3df5">3</text>
+<text x="286.8" y="-138.8" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="">Red de nodos</text>
+<text x="286.8" y="-118.8" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">cada paso con su monto</text>
+<text x="286.8" y="-102.8" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">y su condición (check)</text>
+<line x1="286.8" y1="-94.8" x2="286.8" y2="-66.8" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 4"/>
+<g class=""><polygon points="367.9,36.0 430.2,72.0 430.2,-37.8 367.9,-73.8" fill="#3762c5"/><polygon points="492.6,36.0 430.2,72.0 430.2,-37.8 492.6,-73.8" fill="#27458b"/><polygon points="430.2,-109.8 492.6,-73.8 430.2,-37.8 367.9,-73.8" fill="#6289e6" stroke="rgba(255,255,255,0.55)" stroke-width="1"/></g>
+<circle cx="430.2" cy="-73.8" r="15" fill="#ffffff"/><text x="430.2" y="-68.8" text-anchor="middle" font-size="15" font-weight="800" fill="#3f6fe0">4</text>
+<text x="430.2" y="98.0" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="">Vinculas</text>
+<text x="430.2" y="118.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">IA de Belo o invitación</text>
+<text x="430.2" y="134.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">personalizada por WhatsApp</text>
+<g class=""><polygon points="511.3,36.0 573.7,72.0 573.7,-64.8 511.3,-100.8" fill="#1a7ea2"/><polygon points="636.0,36.0 573.7,72.0 573.7,-64.8 636.0,-100.8" fill="#135972"/><polygon points="573.7,-136.8 636.0,-100.8 573.7,-64.8 511.3,-100.8" fill="#47a3c5" stroke="rgba(255,255,255,0.55)" stroke-width="1"/></g>
+<circle cx="573.7" cy="-100.8" r="15" fill="#ffffff"/><text x="573.7" y="-95.8" text-anchor="middle" font-size="15" font-weight="800" fill="#1e8fb8">5</text>
+<text x="573.7" y="-192.8" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="">Pago reservado</text>
+<text x="573.7" y="-172.8" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">antes de empezar,</text>
+<text x="573.7" y="-156.8" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">con el aliado regulado</text>
+<line x1="573.7" y1="-148.8" x2="573.7" y2="-120.8" stroke="rgba(255,255,255,0.35)" stroke-dasharray="3 4"/>
+<g class=""><polygon points="654.7,36.0 717.1,72.0 717.1,-91.8 654.7,-127.8" fill="#0d8c66"/><polygon points="779.4,36.0 717.1,72.0 717.1,-91.8 779.4,-127.8" fill="#096348"/><polygon points="717.1,-163.8 779.4,-127.8 717.1,-91.8 654.7,-127.8" fill="#3ab08d" stroke="rgba(255,255,255,0.55)" stroke-width="1"/></g>
+<circle cx="717.1" cy="-127.8" r="15" fill="#ffffff"/><text x="717.1" y="-122.8" text-anchor="middle" font-size="15" font-weight="800" fill="#0f9f74">6</text>
+<text x="717.1" y="98.0" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff" class="">Check y liberación</text>
+<text x="717.1" y="118.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">Belo paga directo a quien</text>
+<text x="717.1" y="134.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="rgba(255,255,255,0.68)" class="">cumplió · comisión 1,5 %</text>
+<path d="M0.0,-10.8 Q71.7,-89.8 143.4,-37.8 Q215.1,-116.8 286.8,-64.8 Q358.5,-143.8 430.2,-91.8 Q501.9,-170.8 573.7,-118.8 Q645.4,-197.8 717.1,-145.8" fill="none" stroke="#ffd166" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+<g><circle r="13" fill="#ffd166" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#7a4b00">$</text><animateMotion dur="7s" repeatCount="indefinite" path="M0.0,-10.8 Q71.7,-89.8 143.4,-37.8 Q215.1,-116.8 286.8,-64.8 Q358.5,-143.8 430.2,-91.8 Q501.9,-170.8 573.7,-118.8 Q645.4,-197.8 717.1,-145.8" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear"/></g>
+<circle cx="717.1" cy="-127.8" r="26" fill="none" stroke="#4fd1a5" stroke-width="3" class="late"/>
+</svg>
