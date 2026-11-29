@@ -109,14 +109,21 @@ function ListaCuentas({ onElegir }: { onElegir?: () => void }) {
   return (
     <div className="cuenta-lista" role="menu">
       <div className="cuenta-actual">
-        <Avatar usuario={usuario} tam={40} />
-        <div>
+        <Avatar usuario={usuario} tam={44} />
+        <div className="cuenta-actual-texto">
           <strong>{usuario.nombre}</strong>
           <small>{usuario.belotag} · {PAISES[usuario.pais]?.nombre ?? ""}</small>
-          <small>Saldo Belo <b>{usd(usuario.saldoUsd, true)}</b> · {enMoneda(usuario.saldoUsd, pais)}</small>
+        </div>
+      </div>
+      <div className="cuenta-saldo">
+        <span>Saldo Belo</span>
+        <div>
+          <strong>{usd(usuario.saldoUsd, true)}</strong>
+          <small>{enMoneda(usuario.saldoUsd, pais)}</small>
         </div>
       </div>
       <div className="cuenta-titulo">Cambiar de cuenta</div>
+      <div className="cuenta-opciones">
       {lista.map((u) => {
         const actual = u.id === usuario.id;
         return (
@@ -130,12 +137,13 @@ function ListaCuentas({ onElegir }: { onElegir?: () => void }) {
               onElegir?.();
             }}
           >
-            <Avatar usuario={u} tam={30} />
-            <span><strong>{u.nombre}</strong><small>{rolDe(u)} · {PAISES[u.pais]?.nombre ?? ""}</small></span>
-            {actual && <Icono nombre="check" tam={16} />}
+            <Avatar usuario={u} tam={34} />
+            <span className="cuenta-opcion-texto"><strong>{u.nombre}</strong><small>{rolDe(u)} · {PAISES[u.pais]?.nombre ?? ""}</small></span>
+            {actual && <Icono nombre="check" tam={18} />}
           </button>
         );
       })}
+      </div>
     </div>
   );
 }
@@ -166,7 +174,7 @@ function SelectorCuenta({ variante }: { variante: "lateral" | "barra" }) {
         {variante === "lateral" && (
           <span className="cuenta-texto">
             <strong>{usuario.nombre}</strong>
-            <small>Saldo Belo {usd(usuario.saldoUsd, true)}</small>
+            <small>Saldo {usd(usuario.saldoUsd, true)}</small>
           </span>
         )}
         <svg className="cuenta-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -182,25 +190,20 @@ function SelectorCuenta({ variante }: { variante: "lateral" | "barra" }) {
   );
 }
 
-function VivoEn({ compacto }: { compacto?: boolean }) {
+/** País donde vive la persona (como «Perú · PEN» en el documento): define la moneda local de los montos. */
+function VivoEn() {
   const { pais, setPais } = useSesion();
   const opciones = Array.from(new Set([...PAISES_BELO, pais])).filter((p) => PAISES[p]);
-  const select = (
-    <select value={pais} onChange={(e) => setPais(e.target.value)} aria-label="País donde vives">
-      {opciones.map((p) => (
-        <option key={p} value={p}>{PAISES[p].nombre} · {PAISES[p].moneda}</option>
-      ))}
-    </select>
-  );
-  if (compacto) return <span className="barra-pais">{select}</span>;
   return (
-    <label className="vivo-en">
-      <span>Vivo en</span>
-      {select}
-    </label>
+    <span className="barra-pais">
+      <select value={pais} onChange={(e) => setPais(e.target.value)} aria-label="País donde vives (moneda local)">
+        {opciones.map((p) => (
+          <option key={p} value={p}>{PAISES[p].nombre} · {PAISES[p].moneda}</option>
+        ))}
+      </select>
+    </span>
   );
 }
-
 export function Layout() {
   const { error, version } = useSesion();
   const [mas, setMas] = useState(false);
@@ -244,7 +247,7 @@ export function Layout() {
             <Logo />
           </NavLink>
           <div className="barra-derecha">
-            <VivoEn compacto />
+            <VivoEn />
             <SelectorCuenta variante="barra" />
           </div>
         </header>
