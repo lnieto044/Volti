@@ -14,6 +14,9 @@ import { estadosDelWebhook, type ServicioWhatsapp } from "./whatsapp";
 
 const COLORES = ["#5B3DF5", "#0F9F74", "#E0679A", "#2F7BFF", "#F08A24", "#0891B2"];
 
+/** Límite diario de invitaciones por persona (sin spam). */
+export const LIMITE_INVITACIONES_DIA = 10;
+
 export function crearServicioVinculos(
   repos: Repos,
   cajitas: ServicioCajitas,
@@ -131,6 +134,12 @@ export function crearServicioVinculos(
       const { n, c } = nodoVinculable(usuarioId, nodoId);
       if (!["por_vincular", "propuesta_enviada", "invitacion_enviada"].includes(n.estado)) {
         throw conflicto("Este nodo ya tiene a alguien vinculado.");
+      }
+      // Sin spam: cada persona envía sus invitaciones, con un límite diario.
+      const hoy = new Date().toISOString().slice(0, 10);
+      const enviadasHoy = repos.invitaciones.donde((i) => i.invitadorId === usuarioId && i.creadaEn.slice(0, 10) === hoy).length;
+      if (enviadasHoy >= LIMITE_INVITACIONES_DIA) {
+        throw conflicto(`Llegaste al límite de ${LIMITE_INVITACIONES_DIA} invitaciones por día. Así evitamos el spam; mañana puedes enviar más.`);
       }
       const invitador = repos.usuarios.buscar(usuarioId)!;
       const codigo = nuevoCodigo();
