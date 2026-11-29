@@ -152,7 +152,7 @@ export function Inicio() {
     <div className="inicio-social">
       <div className="columna">
         <section className="tarjeta globo-tarjeta">
-          <Globo miembros={social.miembros} />
+          <Globo miembros={social.miembros} grupoId={social.grupo.grupo.id} />
         </section>
         <section className="tarjeta cajita-social-tarjeta">
           <div className="cabeza">

@@ -11,3 +11,6 @@ backend/data/db.json
 .vercel
 .vercel
 .env*
+
+# Videos de demostración (pesados; se comparten aparte)
+videos-demo/

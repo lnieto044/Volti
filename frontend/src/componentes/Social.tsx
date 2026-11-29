@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { api, type MiembroVista, type UsuarioPublico } from "../api";
-import { EJEMPLOS, iniciales, usd, useEsMovil, useFlotar } from "../util";
-import { Aviso, BANDERAS, Modal, VERTICALES } from "./Basicos";
+import { api, type DetalleGrupo, type MiembroVista, type UsuarioPublico } from "../api";
+import { EJEMPLOS, ESTADO_CUOTA, PAISES, iniciales, usd, useApi, useEsMovil, useFlotar } from "../util";
+import { Avatar, Aviso, BANDERAS, Modal, VERTICALES } from "./Basicos";
 import { Icono, IconoSvg } from "./Icono";
 
 /** Bandera redonda para dibujar dentro de un SVG grande. */
@@ -31,8 +31,54 @@ export function BanderaSvg({ pais, x, y, r }: { pais: string; x: number; y: numb
   );
 }
 
-/** Vista 1: los freelancers de la cajita conectados desde sus países alrededor del globo. */
-export function Globo({ miembros }: { miembros: { usuario: UsuarioPublico; turno: number }[] }) {
+/** Mes en que le toca el pozo a un turno (el turno 1 cobra el mes en que empezó la cajita). */
+function mesDelTurno(inicio: string | undefined, turno: number) {
+  if (!inicio || !turno) return "";
+  const d = new Date(inicio);
+  d.setUTCMonth(d.getUTCMonth() + turno - 1);
+  return d.toLocaleDateString("es-CO", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+const TONO_PILDORA: Record<string, string> = { ok: "verde", alerta: "ambar", error: "rojo", info: "" };
+
+/** Ficha de una persona del globo: su turno, si ya pagó la cuota de este mes y si ya recibió el pozo. */
+function FichaPersona({ usuario, turno, vista, grupo, onCerrar }: { usuario: UsuarioPublico; turno: number; vista?: MiembroVista; grupo?: DetalleGrupo["grupo"]; onCerrar: () => void }) {
+  const mes = mesDelTurno(grupo?.inicio, turno);
+  const estado = vista?.cuota ? ESTADO_CUOTA[vista.cuota.estado] : null;
+  const pozo = !vista ? "…" : vista.esReceptor ? "Lo recibe este mes" : vista.recibio ? "Ya lo recibió" : turno ? `Lo recibe en ${mes.split(" ")[0]}` : "Turno por sortear";
+  return (
+    <div className="ficha-persona" key={usuario.id} role="region" aria-label={`Ficha de ${usuario.nombre}`}>
+      <div className="ficha-cabeza">
+        <Avatar usuario={usuario} tam={46} />
+        <div>
+          <strong>{usuario.nombre}{vista?.esLider ? " · líder" : ""}</strong>
+          <small>{usuario.ciudad ? `${usuario.ciudad} · ` : ""}{PAISES[usuario.pais]?.nombre ?? ""}{vista ? ` · aporta en ${vista.miembro.moneda}` : ""}</small>
+        </div>
+        <button className="boton-icono" onClick={onCerrar} aria-label="Cerrar la ficha"><Icono nombre="cerrar" tam={18} /></button>
+      </div>
+      <div className="ficha-datos">
+        <div>
+          <span className="et">Turno</span>
+          <strong>{turno ? `${turno} de ${grupo?.personas ?? "…"}` : "Por sortear"}</strong>
+          {mes && <small>{mes}</small>}
+        </div>
+        <div>
+          <span className="et">Cuota de este mes</span>
+          {estado ? <span className={`pildora ${TONO_PILDORA[estado.tono]}`}>{estado.texto}</span> : <strong>{vista ? "Sin cuota aún" : "…"}</strong>}
+          {vista?.cuota && <small>{usd(vista.cuota.montoUsd + vista.cuota.reservaUsd)} con la reserva</small>}
+        </div>
+        <div>
+          <span className="et">El pozo</span>
+          <strong>{pozo}</strong>
+          {vista?.esReceptor && grupo && <small>{usd(grupo.cuotaUsd * grupo.personas)}</small>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Vista 1: los freelancers de la cajita conectados desde sus países alrededor del globo. Al tocar a alguien se ve su ficha. */
+export function Globo({ miembros, grupoId }: { miembros: { usuario: UsuarioPublico; turno: number }[]; grupoId?: string }) {
   const W = 440;
   const H = 400;
   const CX = W / 2;
@@ -41,58 +87,98 @@ export function Globo({ miembros }: { miembros: { usuario: UsuarioPublico; turno
   const lista = miembros.slice(0, 8);
   const mov = useFlotar(lista.length, 5);
   const paso = 360 / Math.max(lista.length, 1);
+  const [sel, setSel] = useState<string | null>(null);
+  const det = useApi<DetalleGrupo>(grupoId ? `/grupos/${grupoId}` : null);
+  const elegido = lista.find((m) => m.usuario.id === sel);
+  const elegir = (id: string) => setSel((s) => (s === id ? null : id));
   return (
-    <svg className="globo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Integrantes de la cajita en sus países">
-      <defs>
-        <radialGradient id="esfera" cx="40%" cy="35%">
-          <stop offset="0" stopColor="#e6e0ff" />
-          <stop offset="0.7" stopColor="#c9bdff" />
-          <stop offset="1" stopColor="#b3a3ff" />
-        </radialGradient>
-        <linearGradient id="rayo-centro" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8f6bff" />
-          <stop offset="1" stopColor="#4f7bff" />
-        </linearGradient>
-      </defs>
-      <circle cx={CX} cy={CY} r={R + 34} fill="#efebff" opacity="0.7" className="respira" style={{ transformOrigin: `${CX}px ${CY}px` }} />
-      <g className="globo-orbita">
-        <ellipse cx={CX} cy={CY} rx={R + 70} ry={R - 10} fill="none" stroke="#c9bdff" strokeWidth="1.4" transform={`rotate(-18 ${CX} ${CY})`} />
-      </g>
-      <g className="globo-orbita inversa">
-        <ellipse cx={CX} cy={CY} rx={R + 62} ry={R - 30} fill="none" stroke="#d9d0ff" strokeWidth="1.2" strokeDasharray="5 7" transform={`rotate(24 ${CX} ${CY})`} />
-      </g>
-      <circle cx={CX} cy={CY} r={R} fill="url(#esfera)" opacity="0.55" />
-      {[R, R * 0.66, R * 0.33].map((rx) => (
-        <ellipse key={rx} cx={CX} cy={CY} rx={rx} ry={R} fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.2" />
-      ))}
-      {[-0.55, 0, 0.55].map((k) => (
-        <ellipse key={k} cx={CX} cy={CY + k * R} rx={Math.sqrt(1 - k * k) * R} ry={R * 0.16} fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.2" />
-      ))}
-      <circle cx={CX} cy={CY} r={R} fill="none" stroke="#fff" strokeWidth="1.5" />
-      {lista.map((m, i) => {
-        const a = ((-90 + i * paso) * Math.PI) / 180;
-        const x = CX + (R + 62) * Math.cos(a) + (mov[i]?.dx ?? 0);
-        const y = CY + (R + 50) * Math.sin(a) + (mov[i]?.dy ?? 0);
-        const px = CX + R * 0.78 * Math.cos(a);
-        const py = CY + R * 0.78 * Math.sin(a);
-        return (
-          <g key={m.usuario.id} className="red-nodo aparece" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
-            <line x1={x} y1={y} x2={px} y2={py} stroke="#8f6bff" strokeWidth="1.6" strokeDasharray="4 5" className="flujo" />
-            <circle cx={px} cy={py} r={9} fill="none" stroke="#8f6bff" strokeWidth="1.5" className="onda" style={{ animationDelay: `${i * 0.3}s` }} />
-            <circle cx={px} cy={py} r={6} fill="#fff" stroke="#5b3df5" strokeWidth="2.5" />
-            <circle cx={x} cy={y} r={27} fill={m.usuario.color} stroke="#fff" strokeWidth="3" />
-            <text x={x} y={y + 6} textAnchor="middle" className="globo-iniciales" style={{ fontSize: 16 }}>{iniciales(m.usuario.nombre)}</text>
-            <BanderaSvg pais={m.usuario.pais} x={x + 19} y={y + 19} r={9} />
-          </g>
-        );
-      })}
-      <circle cx={CX} cy={CY} r={36} fill="url(#rayo-centro)" />
-      <circle cx={CX} cy={CY} r={36} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="6" />
-      <IconoSvg nombre="rayo" x={CX} y={CY} tam={34} color="#ffffff" />
-    </svg>
+    <div className="globo-interactivo">
+      <svg className="globo" viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Integrantes de la cajita en sus países: toca a una persona para ver su turno">
+        <defs>
+          <radialGradient id="esfera" cx="40%" cy="35%">
+            <stop offset="0" stopColor="#e6e0ff" />
+            <stop offset="0.7" stopColor="#c9bdff" />
+            <stop offset="1" stopColor="#b3a3ff" />
+          </radialGradient>
+          <linearGradient id="rayo-centro" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#8f6bff" />
+            <stop offset="1" stopColor="#4f7bff" />
+          </linearGradient>
+        </defs>
+        <circle cx={CX} cy={CY} r={R + 34} fill="#efebff" opacity="0.7" className="respira" style={{ transformOrigin: `${CX}px ${CY}px` }} />
+        <g className="globo-orbita">
+          <ellipse cx={CX} cy={CY} rx={R + 70} ry={R - 10} fill="none" stroke="#c9bdff" strokeWidth="1.4" transform={`rotate(-18 ${CX} ${CY})`} />
+        </g>
+        <g className="globo-orbita inversa">
+          <ellipse cx={CX} cy={CY} rx={R + 62} ry={R - 30} fill="none" stroke="#d9d0ff" strokeWidth="1.2" strokeDasharray="5 7" transform={`rotate(24 ${CX} ${CY})`} />
+        </g>
+        <circle cx={CX} cy={CY} r={R} fill="url(#esfera)" opacity="0.55" />
+        {[R, R * 0.66, R * 0.33].map((rx) => (
+          <ellipse key={rx} cx={CX} cy={CY} rx={rx} ry={R} fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.2" />
+        ))}
+        {[-0.55, 0, 0.55].map((k) => (
+          <ellipse key={k} cx={CX} cy={CY + k * R} rx={Math.sqrt(1 - k * k) * R} ry={R * 0.16} fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.2" />
+        ))}
+        <circle cx={CX} cy={CY} r={R} fill="none" stroke="#fff" strokeWidth="1.5" />
+        {lista.map((m, i) => {
+          const a = ((-90 + i * paso) * Math.PI) / 180;
+          const x = CX + (R + 62) * Math.cos(a) + (mov[i]?.dx ?? 0);
+          const y = CY + (R + 50) * Math.sin(a) + (mov[i]?.dy ?? 0);
+          const px = CX + R * 0.78 * Math.cos(a);
+          const py = CY + R * 0.78 * Math.sin(a);
+          const activa = sel === m.usuario.id;
+          return (
+            <g
+              key={m.usuario.id}
+              className={"red-nodo aparece globo-persona" + (activa ? " activa" : sel ? " atenuada" : "")}
+              style={{ animationDelay: `${0.1 + i * 0.08}s` }}
+              role="button"
+              tabIndex={0}
+              aria-pressed={activa}
+              aria-label={`${m.usuario.nombre}${m.turno ? `, turno ${m.turno}` : ""}`}
+              onClick={() => elegir(m.usuario.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  elegir(m.usuario.id);
+                }
+              }}
+            >
+              <line x1={x} y1={y} x2={px} y2={py} stroke={activa ? "#5b3df5" : "#8f6bff"} strokeWidth={activa ? 2.6 : 1.6} strokeDasharray={activa ? undefined : "4 5"} className={activa ? undefined : "flujo"} />
+              <circle cx={px} cy={py} r={9} fill="none" stroke="#8f6bff" strokeWidth="1.5" className="onda" style={{ animationDelay: `${i * 0.3}s` }} />
+              <circle cx={px} cy={py} r={6} fill="#fff" stroke="#5b3df5" strokeWidth="2.5" />
+              {activa && <circle cx={x} cy={y} r={35} fill="none" stroke="#5b3df5" strokeWidth="2.5" strokeDasharray="5 4" className="gira" style={{ transformOrigin: `${x}px ${y}px` }} />}
+              <circle cx={x} cy={y} r={30} fill="transparent" />
+              <circle cx={x} cy={y} r={27} fill={m.usuario.color} stroke="#fff" strokeWidth="3" />
+              <text x={x} y={y + 6} textAnchor="middle" className="globo-iniciales" style={{ fontSize: 16 }}>{iniciales(m.usuario.nombre)}</text>
+              <BanderaSvg pais={m.usuario.pais} x={x + 19} y={y + 19} r={9} />
+              {m.turno > 0 && (
+                <g>
+                  <circle cx={x - 20} cy={y - 20} r={10} fill={activa ? "#5b3df5" : "#fff"} stroke="#5b3df5" strokeWidth="1.5" />
+                  <text x={x - 20} y={y - 16} textAnchor="middle" style={{ fontSize: 11, fontWeight: 800, fill: activa ? "#fff" : "#5b3df5" }}>{m.turno}</text>
+                </g>
+              )}
+            </g>
+          );
+        })}
+        <circle cx={CX} cy={CY} r={36} fill="url(#rayo-centro)" />
+        <circle cx={CX} cy={CY} r={36} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="6" />
+        <IconoSvg nombre="rayo" x={CX} y={CY} tam={34} color="#ffffff" />
+      </svg>
+      {elegido ? (
+        <FichaPersona
+          usuario={elegido.usuario}
+          turno={elegido.turno}
+          vista={det.datos?.miembros.find((v) => v.usuario.id === elegido.usuario.id)}
+          grupo={det.datos?.grupo}
+          onCerrar={() => setSel(null)}
+        />
+      ) : (
+        <p className="globo-pista"><Icono nombre="usuario" tam={15} /> Toca a una persona para ver su turno y si ya pagó este mes</p>
+      )}
+    </div>
   );
 }
-
 /** Vista 2: orden de turnos, visible para todos. El pozo en el centro y cada miembro con su número de turno. */
 export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { miembros: MiembroVista[]; periodo: number; pozoUsd: number; cuotaUsd: number; receptor?: UsuarioPublico }) {
   // En el celular la red es más alta que ancha y los círculos un poco más chicos: el texto se lee.

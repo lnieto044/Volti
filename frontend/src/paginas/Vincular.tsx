@@ -397,7 +397,8 @@ function InvitarWhatsapp({ nodoId, nodoTitulo, montoUsd, habilidad, disponibleUs
   }
 
   const mensaje = creada?.mensaje ?? vista;
-  const enlace = creada?.enlace ?? `${window.location.origin}/unirse/…`;
+  // El dominio de la vista previa es el del link que de verdad se envía (viene en el mensaje).
+  const enlace = creada?.enlace ?? mensaje.match(/https?:\/\/\S+/)?.[0] ?? `${window.location.origin}/unirse/…`;
   const dominio = enlace.replace(/^https?:\/\//, "").split("/")[0];
 
   return (

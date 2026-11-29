@@ -473,3 +473,25 @@
   .lateral .barra-pais select { width: 100%; max-width: none; background-color: #221f45; border-color: rgba(255, 255, 255, 0.14); color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E"); }
   .lateral .barra-pais select option { color: var(--texto); background: #fff; }
 }
+/* Globo interactivo del inicio: al tocar a alguien se ve su ficha */
+.globo-persona { cursor: pointer; outline: none; }
+.globo-persona.atenuada { filter: grayscale(0.55) opacity(0.45); }
+.globo-persona:focus-visible circle:nth-of-type(4) { stroke: var(--violeta); }
+.globo-pista { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.globo-pista svg { color: var(--violeta); }
+.ficha-persona { margin: 4px 2px 4px; padding: 14px; border: 1px solid #ddd4ff; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px rgba(91, 61, 245, 0.1); animation: aparecer 0.3s ease both; }
+.ficha-cabeza { display: flex; align-items: center; gap: 12px; }
+.ficha-cabeza > div { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.ficha-cabeza strong { font-size: 1rem; color: var(--noche); }
+.ficha-cabeza small { font-size: 0.8rem; color: var(--muted); }
+.ficha-datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.ficha-datos > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 10px 12px; border-radius: 12px; background: var(--fondo); }
+.ficha-datos .et { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.ficha-datos strong { font-size: 0.92rem; color: var(--noche); }
+.ficha-datos small { font-size: 0.76rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .ficha-datos { grid-template-columns: 1fr; gap: 6px; }
+  .ficha-datos > div { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 2px; padding: 9px 12px; }
+  .ficha-datos .et { grid-column: 1; grid-row: 1 / span 2; }
+  .ficha-datos > div > :not(.et) { grid-column: 2; justify-self: end; text-align: right; }
+}
