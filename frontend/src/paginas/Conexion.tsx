@@ -30,8 +30,21 @@ const CHECKLIST: [string, boolean][] = [
   ["Validar con el equipo legal de Belo, país por país, que la cajita no se considere captación de ahorro del público ni financiamiento participativo.", false],
 ];
 
+interface Diagnostico {
+  ok: boolean;
+  numero?: string;
+  nombreVerificado?: string;
+  calidad?: string;
+  verificacion?: string;
+  estado?: string;
+  error?: string;
+}
+
+const CALIDAD: Record<string, [string, string]> = { GREEN: ["Calidad alta", "verde"], YELLOW: ["Calidad media", "ambar"], RED: ["Calidad baja", "rojo"] };
+
 export function Conexion() {
   const { datos, error } = useApi<Integraciones>("/integraciones");
+  const diag = useApi<Diagnostico>(datos?.whatsapp.modo === "meta" ? "/integraciones/whatsapp/diagnostico" : null);
   if (error) return <Aviso tipo="error">{error}</Aviso>;
   if (!datos) return <Cargando />;
   return (
@@ -108,8 +121,24 @@ export function Conexion() {
           <ul className="lista">
             <li>
               <span className="icono-mov entra"><Icono nombre="chat" tam={18} /></span>
-              <div className="lista-texto"><strong>WhatsApp</strong><small>{datos.whatsapp.modo === "meta" ? "API de WhatsApp Business (Meta): envío con plantilla aprobada" : "Enlace directo: la persona elige el contacto y envía desde su WhatsApp"}</small></div>
-              <span className={`pildora ${datos.whatsapp.modo === "meta" ? "verde" : ""}`}>{datos.whatsapp.modo === "meta" ? "Meta" : "Enlace"}</span>
+              <div className="lista-texto">
+                <strong>WhatsApp</strong>
+                <small>
+                  {datos.whatsapp.modo !== "meta"
+                    ? "Enlace directo: la persona elige el contacto y envía desde su WhatsApp"
+                    : !diag.datos
+                      ? "API de WhatsApp Business (Meta) · comprobando la conexión…"
+                      : diag.datos.ok
+                        ? `WhatsApp Business ${diag.datos.numero ?? ""}${diag.datos.nombreVerificado ? ` · ${diag.datos.nombreVerificado}` : ""} · plantilla aprobada e invitaciones automáticas`
+                        : `No se pudo conectar con Meta: ${diag.datos.error}`}
+                </small>
+              </div>
+              {datos.whatsapp.modo === "meta" && diag.datos?.ok && diag.datos.calidad && CALIDAD[diag.datos.calidad] && (
+                <span className={`pildora ${CALIDAD[diag.datos.calidad][1]}`}>{CALIDAD[diag.datos.calidad][0]}</span>
+              )}
+              <span className={`pildora ${datos.whatsapp.modo === "meta" ? (diag.datos?.ok === false ? "rojo" : "verde") : ""}`}>
+                {datos.whatsapp.modo === "meta" ? (diag.datos?.ok === false ? "Revisar" : "Meta conectado") : "Enlace"}
+              </span>
             </li>
             <li>
               <span className="icono-mov entra"><Icono nombre="ia" tam={18} /></span>

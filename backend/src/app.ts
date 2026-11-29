@@ -15,6 +15,7 @@ import { crearServicioPools } from "./servicios/pools";
 import { crearAnalizadorIA } from "./servicios/ia";
 import { manejarErrores, sesion } from "./api/middleware";
 import { rutasPrivadas, rutasPublicas } from "./api/rutas";
+import { paginaInvitacion } from "./api/paginas";
 
 export interface OpcionesApp {
   archivoDatos: string | null; // null = solo en memoria (pruebas)
@@ -26,6 +27,7 @@ export interface OpcionesApp {
   anthropicKey?: string; // activa el verificador con IA (si no, reglas)
   baseDatosUrl?: string; // PostgreSQL (Neon / Vercel Postgres); si no, archivo JSON
   almacen?: Almacen; // para pruebas: un almacén ya armado
+  claveAdmin?: string; // protege acciones de administración (restaurar datos) en un despliegue público
 }
 
 export function crearServicios(opciones: OpcionesApp) {
@@ -42,7 +44,7 @@ export function crearServicios(opciones: OpcionesApp) {
   const seguridad = crearServicioSeguridad(repos, { ia });
   const pools = crearServicioPools(repos);
   const consultas = crearServicioConsultas(repos, cajitas, grupos);
-  return { repos, cajitas, nodos, vinculos, consultas, whatsapp, grupos, seguridad, pools, urlPublica: opciones.urlPublica, iaActiva: !!ia };
+  return { repos, cajitas, nodos, vinculos, consultas, whatsapp, grupos, seguridad, pools, urlPublica: opciones.urlPublica, iaActiva: !!ia, claveAdmin: opciones.claveAdmin };
 }
 
 export type Servicios = ReturnType<typeof crearServicios>;
@@ -60,6 +62,14 @@ export function crearApp(opciones: OpcionesApp) {
   app.use("/api", (_req, _res, next) => {
     servicios.repos.almacen.sincronizar().then(() => next(), next);
   });
+  // Links de invitación con vista previa propia (WhatsApp muestra quién invita y por cuánto).
+  const carpetasWeb = [opciones.frontend, path.join(process.cwd(), "frontend", "dist")].filter((x): x is string => !!x);
+  const pagina = paginaInvitacion(servicios, carpetasWeb);
+  const conDatos = (req: express.Request, res: express.Response, next: express.NextFunction) =>
+    servicios.repos.almacen.sincronizar().then(() => pagina(req, res, next), next);
+  app.get(["/unirse/:codigo", "/unirse-cajita/:codigo"], conDatos);
+  app.get("/api", (req, res, next) => (req.query.pagina ? conDatos(req, res, next) : next()));
+
   app.use("/api", rutasPublicas(servicios));
   app.use("/api", sesion(servicios.repos, opciones.usuarioDemo), rutasPrivadas(servicios));
   app.use("/api", (_req, res) => res.status(404).json({ error: "Ruta no encontrada." }));

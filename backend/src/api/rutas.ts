@@ -1,7 +1,7 @@
 import { Router } from "express";
 import type { AccionHito, AccionNodo } from "../domain/types";
 import type { Servicios } from "../app";
-import { invalido } from "../servicios/errores";
+import { invalido, prohibido } from "../servicios/errores";
 import { AlmacenPostgres } from "../repositorios/almacen";
 import {
   esquemaAccionHito,
@@ -95,6 +95,7 @@ export function rutasPrivadas(s: Servicios) {
   r.post("/nodos/:id/invitaciones", json((req) => s.vinculos.invitar(req.usuarioId, req.params.id, leer(esquemaInvitacion, req.body)), 201));
   r.post("/invitaciones/:id/enviar", jsonAsync((req) => s.vinculos.enviarPorMeta(req.usuarioId, req.params.id)));
   r.get("/integraciones/whatsapp", json(() => s.vinculos.estadoWhatsapp()));
+  r.get("/integraciones/whatsapp/diagnostico", jsonAsync(() => s.whatsapp.diagnostico()));
 
   // Lecturas
   r.get("/por-recibir", json((req) => s.consultas.porRecibir(req.usuarioId)));
@@ -170,7 +171,9 @@ export function rutasPrivadas(s: Servicios) {
     tam: numero(req.query.tam),
     q: req.query.q as string | undefined,
   })));
-  r.post("/datos/reiniciar", json(() => {
+  r.post("/datos/reiniciar", json((req) => {
+    // En un despliegue público, restaurar los datos pide la clave de administración.
+    if (s.claveAdmin && req.header("x-clave-admin") !== s.claveAdmin) throw prohibido("Para restaurar los datos hace falta la clave de administración.");
     s.repos.almacen.reiniciar();
     return s.consultas.resumenDatos();
   }));
@@ -199,7 +202,12 @@ export function rutasPublicas(s: Servicios) {
   r.post("/webhooks/whatsapp", (req, res) => {
     if (!s.whatsapp.firmaValida((req as { cuerpoCrudo?: Buffer }).cuerpoCrudo, req.header("x-hub-signature-256"))) return res.sendStatus(401);
     s.vinculos.registrarEstados(req.body);
-    persistir(req).then(() => res.sendStatus(200), () => res.sendStatus(500));
+    // Responde a quien escribió (máximo 8 s, para contestarle a Meta a tiempo) y guarda los cambios.
+    const tope = new Promise((r) => setTimeout(r, 8000));
+    Promise.race([s.vinculos.responderMensajes(req.body), tope])
+      .catch(() => undefined)
+      .then(() => persistir(req))
+      .then(() => res.sendStatus(200), () => res.sendStatus(500));
   });
   return r;
 }

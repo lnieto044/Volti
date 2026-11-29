@@ -32,6 +32,8 @@ export const config = {
   baseDatosUrl: env.DATABASE_URL ?? env.POSTGRES_URL,
   // Verificador con IA (Claude). Sin clave, el verificador usa las reglas.
   anthropicKey: env.ANTHROPIC_API_KEY,
+  // Clave para acciones de administración (restaurar datos). Recomendada en un despliegue público.
+  claveAdmin: env.VOLTI_CLAVE_ADMIN,
   // WhatsApp Business Platform (Cloud API de Meta). Sin token y phone number id, se usa el modo «enlace».
   whatsapp: {
     token: env.WHATSAPP_TOKEN,
@@ -41,5 +43,7 @@ export const config = {
     idioma: env.WHATSAPP_IDIOMA ?? "es",
     verifyToken: env.WHATSAPP_VERIFY_TOKEN,
     appSecret: env.WHATSAPP_APP_SECRET,
+    limiteDia: Number(env.WHATSAPP_LIMITE_DIA ?? 50),
+    destinosPermitidos: env.WHATSAPP_DESTINOS_PERMITIDOS ? env.WHATSAPP_DESTINOS_PERMITIDOS.split(",").map((x) => x.trim()).filter(Boolean) : undefined,
   },
 };

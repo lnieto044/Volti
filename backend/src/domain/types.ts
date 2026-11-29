@@ -216,6 +216,8 @@ export interface EnvioWhatsapp {
   estado?: string; // accepted, sent, delivered, read, failed
   error?: string;
   fecha: string;
+  respuestas?: number; // respuestas automáticas enviadas cuando la persona escribió
+  ultimoMensajeEn?: string; // cuándo escribió la persona por última vez (sin guardar el texto)
 }
 
 export type TipoMovimiento =

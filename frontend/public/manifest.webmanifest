@@ -1,0 +1,15 @@
+{
+  "name": "VOLTI · Cajitas sociales para Belo",
+  "short_name": "VOLTI",
+  "description": "Ahorro en grupo con líder, reserva solidaria y turnos visibles, dentro de tu cuenta Belo.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5B3DF5",
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

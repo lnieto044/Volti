@@ -10,6 +10,7 @@ const { app, servicios } = crearApp({
   whatsapp: config.whatsapp,
   anthropicKey: config.anthropicKey,
   baseDatosUrl: config.baseDatosUrl,
+  claveAdmin: config.claveAdmin,
 });
 
 const servidor = app.listen(config.puerto, async () => {

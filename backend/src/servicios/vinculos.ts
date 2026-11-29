@@ -10,7 +10,7 @@ import type { ServicioCajitas } from "./cajitas";
 import type { ServicioNodos } from "./nodos";
 import { conflicto, invalido, noEncontrado, prohibido } from "./errores";
 import { motorPuntaje, type MotorRecomendacion } from "./recomendaciones";
-import { estadosDelWebhook, type ServicioWhatsapp } from "./whatsapp";
+import { estadosDelWebhook, mensajesDelWebhook, type ServicioWhatsapp } from "./whatsapp";
 
 const COLORES = ["#5B3DF5", "#0F9F74", "#E0679A", "#2F7BFF", "#F08A24", "#0891B2"];
 
@@ -174,6 +174,14 @@ export function crearServicioVinculos(
       if (inv.invitadorId !== usuarioId) throw prohibido("Solo quien invitó puede enviar esta invitación.");
       if (!opciones.whatsapp || opciones.whatsapp.modo !== "meta") throw conflicto("La conexión con WhatsApp de Meta no está configurada.");
       if (!inv.telefono) throw invalido("Para enviar por la API de WhatsApp hace falta el número del celular.");
+      if (!opciones.whatsapp.destinoPermitido(inv.telefono)) {
+        throw conflicto("Ese número no está en la lista de números permitidos del piloto (WHATSAPP_DESTINOS_PERMITIDOS).");
+      }
+      const hoy = new Date().toISOString().slice(0, 10);
+      const enviadosHoy = repos.invitaciones.donde((i) => i.envio?.canal === "meta" && i.envio.fecha.slice(0, 10) === hoy).length;
+      if (enviadosHoy >= opciones.whatsapp.limiteDia) {
+        throw conflicto(`Se alcanzó el tope de ${opciones.whatsapp.limiteDia} envíos por WhatsApp de hoy. Puedes abrir WhatsApp y enviarlo tú.`);
+      }
       const n = inv.nodoId ? repos.nodos.buscar(inv.nodoId) : undefined;
       const invitador = repos.usuarios.buscar(inv.invitadorId)!;
       const ahora = new Date().toISOString();
@@ -194,6 +202,43 @@ export function crearServicioVinculos(
         throw conflicto(`WhatsApp no aceptó el envío: ${error}`);
       }
       return repos.invitaciones.buscar(inv.id)!;
+    },
+
+    /**
+     * Cuando la persona invitada escribe al número de la empresa, VOLTI responde dentro de la
+     * ventana de atención de 24 h con el link de su invitación y la respuesta a «¿cómo sé que me pagan?».
+     * Solo responde a números que tienen una invitación; el texto del mensaje no se guarda.
+     */
+    async responderMensajes(cuerpo: unknown) {
+      if (!opciones.whatsapp || opciones.whatsapp.modo !== "meta") return 0;
+      const digitos = (x: string) => x.replace(/\D/g, "").slice(-10);
+      let n = 0;
+      for (const m of mensajesDelWebhook(cuerpo)) {
+        const inv = repos.invitaciones
+          .donde((i) => !!i.telefono && digitos(i.telefono) === digitos(m.de))
+          .sort((a, b) => b.creadaEn.localeCompare(a.creadaEn))[0];
+        if (!inv) continue;
+        const nodo = inv.nodoId ? repos.nodos.buscar(inv.nodoId) : undefined;
+        const invitador = repos.usuarios.buscar(inv.invitadorId);
+        const nombre = (m.nombre ?? inv.nombre).split(" ")[0];
+        const quien = invitador?.nombre.split(" ")[0] ?? "Tu contacto";
+        const pregunta = /pag|cobr|segur|confi|garant|plata/i.test(m.texto);
+        const texto = pregunta
+          ? `Hola, ${nombre}. La plata de «${nodo?.titulo ?? "tu nodo"}» ya está apartada en la cajita de ${quien}, dentro de Belo y a tu nombre. Se libera a tu cuenta Belo cuando se marca el check de la entrega. Y si invitas a otra persona, ganas recompensa por referido. Mira la propuesta aquí: ${enlace(inv.codigo)}`
+          : `¡Hola, ${nombre}! Soy el asistente de VOLTI en Belo. ${quien} te invitó a «${nodo?.titulo ?? "un proyecto"}»${nodo ? ` por US$ ${nodo.montoUsd.toLocaleString("es-CO")}` : ""}. El pago se reserva antes de que empieces y se libera al cumplir lo acordado. Revisa la propuesta y acepta aquí: ${enlace(inv.codigo)}\n\nSi quieres saber cómo te pagan, responde PAGO.`;
+        try {
+          await opciones.whatsapp.enviarTexto(m.de, texto);
+          const ahora = new Date().toISOString();
+          repos.invitaciones.actualizar(inv.id, {
+            estado: inv.estado === "enviada" ? "abierta" : inv.estado,
+            envio: { ...(inv.envio ?? { canal: "meta", fecha: ahora }), respuestas: (inv.envio?.respuestas ?? 0) + 1, ultimoMensajeEn: ahora },
+          });
+          n++;
+        } catch {
+          /* si Meta no acepta la respuesta, la invitación sigue igual */
+        }
+      }
+      return n;
     },
 
     /** Actualiza el estado de entrega con lo que avisa el webhook de Meta. */

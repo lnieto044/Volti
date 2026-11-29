@@ -1,6 +1,7 @@
 // Función de Vercel: la misma API de Express del backend.
 // Base de datos: PostgreSQL (Neon / Vercel Postgres) con DATABASE_URL o POSTGRES_URL.
 // Sin base de datos, los datos viven en memoria y se reinician con cada arranque en frío.
+import type { IncomingMessage, ServerResponse } from "http";
 import { crearApp } from "../backend/src/app";
 import { config } from "../backend/src/config";
 
@@ -20,6 +21,20 @@ const { app } = crearApp({
   baseDatosUrl: config.baseDatosUrl,
   whatsapp: config.whatsapp,
   anthropicKey: config.anthropicKey,
+  claveAdmin: config.claveAdmin,
 });
 
-export default app;
+/**
+ * vercel.json reescribe /api/:ruta* hacia esta función con ?__ruta=…; si la ruta original
+ * no llega en req.url, se reconstruye para que Express la encuentre.
+ */
+export default function handler(req: IncomingMessage, res: ServerResponse) {
+  const u = new URL(req.url ?? "/", "http://volti.local");
+  const ruta = u.searchParams.get("__ruta");
+  if (ruta !== null) {
+    u.searchParams.delete("__ruta");
+    if (!u.pathname.startsWith("/api/")) req.url = `/api/${ruta}${u.search}`;
+    else req.url = `${u.pathname}${u.search}`;
+  }
+  return (app as unknown as (rq: IncomingMessage, rs: ServerResponse) => void)(req, res);
+}

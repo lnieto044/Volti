@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api, type Coleccion, type Pagina, type ResumenDatos } from "../api";
+import { usuarioSesion, type Coleccion, type Pagina, type ResumenDatos } from "../api";
 import { Aviso, Cargando } from "../componentes/Basicos";
 import { useSesion } from "../sesion";
 import { fecha, useApi } from "../util";
@@ -48,11 +48,21 @@ export function Datos() {
   async function reiniciar() {
     if (!window.confirm("¿Restaurar los datos iniciales? Se pierden los cambios hechos desde entonces.")) return;
     setReiniciando(true);
-    await api.post("/datos/reiniciar");
+    const intentar = (clave?: string) =>
+      fetch("/api/datos/reiniciar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-usuario-id": usuarioSesion(), ...(clave ? { "x-clave-admin": clave } : {}) },
+        body: "{}",
+      });
+    let r = await intentar();
+    if (r.status === 403) {
+      const clave = window.prompt("Clave de administración para restaurar los datos:") ?? "";
+      r = clave ? await intentar(clave) : r;
+    }
+    if (!r.ok) window.alert((await r.json().catch(() => ({}))).error ?? "No se pudieron restaurar los datos.");
     await Promise.all([resumen.recargar(), tabla.recargar(), refrescar()]);
     setReiniciando(false);
   }
-
   return (
     <>
       <div className="cabecera-pagina fila-entre">
