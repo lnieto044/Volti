@@ -38,7 +38,7 @@ const mesYAnio = (n: number) => new Date(sumarMeses(n)).toLocaleDateString("es-C
 /** Aporte que alcanza la meta en ese plazo (redondeado hacia arriba a múltiplos de 5). */
 const aporteSugerido = (meta: number, meses: number, f: Frecuencia) => Math.max(5, Math.ceil(meta / Math.max(1, meses) / POR_MES[f] / 5) * 5);
 /** Meses que toma llegar a la meta con ese aporte. */
-const mesesPara = (meta: number, aporte: number, f: Frecuencia) => Math.max(1, Math.ceil(meta / Math.max(1, aporte * POR_MES[f])));
+const mesesPara = (meta: number, aporte: number, f: Frecuencia) => Math.min(120, Math.max(1, Math.ceil(meta / Math.max(1, aporte * POR_MES[f]))));
 
 /** Vista 11: crear una cajita con intención en 3 pasos. La persona decide su plan: aporte, frecuencia y plazo son libres. */
 export function NuevaCajita() {
