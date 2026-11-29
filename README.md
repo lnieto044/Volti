@@ -461,7 +461,6 @@ Somos cuatro personas y trabajamos en los **cuatro roles que define el documento
 | **Datos, IA y seguridad** | Verificador de estafas, casos de prueba, datos de demostración y checklist de cumplimiento |
 | **Investigación y documentación** | Fuentes en APA, documento del proyecto, repositorio público y publicaciones de Construye en Público |
 
-<p align="center"><img src="docs/img/equipo.svg" alt="Equipo VOLTI: Jhader Alvino Garcia, Lizbeth Grisales Castro, Luis Guillermo Nieto y Paula Katerin Barrera Ravelo, con los logros del equipo" width="100%" /></p>
 
 <table>
 <tr>
