@@ -180,7 +180,10 @@ export function Globo({ miembros, grupoId }: { miembros: { usuario: UsuarioPubli
   );
 }
 /** Vista 2: orden de turnos, visible para todos. El pozo en el centro y cada miembro con su número de turno. */
-export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { miembros: MiembroVista[]; periodo: number; pozoUsd: number; cuotaUsd: number; receptor?: UsuarioPublico }) {
+export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor, grupo }: { miembros: MiembroVista[]; periodo: number; pozoUsd: number; cuotaUsd: number; receptor?: UsuarioPublico; grupo?: DetalleGrupo["grupo"] }) {
+  const [sel, setSel] = useState<string | null>(null);
+  const elegir = (id: string) => setSel((x) => (x === id ? null : id));
+  const elegido = miembros.find((m) => m.usuario.id === sel);
   // En el celular la red es más alta que ancha y los círculos un poco más chicos: el texto se lee.
   const movil = useEsMovil();
   const s = movil ? 0.78 : 1;
@@ -199,7 +202,8 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
   };
   const ordenados = [...miembros].sort((a, b) => (a.miembro.turno || 99) - (b.miembro.turno || 99));
   return (
-    <svg className="red-turnos" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Orden de turnos: pozo del mes ${periodo}`}>
+    <div className="turnos-interactivo">
+    <svg className="red-turnos" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Orden de turnos: pozo del mes ${periodo}. Toca a una persona para ver su ficha`}>
       <defs>
         <marker id="flecha-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" fill="#a7abbd" />
@@ -250,8 +254,25 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
         const cubierta = !!m.cuota && ["cubierta_reserva", "cubierta_grupo", "descontada"].includes(m.cuota.estado);
         const borde = m.esReceptor ? "#0f9f74" : cubierta ? "#a16207" : m.esLider ? "#5b3df5" : "#e7e5f2";
         const arriba = p.y < CY + 10;
+        const activa = sel === m.usuario.id;
         return (
-          <g key={m.miembro.id} className="red-nodo aparece" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>
+          <g
+            key={m.miembro.id}
+            className={"red-nodo aparece globo-persona" + (activa ? " activa" : sel ? " atenuada" : "")}
+            style={{ animationDelay: `${0.15 + i * 0.07}s` }}
+            role="button"
+            tabIndex={0}
+            aria-pressed={activa}
+            aria-label={`${m.usuario.nombre}, turno ${m.miembro.turno || "por sortear"}`}
+            onClick={() => elegir(m.usuario.id)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                elegir(m.usuario.id);
+              }
+            }}
+          >
+            {activa && <circle cx={p.x} cy={p.y} r={52 * s} fill="none" stroke="#5b3df5" strokeWidth="2.5" strokeDasharray="6 5" className="gira" style={{ transformOrigin: `${p.x}px ${p.y}px` }} />}
             {m.esReceptor && <circle cx={p.x} cy={p.y} r={44 * s} fill="none" stroke="#0f9f74" strokeWidth="2" className="onda" />}
             <circle cx={p.x} cy={p.y} r={44 * s} fill="#fff" stroke={borde} strokeWidth={borde === "#e7e5f2" ? 2 : 4} />
             <circle cx={p.x} cy={p.y} r={34 * s} fill={m.usuario.color} opacity="0.16" />
@@ -275,6 +296,12 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor }: { 
         );
       })}
     </svg>
+    {elegido ? (
+      <FichaPersona usuario={elegido.usuario} turno={elegido.miembro.turno} vista={elegido} grupo={grupo} onCerrar={() => setSel(null)} />
+    ) : (
+      <p className="globo-pista"><Icono nombre="usuario" tam={15} /> Toca a una persona para ver su turno y si ya pagó este mes</p>
+    )}
+    </div>
   );
 }
 

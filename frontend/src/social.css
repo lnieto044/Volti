@@ -495,3 +495,6 @@
   .ficha-datos .et { grid-column: 1; grid-row: 1 / span 2; }
   .ficha-datos > div > :not(.et) { grid-column: 2; justify-self: end; text-align: right; }
 }
+/* Red de turnos interactiva: la ficha va debajo de la red */
+.turnos-interactivo { min-width: 0; }
+.turnos-interactivo .ficha-persona { max-width: 640px; margin: 4px auto 6px; }

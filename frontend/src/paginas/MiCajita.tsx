@@ -120,7 +120,7 @@ export function MiCajita() {
         </div>
         {vista === "red" ? (
           <div className="turnos-grid">
-            <RedTurnos miembros={d.miembros} periodo={Math.max(1, g.turnoActual)} pozoUsd={d.calculo.pozoUsd} cuotaUsd={g.cuotaUsd} receptor={d.receptor} />
+            <RedTurnos miembros={d.miembros} periodo={Math.max(1, g.turnoActual)} pozoUsd={d.calculo.pozoUsd} cuotaUsd={g.cuotaUsd} receptor={d.receptor} grupo={g} />
             <div className="leyenda-turnos">
               <span><i style={{ background: "#0f9f74" }} />Recibe el pozo / ya recibió (✓)</span>
               <span><i style={{ background: "#a16207" }} />Cuota cubierta por la reserva</span>
