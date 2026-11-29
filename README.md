@@ -29,11 +29,11 @@ VOLTI busca conectar metas financieras con las personas y los compromisos que ay
 
 ## ¿Qué propone VOLTI?
 
-Millones de migrantes y freelancers mueven plata entre países, pero ahorran solos, sin plan, y cada vez que le pagan a alguien de otro país enfrentan comisiones, esperas y estafas. Al mismo tiempo, la tradición latinoamericana de **ahorrar juntos** (la junta en Perú, el pasanaku en Bolivia, la natillera en Colombia, la tanda en México) funciona por confianza… hasta que alguien no paga o quien organiza desaparece. El prototipo explora tres líneas de producto:
+Millones de migrantes y freelancers mueven plata entre países, pero ahorran solos, sin plan, y cada vez que le pagan a alguien de otro país enfrentan comisiones, esperas y estafas. Al mismo tiempo, la tradición latinoamericana de *ahorrar juntos* (la junta en Perú, el pasanaku en Bolivia, la natillera en Colombia, la tanda en México) funciona por confianza… hasta que alguien no paga o quien organiza desaparece. El prototipo explora tres líneas de producto:
 
 | | Línea | Qué propone |
 |---|---|---|
-| 👥 | **Cajitas sociales con líder** | Una experiencia digital para grupos de 5 a 12 personas inspirada en la junta, tanda, natillera o pasanaku: cuotas fijas en dólares digitales, **turnos visibles** sorteados en la app, una **reserva solidaria** con cascada de seis pasos y un **puntaje visible** para la líder. No contempla intereses. |
+| 👥 | **Cajitas sociales con líder** | Una experiencia digital para grupos de 5 a 12 personas inspirada en la junta, tanda, natillera o pasanaku: cuotas fijas en dólares digitales, **turnos visibles** sorteados en la app, una **reserva solidaria** con cascada de seis pasos y un **puntaje visible** para la líder. Sin intereses. |
 | 🎯 | **Cajitas con intención** | La persona asigna un propósito a un ingreso (meta, plazo y aporte que ella decide), organiza el trabajo en una **red de nodos** y vincula a quien recibiría cada pago con **recomendaciones simuladas de IA** o una **invitación por WhatsApp**. El pago se representa reservado antes de empezar y **liberado al cumplirse el check**. |
 | 🤝 | **Project Pool** | Proyectos colaborativos de freelancers para una empresa, con reparto e hitos. El flujo conceptual muestra el fondeo de cada hito con un **aliado regulado** y pagos directos a cada integrante, sin custodia por parte de Belo; el prototipo no ejecuta esos movimientos ni integra un aliado. |
 
@@ -63,9 +63,9 @@ VOLTI es un **monorepo** con npm workspaces (`backend` y `frontend`) que se desp
 | Capa | Tecnología | Qué hace |
 |---|---|---|
 | **Web** | React 18, TypeScript, React Router 6, Vite 4, CSS propio | 15 vistas responsivas (celular, tablet y computador). Diagramas interactivos en SVG: globo, red de turnos, red de nodos y red de candidatos. |
-| **API** | Node.js, Express 4 en una función de Vercel (`api/index.ts`) | Más de 60 rutas REST, validación de cada entrada con **zod**, sesión por encabezado, páginas de invitación con vista previa para WhatsApp (Open Graph) y webhook de Meta. |
-| **Dominio y servicios** | TypeScript puro | Reglas sin dependencias externas: cálculo del pozo y la reserva, cascada de atraso, puntaje de la líder, sorteo de turnos, estados de nodos e hitos, reparto de Project Pool, verificador de estafas y motor de recomendaciones. |
-| **Datos** | PostgreSQL en **Neon** (producción) · archivo JSON (local) | Repositorio genérico sobre un almacén con dos motores intercambiables. En PostgreSQL cada registro es una fila `jsonb`, con vistas SQL por colección. |
+| **API** | Node.js, Express 4 en una función de Vercel (`api/index.ts`) | Más de 60 rutas REST, validación de cada entrada con **zod**, sesión por encabezado, páginas de invitación con vista previa para WhatsApp y webhook de Meta. |
+| **Dominio y servicios** | TypeScript puro | Reglas sin dependencias externas: cálculo del pozo y la reserva, cascada de atraso, puntaje de la líder, sorteo de turnos, estados de nodos e hitos, reparto de Project Pool, verificador y motor de recomendaciones. |
+| **Datos** | PostgreSQL en **Neon** (producción) · archivo JSON (local) | Repositorio genérico sobre un almacén con dos motores intercambiables. En PostgreSQL cada registro es una fila `jsonb`, con vistas SQL por colección y una versión global para sincronizar instancias. |
 | **Pruebas** | Vitest, Supertest y pg-mem | 44 pruebas: reglas, cascada, puntaje, verificador, Project Pool, API, PostgreSQL y WhatsApp. |
 
 En el diagrama, **Belo** y el **aliado regulado** aparecen como las integraciones que tendría la propuesta en producción; en este repositorio no están integrados.
@@ -75,8 +75,8 @@ En el diagrama, **Belo** y el **aliado regulado** aparecen como las integracione
 
 ```mermaid
 flowchart LR
-    U(["📱 Persona en su celular"]) -->|HTTPS| W["Web · React + Vite<br/>(Vercel, CDN)"]
-    W -->|"/api · JSON"| A["API · Express<br/>(función de Vercel)"]
+    U(["📱 Persona en su celular"]) -->|HTTPS| W["Web · React + Vite<br>(Vercel, CDN)"]
+    W -->|"/api · JSON"| A["API · Express<br>(función de Vercel)"]
     A --> V{{"Validación zod<br/>+ sesión"}}
     V --> S["Servicios<br/>grupos · cajitas · nodos · pools · seguridad"]
     S --> D["Dominio<br/>reglas puras"]
@@ -92,10 +92,10 @@ flowchart LR
 
 **Decisiones de diseño**
 
-- **Las reglas del negocio viven aparte** (`backend/src/domain`): son funciones puras, fáciles de probar y de auditar. El frontend reutiliza las mismas reglas para mostrar los cálculos (por ejemplo, el resumen de una cajita antes de crearla).
+- **Las reglas del negocio viven aparte** (`backend/src/domain`): son funciones puras, fáciles de probar y de auditar. El frontend reutiliza las mismas reglas para mostrar los cálculos (por ejemplo, la composición del pozo o el puntaje de la líder).
 - **El almacén guarda solo lo que cambió**: en cada pedido la API sincroniza con PostgreSQL y, al responder, guarda únicamente los registros modificados (comparando huellas JSON).
 - **VOLTI no custodia plata**: en la propuesta, la custodia y los pagos serían del aliado regulado; VOLTI organiza, reserva y ordena los pagos.
-- **Seguro por defecto**: webhook de Meta con firma obligatoria, tope diario de invitaciones (10 por persona), lista de números permitidos para pruebas, restaurar datos solo con clave de administración y encabezados de seguridad en Vercel.
+- **Seguro por defecto**: webhook de Meta con firma obligatoria, tope diario de invitaciones (10 por persona), lista de números permitidos para pruebas, restaurar datos solo con clave de administración y cabeceras de seguridad en Vercel.
 
 ---
 
@@ -274,7 +274,7 @@ flowchart TD
 
 </details>
 
-El **centro de seguridad** combina capas: un nivel de protección de 60 a 95 (llave de acceso +10, huella +10, cuarentena de destinatarios nuevos +8, palabra antiphishing +7), tope de US$ 200 en 24 h para destinatarios nuevos, límite por operación, modo viaje, dispositivos de confianza y alertas con «qué podés hacer». El mensaje verificado no se guarda.
+El **centro de seguridad** combina capas: un nivel de protección de 60 a 95 (llave de acceso +10, huella +10, cuarentena de destinatarios nuevos +8, palabra antiphishing +7), tope de US$ 200 en 24 h para destinatarios nuevos, límite por operación, modo viaje, dispositivos de confianza y alertas con «qué hacer y a quién avisar». El mensaje verificado no se guarda.
 
 ### 5. Project Pool: empresa y freelancers (flujo conceptual)
 
@@ -439,5 +439,11 @@ vercel.json             reescrituras, encabezados de seguridad y caché
 ## Hackathon
 
 Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el contexto del hackathon **30X Makers**.
+
+## 👩‍💻 Autores
+
+- **Lizbeth Grisales Castro** - lizgricas@gmail.com - 3008333775
+- **LUIS GUILLERMO NIETO** - guillermonieto.2003@gmail.com - 3133898638
+- **Paula Katerin Barrera Ravelo** - paubarrera2006@gmail.com - 3194037557
 
 <div align="center"><br/><b>VOLTI — Ahorra con propósito, construye sin fronteras.</b></div>
