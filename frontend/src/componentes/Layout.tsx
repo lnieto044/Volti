@@ -136,6 +136,15 @@ export function Layout() {
           ))}
         </nav>
         <div className="lateral-pie">
+          {usuario && (
+            <div className="quien">
+              <Avatar usuario={usuario} tam={36} />
+              <div>
+                <strong>{usuario.nombre}</strong>
+                <small>Saldo Belo {usd(usuario.saldoUsd, true)} · {enMoneda(usuario.saldoUsd, pais)}</small>
+              </div>
+            </div>
+          )}
           <VivoEn />
           <Perfil />
           <p><Icono nombre="candado" tam={14} /> La plata de las cajitas queda en Belo y con su aliado regulado: nadie la mueve por fuera, ni la líder.</p>
