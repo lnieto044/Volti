@@ -440,11 +440,39 @@ vercel.json             reescrituras, encabezados de seguridad y caché
 
 Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el contexto del hackathon **30X Makers**.
 
+### Video de demo, infografía y pitch
+
+- [Ver video de demo, infografía de uso de las Cajitas con intención y pitch](https://drive.google.com/drive/folders/12fuvTIsto3n2wrz6eAykSJkLMcS3uyE7?usp=drive_link)
+
 ## 👩‍💻 Autores
 
-- **Lizbeth Grisales Castro** - lizgricas@gmail.com - +57 3008333775
-- **LUIS GUILLERMO NIETO** - guillermonieto.2003@gmail.com - +57 3133898638
-- **Paula Katerin Barrera Ravelo** - paubarrera2006@gmail.com - +57 3194037557
-- **Jhader Alvino Garcia**  - jhaderalvinogarcia4@gmail.com - +51 935 114 777
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/img/lizbeth-grisales.png" width="150" height="150" alt="Lizbeth Grisales Castro" style="object-fit: cover; border-radius: 50%;" /><br />
+      <strong>Lizbeth Grisales Castro</strong><br />
+      lizgricas@gmail.com<br />
+      +57 3008333775
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/img/luis-guillermo-nieto.jpg" width="150" height="150" alt="Luis Guillermo Nieto" style="object-fit: cover; border-radius: 50%;" /><br />
+      <strong>Luis Guillermo Nieto</strong><br />
+      guillermonieto.2003@gmail.com<br />
+      +57 3133898638
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/img/paula-katerin-barrera.jpeg" width="150" height="150" alt="Paula Katerin Barrera Ravelo" style="object-fit: cover; border-radius: 50%;" /><br />
+      <strong>Paula Katerin Barrera Ravelo</strong><br />
+      paubarrera2006@gmail.com<br />
+      +57 3194037557
+    </td>
+    <td align="center" width="25%">
+      <div style="width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#583DF5,#14122B);display:flex;align-items:center;justify-content:center;color:white;font-size:48px;font-weight:700;">JA</div><br />
+      <strong>Jhader Alvino Garcia</strong><br />
+      jhaderalvinogarcia4@gmail.com<br />
+      +51 935 114 777
+    </td>
+  </tr>
+</table>
 
 <div align="center"><br/><b>VOLTI — Ahorra con propósito, construye sin fronteras.</b></div>
