@@ -6,3 +6,6 @@ dist/
 .env
 backend/.env
 backend/data/db.json
+
+# Vercel
+.vercel

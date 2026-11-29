@@ -40,7 +40,7 @@ export function Globo({ miembros }: { miembros: { usuario: UsuarioPublico; turno
   const R = 118;
   const lista = miembros.slice(0, 8);
   const mov = useFlotar(lista.length, 5);
-  const angulos = [-90, -35, 15, 80, 125, 200, 245, -145];
+  const paso = 360 / Math.max(lista.length, 1);
   return (
     <svg className="globo" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Integrantes de la cajita en sus países">
       <defs>
@@ -70,7 +70,7 @@ export function Globo({ miembros }: { miembros: { usuario: UsuarioPublico; turno
       ))}
       <circle cx={CX} cy={CY} r={R} fill="none" stroke="#fff" strokeWidth="1.5" />
       {lista.map((m, i) => {
-        const a = (angulos[i % angulos.length] * Math.PI) / 180;
+        const a = ((-90 + i * paso) * Math.PI) / 180;
         const x = CX + (R + 62) * Math.cos(a) + (mov[i]?.dx ?? 0);
         const y = CY + (R + 50) * Math.sin(a) + (mov[i]?.dy ?? 0);
         const px = CX + R * 0.78 * Math.cos(a);

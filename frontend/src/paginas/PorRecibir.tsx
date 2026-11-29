@@ -44,6 +44,26 @@ export function PorRecibir() {
 
       {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
 
+      {usuario.habilidades.length > 0 && (
+        <label className="proteccion tarjeta" style={{ padding: "14px 16px" }}>
+          <div>
+            <strong>Disponible para proyectos</strong>
+            <small>Solo apareces en las recomendaciones de la IA de Belo si lo activas. Nadie aparece sin haberlo aceptado.</small>
+          </div>
+          <span className="interruptor-v">
+            <input
+              type="checkbox"
+              checked={usuario.disponibleProyectos !== false}
+              onChange={async (e) => {
+                await api.patch("/perfil", { disponibleProyectos: e.target.checked });
+                refrescar();
+              }}
+            />
+            <span />
+          </span>
+        </label>
+      )}
+
       {sinPagos && (
         <Aviso>
           {usuario.nombre.split(" ")[0]} todavía no tiene pagos por recibir. Cambia de perfil para ver la vista de quien trabaja en nodos:{" "}

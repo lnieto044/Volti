@@ -105,7 +105,7 @@ export function UnirseCajita() {
               <li><span>En tu moneda</span><span>{enMoneda(total, pais)}</span></li>
               <li><span>Personas</span><span>{g.personas} · faltas {v.cupos === 1 ? "tú" : `tú y ${v.cupos - 1} más`}</span></li>
               <li><span>Cada turno recibe</span><strong>{usd(v.calculo.pozoUsd)}</strong></li>
-              <li><span>Líder</span><span>{v.lider.nombre} · puntaje {v.puntaje.total}</span></li>
+              <li><span>Líder</span><span>{v.lider.nombre} · {v.puntaje.cerradas.total ? `puntaje ${v.puntaje.total} (${v.puntaje.etiqueta.toLowerCase()})` : "primera cajita como líder · identidad verificada"}</span></li>
             </ul>
             <div className="persona" style={{ flexWrap: "wrap" }}>
               {v.miembros.map((m) => (

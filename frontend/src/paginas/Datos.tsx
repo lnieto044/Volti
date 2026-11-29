@@ -12,6 +12,16 @@ const COLUMNAS: Record<Coleccion, string[]> = {
   propuestas: ["id", "nodoId", "freelancerId", "montoUsd", "puntaje", "estado", "creadaEn"],
   invitaciones: ["id", "codigo", "invitadorId", "nombre", "oficio", "tono", "estado", "creadaEn"],
   movimientos: ["id", "usuarioId", "tipo", "montoUsd", "fecha", "descripcion"],
+  grupos: ["id", "nombre", "tipo", "liderId", "cuotaUsd", "reservaPct", "personas", "estado", "turnoActual"],
+  miembros: ["id", "grupoId", "usuarioId", "turno", "moneda", "estado", "unidoEn"],
+  cuotas: ["id", "grupoId", "usuarioId", "periodo", "montoUsd", "reservaUsd", "estado", "moneda", "vence"],
+  entregas: ["id", "grupoId", "periodo", "usuarioId", "montoUsd", "descuentoUsd", "fecha"],
+  alertas: ["id", "usuarioId", "titulo", "detalle", "nivel", "fecha"],
+  dispositivos: ["id", "usuarioId", "nombre", "lugar", "estado", "ultimoAcceso"],
+  verificaciones: ["id", "usuarioId", "riesgo", "senales", "motor", "origen", "fecha"],
+  pools: ["id", "nombre", "clienteId", "liderId", "presupuestoCop", "duracionMeses", "estado", "comisionPct"],
+  integrantes: ["id", "poolId", "usuarioId", "rol", "porcentaje", "coordinacionPct", "llaveBreB", "aceptado"],
+  hitos: ["id", "poolId", "numero", "titulo", "montoCop", "estado", "comisionCop", "fechaLimite"],
 };
 
 const celda = (v: unknown) => {

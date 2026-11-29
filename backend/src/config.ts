@@ -25,7 +25,7 @@ export const config = {
   // Dirección pública que va en los enlaces de invitación (en producción, el dominio real).
   urlPublica: env.VOLTI_URL_PUBLICA ?? "http://localhost:5173",
   // Usuario por defecto cuando no llega el encabezado x-usuario-id.
-  usuarioDemo: env.VOLTI_USUARIO_DEMO ?? "usr_001",
+  usuarioDemo: env.VOLTI_USUARIO_DEMO ?? "usr_201",
   // Carpeta del frontend compilado (npm run build) para servirlo desde la API.
   frontend: path.join(__dirname, "..", "..", "frontend", "dist"),
   // PostgreSQL (Neon / Vercel Postgres). Sin URL, los datos van en backend/data/db.json.

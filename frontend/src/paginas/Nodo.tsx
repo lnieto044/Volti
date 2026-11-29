@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, type AccionNodo, type DetalleNodo } from "../api";
+import { api, type AccionNodo, type DetalleCajita, type DetalleNodo } from "../api";
 import { Avatar, Aviso, Cargando, Cifra, Estado } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { useSesion } from "../sesion";
@@ -100,6 +100,8 @@ export function Nodo() {
           ))}
         </ol>
       )}
+
+      {nodo.estado === "liberado" && nodo.beneficiario && <NodoCumplido datos={datos} />}
 
       <div className="nodo-grid">
         <div className="columna">
@@ -280,5 +282,51 @@ export function Nodo() {
         </aside>
       </div>
     </>
+  );
+}
+
+/** Vista 15: check cumplido y liberación del pago, con la red de referidos que crece. */
+function NodoCumplido({ datos }: { datos: DetalleNodo }) {
+  const { nodo, cajita, dueno, liberacion } = datos;
+  const navegar = useNavigate();
+  const cajitaDet = useApi<DetalleCajita>(`/cajitas/${cajita.id}`);
+  const b = nodo.beneficiario!;
+  const liberadoEn = [...nodo.historial].reverse().find((h) => /liber/i.test(h.evento))?.fecha;
+  const siguiente = cajitaDet.datos?.nodos.find((n) => n.id !== nodo.id && ["por_vincular", "propuesta_enviada", "invitacion_enviada", "vinculado", "fondeado", "entregado", "pendiente"].includes(n.estado));
+  const nuevo = nodo.origenVinculo === "whatsapp";
+  return (
+    <section className="tarjeta resaltada">
+      <span className="etiqueta">Check cumplido · liberación</span>
+      <h2>Nodo cumplido: Belo libera el pago</h2>
+      <div className="dos-tarjetas">
+        <div>
+          <div className="cumplido-hero">
+            <small>Pago liberado a {b.nombre.split(" ")[0]} · {nodo.titulo}</small>
+            <strong>{usd(liberacion.recibeUsd || nodo.montoUsd)}</strong>
+            <small>{liberadoEn ? `Liberado el ${fecha(liberadoEn)}` : "Liberado desde la cajita"} · comisión de Belo {usd(liberacion.comisionUsd || 0, true)}</small>
+          </div>
+          <div className="tarjeta-icono"><span className="emoji">✅</span><div><strong>Check de entrega aprobado</strong><small>{nodo.condicion} · aprobado por {dueno.nombre.split(" ")[0]}</small></div></div>
+          <div className="tarjeta-icono"><span className="emoji">🔓</span><div><strong>Liberación desde la cajita</strong><small>Ahorro depositado en el plazo → pago directo a la cuenta Belo de {b.nombre.split(" ")[0]}</small></div></div>
+        </div>
+        <div>
+          <span className="opcion-numero">Tu red de referidos crece</span>
+          <div className="tarjeta-icono" style={{ marginTop: 8 }}>
+            <span className="burbujas-red">
+              <span style={{ background: dueno.color }}>{dueno.nombre[0]}</span>
+              <span style={{ background: b.color }}>{b.nombre[0]}</span>
+              <span style={{ background: "#0f9f74" }}>+</span>
+            </span>
+            <div style={{ marginLeft: 12 }}>
+              <strong>{dueno.nombre.split(" ")[0]} → {b.nombre.split(" ")[0]}{nuevo ? " · cuenta nueva" : ""}</strong>
+              <small>{nuevo ? `${b.nombre.split(" ")[0]} llegó por tu invitación de WhatsApp y ya puede invitar a otros para sus propios nodos.` : `${b.nombre.split(" ")[0]} suma este pago a su historial de cumplimiento en Belo.`}</small>
+            </div>
+          </div>
+          <div className="tarjeta-icono"><span className="emoji">🎁</span><div><strong>Recompensa por referidos</strong><small>{dueno.nombre.split(" ")[0]} y {b.nombre.split(" ")[0]} suman la recompensa de Belo por cada persona verificada que traen.</small></div></div>
+          <button className="boton ancho" disabled={!siguiente} onClick={() => siguiente && navegar(`/nodos/${siguiente.id}`)}>
+            {siguiente ? `Seguir con el siguiente nodo: ${siguiente.titulo}` : "Todos los nodos están en marcha"}
+          </button>
+        </div>
+      </div>
+    </section>
   );
 }

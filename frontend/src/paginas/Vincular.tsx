@@ -6,7 +6,11 @@ import { Icono } from "../componentes/Icono";
 import { RedCandidatos } from "../componentes/RedCandidatos";
 import { NOMBRE_HABILIDAD, fecha, usd, useApi } from "../util";
 
-type EstadoWhatsapp = { modo: "enlace" | "meta"; plantilla?: string; idioma?: string };
+/** Respuesta lista para la duda más común de quien recibe la invitación (vista 14). */
+const RESPUESTA_PAGO =
+  "Porque la plata ya está apartada en la cajita, bloqueada en Belo y a tu nombre. Se libera cuando marcamos el check. Y si invitas a otra persona, ganas recompensa por referido. 🙌";
+
+type EstadoWhatsapp ={ modo: "enlace" | "meta"; plantilla?: string; idioma?: string };
 type InvitacionCreada = Invitacion & { enlace: string; enlaceWhatsapp: string };
 
 const ETIQUETA_DESGLOSE: Record<keyof Recomendacion["desglose"], [string, number]> = {
@@ -474,9 +478,20 @@ function InvitarWhatsapp({ nodoId, nodoTitulo, montoUsd, habilidad, disponibleUs
             {mensaje.split("\n").map((l, i) => <p key={i}>{l}</p>)}
             <span className="hora">ahora ✓✓</span>
           </div>
+          <div className="burbuja entrante" style={{ marginTop: 8 }}>
+            <p>¿Y cómo sé que me pagan? 🤔</p>
+            <span className="hora" style={{ color: "#8696a0" }}>ahora</span>
+          </div>
+          <div className="burbuja" style={{ marginTop: 8 }}>
+            <p>{RESPUESTA_PAGO}</p>
+            <span className="hora">ahora ✓✓</span>
+          </div>
         </div>
         <div className="chat-pie">
-          <button className="boton secundario ancho" onClick={() => copiar(mensaje)}>{copiado ? "¡Copiado!" : "Copiar mensaje"}</button>
+          <div className="botones">
+            <button className="boton secundario" onClick={() => copiar(mensaje)}>{copiado ? "¡Copiado!" : "Copiar mensaje"}</button>
+            <button className="boton secundario" onClick={() => copiar(RESPUESTA_PAGO)}>Copiar respuesta a «¿cómo sé que me pagan?»</button>
+          </div>
         </div>
       </section>
     </div>
