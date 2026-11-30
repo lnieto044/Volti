@@ -104,6 +104,45 @@ export function MiCajita() {
         </Aviso>
       )}
 
+      {/* Lo primero que se ve: tu cuota y los dos atajos que explica «Qué ves aquí» (turnos y garantía). */}
+      <section className={`cuota-arriba ${!pq || !mio ? "sin-cuota" : pq.regularizar ? "regularizar" : pq.cuotaId ? "pendiente" : "al-dia"}`} aria-label="Tu cuota y atajos">
+        <div className="cuota-arriba-fila">
+          {pq && mio ? (
+            <div>
+              <span className="opcion-numero">{pq.regularizar ? "La garantía cubrió tu cuota" : pq.cuotaId ? "Tienes una cuota por pagar" : "Estás al día · próxima cuota"}</span>
+              <strong>{usd(pq.totalUsd)} <small>· {enMoneda(pq.totalUsd, pais)}</small></strong>
+              <small>
+                {pq.regularizar
+                  ? "Ponte al día sin intereses para devolverle a la reserva."
+                  : pq.cuotaId
+                    ? `Vence el ${fecha(pq.vence, false)} · la confirmas con tu huella`
+                    : `Tu próxima cuota vence el ${fecha(pq.vence, false)}. Te avisamos 3 días antes; todavía no hay nada que pagar.`}
+              </small>
+            </div>
+          ) : (
+            <div>
+              <span className="opcion-numero">Tu cuota</span>
+              <small>{g.estado === "invitando" ? "Todavía no hay cuotas: la cajita empieza cuando se completa el grupo." : "No tienes cuotas pendientes en esta cajita."}</small>
+            </div>
+          )}
+          {pq && mio && (pq.cuotaId || pq.regularizar) && (
+            <button className="boton" onClick={() => setPagando(true)}>
+              <Icono nombre="huella" tam={18} /> {pq.regularizar ? "Ponerme al día" : "Pagar mi cuota"}
+            </button>
+          )}
+        </div>
+        <div className="cuota-atajos">
+          <button className="atajo" onClick={() => document.getElementById("turnos")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+            <span><Icono nombre="referidos" tam={18} /></span>
+            <span><strong>Orden de turnos</strong><small>Quién recibe y quién ya pagó</small></span>
+          </button>
+          <button className="atajo" onClick={() => navegar("/garantia")}>
+            <span><Icono nombre="escudo" tam={18} /></span>
+            <span><strong>¿Y si alguien no paga?</strong><small>Ver la garantía</small></span>
+          </button>
+        </div>
+      </section>
+
       <div className="stats-cuatro">
         <Stat destacado etiqueta="Pozo de este mes" valor={<Cifra valor={d.calculo.pozoUsd} formato={(v) => usd(Math.round(v))} />} sub={d.receptor ? `Recibe ${d.receptor.nombre.split(" ")[0]}` : undefined} />
         <Stat etiqueta={`Cuotas pagadas${d.cubiertas ? ` · ${d.cubiertas} cubierta${d.cubiertas > 1 ? "s" : ""}` : ""}`} valor={g.estado === "activa" ? `${d.pagadas} de ${d.total}` : "—"} />
@@ -111,7 +150,7 @@ export function MiCajita() {
         <Stat etiqueta="Tu turno" valor={d.miTurno ? `${d.miTurno} · ${mesCorto(d.grupo.inicio ? new Date(new Date(d.grupo.inicio).setUTCMonth(new Date(d.grupo.inicio).getUTCMonth() + d.miTurno - 1)).toISOString() : undefined)}` : "Por sortear"} />
       </div>
 
-      <section className="tarjeta">
+      <section className="tarjeta" id="turnos">
         <div className="fila-entre">
           <h3>Orden de turnos, visible para todos</h3>
           <div className="segmentado">

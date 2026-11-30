@@ -651,3 +651,33 @@
 .boton-ayuda:hover { background: var(--violeta); color: #fff; transform: scale(1.06); }
 .boton-ayuda:focus-visible { outline: 3px solid #cfc6fb; outline-offset: 2px; }
 @media (max-width: 639px) { .boton-ayuda { width: 28px; height: 28px; margin-left: 8px; vertical-align: 0.12em; } }
+
+/* Bloque de arriba en Mi cajita: tu cuota (y «Pagar mi cuota») más los atajos a turnos y garantía */
+.cuota-arriba { background: var(--violeta-suave); border: 1px solid #d9d0ff; border-radius: 18px; padding: 14px 16px; margin-bottom: 18px; }
+.cuota-arriba.regularizar { background: #fff4d6; border-color: #fde4a0; }
+.cuota-arriba.al-dia, .cuota-arriba.sin-cuota { background: #fff; border-color: #e6e3f3; }
+.cuota-arriba-fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.cuota-arriba-fila > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cuota-arriba .opcion-numero { margin: 0; }
+.cuota-arriba.al-dia .opcion-numero { color: var(--menta); }
+.cuota-arriba strong { font-size: 1.35rem; color: var(--noche); line-height: 1.2; }
+.cuota-arriba strong small { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.cuota-arriba-fila > div > small { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+.cuota-arriba-fila .boton { flex: none; }
+.cuota-atajos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(91, 61, 245, 0.14); }
+.atajo { display: flex; align-items: center; gap: 10px; min-width: 0; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid #e2dcff; border-radius: 14px; padding: 10px 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+.atajo:hover, .atajo:focus-visible { border-color: var(--violeta); box-shadow: 0 6px 16px rgba(91, 61, 245, 0.12); outline: none; }
+.atajo > span:first-child { flex: none; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--violeta-suave); color: var(--violeta); }
+.atajo > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.atajo strong { font-size: 0.9rem; line-height: 1.25; color: var(--noche); }
+.atajo small { font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
+#turnos { scroll-margin-top: 84px; }
+.ficha-ancla { scroll-margin: 84px 0 104px; }
+.globo-pista.destacada { width: fit-content; max-width: 100%; margin: 0 auto 8px; padding: 6px 12px; border-radius: 999px; background: var(--violeta-suave); color: var(--violeta); text-align: center; }
+@media (max-width: 599px) {
+  .cuota-arriba-fila { flex-direction: column; align-items: stretch; }
+  .cuota-arriba-fila .boton { width: 100%; justify-content: center; }
+  .atajo { padding: 9px 10px; gap: 8px; }
+  .atajo > span:first-child { width: 30px; height: 30px; }
+  .globo-pista.destacada { border-radius: 14px; }
+}

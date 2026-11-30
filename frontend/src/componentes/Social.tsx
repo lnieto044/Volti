@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api, type DetalleGrupo, type MiembroVista, type UsuarioPublico } from "../api";
 import { EJEMPLOS, ESTADO_CUOTA, PAISES, iniciales, usd, useApi, useEsMovil, useFlotar } from "../util";
 import { Avatar, Aviso, BANDERAS, Modal, VERTICALES } from "./Basicos";
@@ -201,8 +201,14 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor, grup
     return { x: CX + OX * Math.cos(a) + (mov[i]?.dx ?? 0), y: CY + OY * Math.sin(a) + (mov[i]?.dy ?? 0), a };
   };
   const ordenados = [...miembros].sort((a, b) => (a.miembro.turno || 99) - (b.miembro.turno || 99));
+  // Al tocar a alguien, su ficha sale debajo de la red: se desplaza hasta ella para que no quede fuera de la pantalla.
+  const fichaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (sel) fichaRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [sel]);
   return (
     <div className="turnos-interactivo">
+    <p className="globo-pista destacada"><Icono nombre="usuario" tam={15} /> Toca a una persona para ver su turno, si ya pagó este mes y cuándo recibe el pozo</p>
     <svg className="red-turnos" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Orden de turnos: pozo del mes ${periodo}. Toca a una persona para ver su ficha`}>
       <defs>
         <marker id="flecha-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -296,11 +302,9 @@ export function RedTurnos({ miembros, periodo, pozoUsd, cuotaUsd, receptor, grup
         );
       })}
     </svg>
-    {elegido ? (
-      <FichaPersona usuario={elegido.usuario} turno={elegido.miembro.turno} vista={elegido} grupo={grupo} onCerrar={() => setSel(null)} />
-    ) : (
-      <p className="globo-pista"><Icono nombre="usuario" tam={15} /> Toca a una persona para ver su turno y si ya pagó este mes</p>
-    )}
+    <div ref={fichaRef} className="ficha-ancla">
+      {elegido && <FichaPersona usuario={elegido.usuario} turno={elegido.miembro.turno} vista={elegido} grupo={grupo} onCerrar={() => setSel(null)} />}
+    </div>
     </div>
   );
 }

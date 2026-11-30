@@ -20,9 +20,9 @@ const MODULOS: Modulo[] = [
     clave: "mi-cajita",
     nombre: "Mi cajita",
     puntos: [
-      "Arriba está tu próxima cuota: la pagas con «Pagar mi cuota» y la confirmas con tu huella. Nada se debita solo.",
-      "En «Orden de turnos» toca a una persona para ver su turno, si ya pagó este mes y cuándo recibe el pozo.",
-      "¿Qué pasa si alguien no paga? Toca «Ver la garantía».",
+      "Arriba ves tu cuota. Si tienes una por pagar, aparece «Pagar mi cuota» y la confirmas con tu huella. Nada se debita solo.",
+      "Toca «Orden de turnos» y luego a una persona: ves su turno, si ya pagó este mes y cuándo recibe el pozo.",
+      "¿Qué pasa si alguien no paga? Toca «¿Y si alguien no paga?» y te lleva a la garantía.",
     ],
   },
   {
