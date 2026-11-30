@@ -14,14 +14,13 @@ interface Recibida {
 }
 
 export function PorRecibir() {
-  const { usuario, usuariosDemo, cambiar, refrescar } = useSesion();
+  const { usuario, cambiar, refrescar } = useSesion();
   const { datos, error, recargar } = useApi<DatosPorRecibir>("/por-recibir");
   const props = useApi<Recibida[]>("/propuestas/recibidas");
   const [aviso, setAviso] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
 
   if (error) return <Aviso tipo="error">{error}</Aviso>;
   if (!datos || !usuario) return <Cargando />;
-  const freelancers = usuariosDemo.filter((u) => u.rol !== "ahorrador");
   const sinPagos = !datos.pendientes.length && !datos.recibidos.length && !props.datos?.length;
 
   async function responder(p: Recibida, aceptar: boolean) {
@@ -45,41 +44,34 @@ export function PorRecibir() {
 
       {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
 
-      {usuario.habilidades.length > 0 && (
-        <label className="proteccion tarjeta" style={{ padding: "14px 16px" }}>
-          <div>
-            <strong>Disponible para proyectos</strong>
-            <small>Solo apareces en las recomendaciones de la IA de Belo si lo activas. Nadie aparece sin haberlo aceptado.</small>
-          </div>
-          <span className="interruptor-v">
-            <input
-              type="checkbox"
-              checked={usuario.disponibleProyectos !== false}
-              onChange={async (e) => {
-                await api.patch("/perfil", { disponibleProyectos: e.target.checked });
-                refrescar();
-              }}
-            />
-            <span />
-          </span>
-        </label>
+      {sinPagos ? (
+        <section className="tarjeta vacio-explica">
+          <h3>{usuario.nombre.split(" ")[0]}, todavía no te deben pagos por trabajos</h3>
+          <p className="muted">Aquí ves la plata que te van a pagar por un trabajo y si ya está apartada antes de que empieces. Así no trabajas sin saber si te van a pagar.</p>
+          <ol className="pasos-lista">
+            <li><span className="num-circulo">1</span><div><strong>Te proponen un trabajo</strong><small>Alguien con una cajita con intención te ofrece una tarea con monto y fecha. La aceptas o la rechazas.</small></div></li>
+            <li><span className="num-circulo">2</span><div><strong>La plata queda apartada</strong><small>Antes de que empieces, quien te contrata reserva el pago en Belo. Aquí lo ves como «asegurado».</small></div></li>
+            <li><span className="num-circulo">3</span><div><strong>Entregas y cobras</strong><small>Cuando aprueba tu entrega, la plata pasa a tu cuenta y la ves en «Recibido».</small></div></li>
+          </ol>
+          {datos.ejemplos.length > 0 && (
+            <div className="vacio-ejemplo">
+              <span>Míralo con un ejemplo real:</span>
+              <div className="botones">
+                {datos.ejemplos.map((f, i) => (
+                  <button key={f.id} className={`boton${i ? " secundario" : ""}`} onClick={() => cambiar(f.id)}>Ver como {f.nombre}</button>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      ) : (
+        <div className="stats-grid cuatro">
+          <Stat destacado etiqueta="Te deben por tu trabajo" valor={usd(datos.totalComprometidoUsd)} sub={`${datos.pendientes.length} ${datos.pendientes.length === 1 ? "pago pendiente" : "pagos pendientes"}`} />
+          <Stat etiqueta="Ya apartado (asegurado)" valor={usd(datos.totalAseguradoUsd)} color="var(--menta)" sub="La plata ya existe" />
+          <Stat etiqueta="Falta apartar" valor={usd(datos.totalComprometidoUsd - datos.totalAseguradoUsd)} sub={datos.totalComprometidoUsd - datos.totalAseguradoUsd > 0 ? "No empieces hasta que esté apartado" : undefined} />
+          <Stat etiqueta="Ya recibido" valor={usd(datos.totalRecibidoUsd)} />
+        </div>
       )}
-
-      {sinPagos && (
-        <Aviso>
-          {usuario.nombre.split(" ")[0]} todavía no tiene pagos por recibir. Cambia de perfil para ver la vista de quien trabaja en nodos:{" "}
-          {freelancers.slice(0, 3).map((f) => (
-            <button key={f.id} className="boton enlace" onClick={() => cambiar(f.id)}>{f.nombre}</button>
-          ))}
-        </Aviso>
-      )}
-
-      <div className="stats-grid cuatro">
-        <Stat destacado etiqueta="Comprometido conmigo" valor={usd(datos.totalComprometidoUsd)} sub={`${datos.pendientes.length} pagos pendientes`} />
-        <Stat etiqueta="Ya reservado (asegurado)" valor={usd(datos.totalAseguradoUsd)} color="var(--menta)" />
-        <Stat etiqueta="Falta reservar" valor={usd(datos.totalComprometidoUsd - datos.totalAseguradoUsd)} />
-        <Stat etiqueta="Recibido" valor={usd(datos.totalRecibidoUsd)} />
-      </div>
 
       {!!props.datos?.length && (
         <section className="tarjeta">
@@ -126,6 +118,7 @@ export function PorRecibir() {
         </section>
       )}
 
+      {datos.totalAseguradoUsd > 0 && (
       <section className="tarjeta resaltada">
         <span className="etiqueta">Constancia</span>
         <h3>Tus pagos comprometidos te respaldan</h3>
@@ -135,6 +128,7 @@ export function PorRecibir() {
         </p>
         <button className="boton secundario" onClick={() => window.print()}>Imprimir constancia</button>
       </section>
+      )}
 
       {datos.recibidos.length > 0 && (
         <section className="tarjeta">
@@ -150,6 +144,26 @@ export function PorRecibir() {
           </ul>
         </section>
       )}
+      {usuario.habilidades.length > 0 && (
+        <label className="proteccion tarjeta" style={{ padding: "14px 16px" }}>
+          <div>
+            <strong>Disponible para proyectos</strong>
+            <small>Solo apareces en las recomendaciones de la IA de Belo si lo activas. Nadie aparece sin haberlo aceptado.</small>
+          </div>
+          <span className="interruptor-v">
+            <input
+              type="checkbox"
+              checked={usuario.disponibleProyectos !== false}
+              onChange={async (e) => {
+                await api.patch("/perfil", { disponibleProyectos: e.target.checked });
+                refrescar();
+              }}
+            />
+            <span />
+          </span>
+        </label>
+      )}
+
     </>
   );
 }

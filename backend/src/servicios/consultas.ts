@@ -53,6 +53,9 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
     return u;
   };
 
+  /** Perfiles que se pueden elegir en el selector de cuenta de la demo, en este orden. */
+  const IDS_DEMO = ["usr_201", "usr_001", "usr_202", "usr_205", "usr_002", "usr_004", "usr_005", "usr_003", "usr_212"];
+
   const pagosDe = (usuarioId: string): PagoPorRecibir[] =>
     repos.nodos
       .donde((n) => n.beneficiarioId === usuarioId && ["vinculado", "fondeado", "entregado", "liberado"].includes(n.estado))
@@ -71,8 +74,7 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
     usuario,
 
     usuariosDemo() {
-      const ids = ["usr_201", "usr_001", "usr_202", "usr_205", "usr_002", "usr_004", "usr_005", "usr_003", "usr_212"];
-      const fijos = ids.map((id) => repos.usuarios.buscar(id)).filter((u): u is Usuario => !!u);
+      const fijos = IDS_DEMO.map((id) => repos.usuarios.buscar(id)).filter((u): u is Usuario => !!u);
       const invitados = repos.usuarios.donde((u) => !!u.invitadoPor && (u.bio.includes("invitación de WhatsApp") || u.bio.includes("desde un link")));
       return [...fijos, ...invitados].map((u) => ({ ...publico(u), saldoUsd: u.saldoUsd }));
     },
@@ -179,6 +181,17 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
       const pendientes = todos.filter((p) => p.nodo.estado !== "liberado");
       const recibidos = todos.filter((p) => p.nodo.estado === "liberado").reverse();
       const suma = (xs: PagoPorRecibir[]) => redondear(xs.reduce((s, p) => s + p.nodo.montoUsd, 0));
+      // Sin pagos todavía: perfiles de la demo que sí tienen, para ver un ejemplo (los que más tienen primero).
+      const ejemplos = todos.length
+        ? []
+        : IDS_DEMO.filter((id) => id !== u.id)
+            .map((id) => repos.usuarios.buscar(id))
+            .filter((x): x is Usuario => !!x)
+            .map((x) => ({ x, n: pagosDe(x.id).length }))
+            .filter((e) => e.n > 0)
+            .sort((a, b) => b.n - a.n)
+            .slice(0, 3)
+            .map((e) => publico(e.x));
       return {
         usuario: publico(u),
         totalComprometidoUsd: suma(pendientes),
@@ -186,6 +199,7 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
         totalRecibidoUsd: suma(recibidos),
         pendientes,
         recibidos,
+        ejemplos,
       };
     },
 

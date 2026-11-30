@@ -681,3 +681,10 @@
   .atajo > span:first-child { width: 30px; height: 30px; }
   .globo-pista.destacada { border-radius: 14px; }
 }
+
+/* Por recibir sin pagos: para qué sirve en 3 pasos y un ejemplo real */
+.vacio-explica h3 { margin-bottom: 4px; }
+.vacio-explica > .muted { margin: 0 0 14px; }
+.vacio-ejemplo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linea); }
+.vacio-ejemplo > span { font-weight: 700; color: var(--noche); }
+@media (max-width: 599px) { .vacio-ejemplo .botones { width: 100%; } .vacio-ejemplo .boton { width: 100%; justify-content: center; } }

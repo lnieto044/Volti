@@ -148,9 +148,9 @@ const MODULOS: Modulo[] = [
     clave: "por-recibir",
     nombre: "Por recibir",
     puntos: [
-      "Los pagos que te deben por tu trabajo. Los «asegurados» ya tienen la plata apartada antes de que empieces.",
-      "En «Propuestas que te llegaron» aceptas o rechazas trabajos.",
-      "«Imprimir constancia» te sirve para mostrar tus ingresos comprometidos.",
+      "Arriba ves cuánto te deben por tu trabajo. Lo «asegurado» ya tiene la plata apartada antes de que empieces.",
+      "Si alguien te propone un trabajo, aparece en «Propuestas que te llegaron» y lo aceptas o lo rechazas.",
+      "¿Todavía no tienes pagos? Toca «Ver como…» y mira un ejemplo real.",
     ],
   },
   {

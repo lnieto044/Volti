@@ -561,6 +561,8 @@ export interface PorRecibir {
   totalRecibidoUsd: number;
   pendientes: PagoPorRecibir[];
   recibidos: PagoPorRecibir[];
+  /** Si esta persona todavía no tiene pagos: perfiles de la demo que sí tienen, para ver un ejemplo. */
+  ejemplos: UsuarioPublico[];
 }
 
 export interface Inicio {
