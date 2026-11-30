@@ -19,7 +19,7 @@ const CAPAS = [
   ["Transacciones", "Límites por monto, confirmación biométrica sobre ese monto y cuarentena de 24 h para destinatarios nuevos."],
   ["Verificación del destinatario", "Antes de enviar ves el nombre real del titular del belotag o cuenta, para evitar errores y suplantaciones."],
   ["Detección de fraude", "Reglas e IA analizan mensajes, montos y comportamiento en tiempo real; ante una anomalía, se frena y se avisa."],
-  ["Datos", "Cifrado en tránsito y en reposo, datos mínimos, y los mensajes que analizás no se guardan."],
+  ["Datos", "Cifrado en tránsito y en reposo, datos mínimos, y los mensajes que analizas no se guardan."],
   ["Control humano", "La IA alerta y explica, pero nunca mueve plata: cada operación la confirma la persona."],
   ["Auditoría y cumplimiento", "Registro inmutable de cada operación, monitoreo antilavado y estándares del socio regulado (Belo)."],
 ];
@@ -94,7 +94,7 @@ export function Seguridad() {
                 <div key={x.id} className="alerta-item">
                   <div><strong>{x.titulo}</strong><br /><small>{x.detalle} · {hace(x.fecha)}</small></div>
                   <span className={`pildora ${NIVEL[x.nivel][1]}`}>{NIVEL[x.nivel][0]}</span>
-                  <div className="que-hacer"><strong>Qué podés hacer:</strong> {x.accion}</div>
+                  <div className="que-hacer"><strong>Qué puedes hacer:</strong> {x.accion}</div>
                 </div>
               ))
             ) : (
@@ -122,8 +122,8 @@ export function Seguridad() {
         </div>
       </div>
 
-      <section className="tarjeta">
-        <h3>Cómo protegemos tu plata: 8 capas</h3>
+      <details className="tarjeta plegable">
+        <summary>Cómo protegemos tu plata <small>8 capas</small></summary>
         <p className="muted">La ciberseguridad es fundamental en una app que mueve dinero entre países: cada capa frena un tipo de ataque distinto.</p>
         <div className="capas">
           {CAPAS.map(([t, x], i) => (
@@ -133,12 +133,12 @@ export function Seguridad() {
             </div>
           ))}
         </div>
-      </section>
+      </details>
 
       <div className="seccion-titulo" id="verificador">
         <div>
           <h2>Verificador de juntas y mensajes con IA</h2>
-          <p className="muted" style={{ margin: 0 }}>Pegá la invitación o el mensaje que te llegó y te decimos si es de fiar antes de pagar una cuota.</p>
+          <p className="muted" style={{ margin: 0 }}>Pega la invitación o el mensaje que te llegó y te decimos si es de fiar antes de pagar una cuota.</p>
         </div>
       </div>
       <Verificador />

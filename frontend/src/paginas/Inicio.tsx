@@ -10,6 +10,7 @@ import { Globo, abrirVerificador } from "../componentes/Social";
 import { useSesion } from "../sesion";
 import { CATEGORIA, PAISES, PLAZO, enMoneda, fecha, usd, useApi } from "../util";
 import { BotonAyuda } from "../componentes/AyudaModulo";
+import { PendienteHoy } from "../componentes/Avisos";
 
 const TONO: Record<string, string> = { ok: "verde", alerta: "ambar", info: "", error: "rojo" };
 
@@ -166,7 +167,7 @@ export function Inicio() {
           </div>
           <div className="turno-titulo">
             <h2>
-              {social.recibeEsteMes ? "¡Este mes recibís vos!" : g.receptor ? `Este mes recibe ${g.receptor.nombre.split(" ")[0]}` : "Pozo del mes"}
+              {social.recibeEsteMes ? "¡Este mes recibes tú!" : g.receptor ? `Este mes recibe ${g.receptor.nombre.split(" ")[0]}` : "Pozo del mes"}
               <small>{usd(g.grupo.cuotaUsd * g.grupo.personas)}</small>
             </h2>
             <span className="pildora verde">Turno {g.grupo.turnoActual} de {g.grupo.personas}</span>
@@ -243,6 +244,7 @@ export function Inicio() {
       </div>
 
       {aviso && <Aviso tipo="ok">{aviso}</Aviso>}
+      <PendienteHoy />
 
       {intencionPrimero ? (
         <>

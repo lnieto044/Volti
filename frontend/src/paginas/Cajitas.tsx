@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import type { ResumenCajita } from "../api";
+import type { ResumenCajita, UsuarioPublico } from "../api";
 import { Aviso, Cargando, Progreso } from "../componentes/Basicos";
 import { CajitaFormulario } from "../componentes/Formularios";
 import { CATEGORIA, PLAZO, fecha, usd, useApi } from "../util";
 import { BotonAyuda } from "../componentes/AyudaModulo";
+import { VacioConEjemplo } from "../componentes/Vacio";
+import { useSesion } from "../sesion";
 
 export function Cajitas() {
   const { datos, error } = useApi<ResumenCajita[]>("/cajitas");
+  const { usuario } = useSesion();
+  const vacio = !!datos && !datos.length;
+  const ejemplos = useApi<UsuarioPublico[]>(vacio ? "/ejemplos/metas" : null);
   const [nueva, setNueva] = useState(false);
   const navegar = useNavigate();
 
@@ -19,13 +24,25 @@ export function Cajitas() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Cajitas con intención</span>
-          <h1>Mis cajitas<BotonAyuda /></h1>
+          <h1>Mis metas<BotonAyuda /></h1>
           <p className="muted">Cada cajita tiene un propósito, una meta y un plazo. Sus nodos son los pasos para lograrlo.</p>
         </div>
-        <button className="boton" onClick={() => setNueva(true)}>+ Nueva cajita</button>
+        <button className="boton" onClick={() => setNueva(true)}>+ Nueva meta</button>
       </div>
 
-      {!datos.length && <Aviso>Todavía no tienes cajitas. Crea la primera con el botón «Nueva cajita».</Aviso>}
+      {vacio && (
+        <VacioConEjemplo
+          titulo={`${usuario?.nombre.split(" ")[0] ?? "Hola"}, todavía no tienes metas`}
+          texto="Una meta es una cajita con propósito: guardas para algo concreto, como emprender, estudiar o tu vivienda, y la divides en pasos con monto y fecha."
+          pasos={[
+            ["Eliges un propósito", "Con una plantilla o en blanco: cuánto necesitas y para cuándo."],
+            ["Lo divides en pasos", "Cada paso es un servicio, una compra o un ahorro. VOLTI te sugiere quién puede hacerlo."],
+            ["Apartas y pagas a tiempo", "Programas tu aporte y, cuando un paso se cumple, Belo le paga a quien lo hizo."],
+          ]}
+          accion={<button className="boton" onClick={() => setNueva(true)}>+ Crear mi primera meta</button>}
+          ejemplos={ejemplos.datos ?? []}
+        />
+      )}
 
       <div className="grilla-cajitas">
         {datos.map((r) => (

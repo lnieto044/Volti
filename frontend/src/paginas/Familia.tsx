@@ -32,10 +32,6 @@ export function Familia() {
         </p>
       </div>
 
-      <div className="aviso-hoja">
-        <strong>Hoja de ruta.</strong> Cubrir una cuota como regalo es posible sin intereses. Adelantar un turno a cambio de devolución sería un préstamo y requiere licencia: solo se haría con Belo y el regulador de cada país.
-      </div>
-
       <section className="tarjeta">
         <h3>{nombreFamiliar.split(" ")[0]}, desde {PAISES[paisFamiliar]?.nombre ?? "el exterior"}, cubre la cuota de su mamá</h3>
         {movil ? (
@@ -161,6 +157,9 @@ export function Familia() {
           )}
         </section>
       )}
+      <div className="aviso-hoja" style={{ marginTop: 18 }}>
+        <strong>Hoja de ruta.</strong> Cubrir una cuota como regalo es posible sin intereses. Adelantar un turno a cambio de devolución sería un préstamo y requiere licencia: solo se haría con Belo y el regulador de cada país.
+      </div>
     </>
   );
 }

@@ -194,7 +194,7 @@ export function Garantia() {
             <li><strong>La líder recibe al final.</strong> Así es la primera interesada en que el grupo cumpla.</li>
             <li><strong>Turnos y pagos a la vista.</strong> Todo el grupo ve quién pagó, sin cuadernos ni capturas.</li>
             <li><strong>Reserva bloqueada.</strong> Nadie la puede retirar hasta que cierre la cajita; si nadie falla, vuelve a cada persona.</li>
-            <li><strong>Reputación que pesa.</strong> Pagar a tiempo suma a tu historial; con 2 atrasos no podés entrar a otra cajita por 3 meses.</li>
+            <li><strong>Reputación que pesa.</strong> Pagar a tiempo suma a tu historial; con 2 atrasos no puedes entrar a otra cajita por 3 meses.</li>
           </ul>
           <div className="rentabilidad">
             <span className="opcion-numero" style={{ color: "var(--violeta)" }}>Rentabilidad de la reserva (si aplica)</span>

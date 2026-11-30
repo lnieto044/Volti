@@ -101,6 +101,7 @@ export function Proyectos() {
   const mios = useApi<ResumenPool[]>("/pools");
   const lista = useApi<ResumenPool[]>(todos || (mios.datos && !mios.datos.length) ? "/pools?todos=1" : null);
   const [nuevo, setNuevo] = useState(false);
+  const [mostrar, setMostrar] = useState(6);
   const navegar = useNavigate();
   const pools = todos || (mios.datos && !mios.datos.length) ? lista.datos : mios.datos;
 
@@ -115,10 +116,10 @@ export function Proyectos() {
         {usuario && <button className="boton" onClick={() => setNuevo(true)}><Icono nombre="mas" tam={18} /> Nuevo pool</button>}
       </div>
 
-      <section className="tarjeta">
-        <h3>Flujo del dinero</h3>
+      <details className="tarjeta plegable">
+        <summary>Cómo se mueve la plata en un proyecto <small>5 pasos</small></summary>
         <FlujoPool />
-      </section>
+      </details>
 
       <div className="seccion-titulo">
         <h2>{todos || (mios.datos && !mios.datos.length) ? "Proyectos en la plataforma" : "Tus proyectos"}</h2>
@@ -131,7 +132,7 @@ export function Proyectos() {
         <Cargando />
       ) : (
         <div className="pools-grid">
-          {pools.slice(0, 24).map((p) => (
+          {pools.slice(0, mostrar).map((p) => (
             <Link key={p.pool.id} to={`/proyectos/${p.pool.id}`} className="tarjeta pool-tarjeta">
               <div className="fila-entre">
                 <span className={`pildora ${p.pool.estado === "cerrado" ? "gris" : "verde"}`}>{p.pool.estado === "cerrado" ? "Cerrado" : "Activo"}</span>
@@ -147,6 +148,11 @@ export function Proyectos() {
               </div>
             </Link>
           ))}
+        </div>
+      )}
+      {pools && pools.length > mostrar && (
+        <div className="ver-mas">
+          <button className="boton secundario" onClick={() => setMostrar((n) => n + 12)}>Ver más proyectos ({pools.length - mostrar})</button>
         </div>
       )}
       {nuevo && <NuevoPool onCerrar={() => setNuevo(false)} onCreado={(d) => navegar(`/proyectos/${d.pool.id}`)} />}

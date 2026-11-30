@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import type { NodoReferido, Referidos as DatosReferidos } from "../api";
+import type { NodoReferido, Referidos as DatosReferidos, UsuarioPublico } from "../api";
 import { Avatar, Aviso, Cargando, Stat } from "../componentes/Basicos";
 import { NOMBRE_HABILIDAD, fecha, useApi } from "../util";
 import { BotonAyuda } from "../componentes/AyudaModulo";
+import { VacioConEjemplo } from "../componentes/Vacio";
+import { useSesion } from "../sesion";
 
 function Arbol({ nodo, nivel = 0 }: { nodo: NodoReferido; nivel?: number }) {
   return (
@@ -25,6 +27,9 @@ function Arbol({ nodo, nivel = 0 }: { nodo: NodoReferido; nivel?: number }) {
 
 export function Referidos() {
   const { datos, error } = useApi<DatosReferidos>("/referidos");
+  const { usuario } = useSesion();
+  const vacio = !!datos && datos.resumen.enviadas === 0;
+  const ejemplos = useApi<UsuarioPublico[]>(vacio ? "/ejemplos/referidos" : null);
   if (error) return <Aviso tipo="error">{error}</Aviso>;
   if (!datos) return <Cargando />;
   const { resumen, arbol, ranking, invitaciones } = datos;
@@ -37,22 +42,35 @@ export function Referidos() {
         <p className="muted">Cada invitación por WhatsApp que termina en una cuenta nueva hace crecer la red. Belo puede premiar las invitaciones aceptadas con sus recompensas.</p>
       </div>
 
-      <div className="stats-grid cuatro">
-        <Stat destacado etiqueta="Invitaciones enviadas" valor={resumen.enviadas} />
-        <Stat etiqueta="Aceptadas" valor={resumen.aceptadas} color="var(--menta)" sub={`${resumen.conversionPct}% de conversión`} />
-        <Stat etiqueta="Abiertas, sin aceptar" valor={resumen.abiertas} />
-        <Stat etiqueta="Vencidas" valor={resumen.vencidas} />
-      </div>
+      {vacio ? (
+        <VacioConEjemplo
+          titulo={`${usuario?.nombre.split(" ")[0] ?? "Hola"}, todavía no has invitado a nadie`}
+          texto="Cuando invitas a alguien por WhatsApp a cobrar o ahorrar contigo y abre su cuenta Belo, aparece aquí. Así ves a quién sumaste."
+          pasos={[
+            ["Invitas desde un pago", "En un paso de tu meta toca «¿Quién recibe este pago?» y luego «Invitar por WhatsApp»."],
+            ["La persona abre su cuenta", "Con el link entra a Belo sin banco y queda conectada contigo."],
+            ["Ves crecer tu red", "Aquí aparecen tus invitaciones, quién aceptó y a quién invitó cada persona."],
+          ]}
+          ejemplos={ejemplos.datos ?? []}
+        />
+      ) : (
+        <div className="stats-grid cuatro">
+          <Stat destacado etiqueta="Invitaciones enviadas" valor={resumen.enviadas} />
+          <Stat etiqueta="Aceptadas" valor={resumen.aceptadas} color="var(--menta)" sub={`${resumen.conversionPct}% de conversión`} />
+          <Stat etiqueta="Abiertas, sin aceptar" valor={resumen.abiertas} />
+          <Stat etiqueta="Vencidas" valor={resumen.vencidas} />
+        </div>
+      )}
 
-      <div className="dos-columnas">
-        <section className="tarjeta">
+      <div className={vacio ? "" : "dos-columnas"}>
+        {!vacio && <section className="tarjeta">
           <h3>Tu árbol de referidos</h3>
           {arbol.invitados.length ? (
             <ul className="arbol"><Arbol nodo={arbol} /></ul>
           ) : (
             <p className="muted">Todavía nadie aceptó tus invitaciones. Invita desde un nodo: «¿Quién recibe este pago?» → «Invitar por WhatsApp».</p>
           )}
-        </section>
+        </section>}
         <section className="tarjeta">
           <h3>Quiénes más invitan (toda la red)</h3>
           <ol className="ranking">

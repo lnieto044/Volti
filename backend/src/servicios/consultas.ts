@@ -14,6 +14,7 @@ import type {
   ResumenDatos,
   TipoMovimiento,
   Usuario,
+  UsuarioPublico,
 } from "../domain/types";
 import type { Repos } from "../repositorios/repositorio";
 import type { ServicioCajitas } from "./cajitas";
@@ -55,6 +56,17 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
 
   /** Perfiles que se pueden elegir en el selector de cuenta de la demo, en este orden. */
   const IDS_DEMO = ["usr_201", "usr_001", "usr_202", "usr_205", "usr_002", "usr_004", "usr_005", "usr_003", "usr_212"];
+
+  /** Hasta 3 perfiles de la demo (sin contar a esta persona) que sí tienen datos en un módulo: los que más tienen primero. */
+  const ejemplosDemo = (usuarioId: string, cuantos: (id: string) => number): UsuarioPublico[] =>
+    IDS_DEMO.filter((id) => id !== usuarioId)
+      .map((id) => repos.usuarios.buscar(id))
+      .filter((x): x is Usuario => !!x)
+      .map((x) => ({ x, n: cuantos(x.id) }))
+      .filter((e) => e.n > 0)
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 3)
+      .map((e) => publico(e.x));
 
   const pagosDe = (usuarioId: string): PagoPorRecibir[] =>
     repos.nodos
@@ -182,16 +194,7 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
       const recibidos = todos.filter((p) => p.nodo.estado === "liberado").reverse();
       const suma = (xs: PagoPorRecibir[]) => redondear(xs.reduce((s, p) => s + p.nodo.montoUsd, 0));
       // Sin pagos todavía: perfiles de la demo que sí tienen, para ver un ejemplo (los que más tienen primero).
-      const ejemplos = todos.length
-        ? []
-        : IDS_DEMO.filter((id) => id !== u.id)
-            .map((id) => repos.usuarios.buscar(id))
-            .filter((x): x is Usuario => !!x)
-            .map((x) => ({ x, n: pagosDe(x.id).length }))
-            .filter((e) => e.n > 0)
-            .sort((a, b) => b.n - a.n)
-            .slice(0, 3)
-            .map((e) => publico(e.x));
+      const ejemplos = todos.length ? [] : ejemplosDemo(u.id, (id) => pagosDe(id).length);
       return {
         usuario: publico(u),
         totalComprometidoUsd: suma(pendientes),
@@ -201,6 +204,13 @@ export function crearServicioConsultas(repos: Repos, cajitas: ServicioCajitas, g
         recibidos,
         ejemplos,
       };
+    },
+
+    /** Para un módulo vacío: perfiles de la demo que sí tienen metas o invitaciones, para ver un ejemplo real. */
+    ejemplos(usuarioId: string, modulo: "metas" | "referidos"): UsuarioPublico[] {
+      return ejemplosDemo(usuarioId, (id) =>
+        modulo === "metas" ? repos.cajitas.donde((c) => c.duenoId === id).length : repos.invitaciones.donde((i) => i.invitadorId === id).length,
+      );
     },
 
     /** Propuestas que le llegaron a esta persona y todavía no respondió. */

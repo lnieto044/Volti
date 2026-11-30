@@ -5,6 +5,7 @@ import { Avatar, Aviso, Cargando, Estado, Stat } from "../componentes/Basicos";
 import { useSesion } from "../sesion";
 import { fecha, usd, useApi } from "../util";
 import { BotonAyuda } from "../componentes/AyudaModulo";
+import { VacioConEjemplo } from "../componentes/Vacio";
 
 interface Recibida {
   propuesta: Propuesta;
@@ -14,7 +15,7 @@ interface Recibida {
 }
 
 export function PorRecibir() {
-  const { usuario, cambiar, refrescar } = useSesion();
+  const { usuario, refrescar } = useSesion();
   const { datos, error, recargar } = useApi<DatosPorRecibir>("/por-recibir");
   const props = useApi<Recibida[]>("/propuestas/recibidas");
   const [aviso, setAviso] = useState<{ tipo: "ok" | "error"; texto: string } | null>(null);
@@ -45,25 +46,16 @@ export function PorRecibir() {
       {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
 
       {sinPagos ? (
-        <section className="tarjeta vacio-explica">
-          <h3>{usuario.nombre.split(" ")[0]}, todavía no te deben pagos por trabajos</h3>
-          <p className="muted">Aquí ves la plata que te van a pagar por un trabajo y si ya está apartada antes de que empieces. Así no trabajas sin saber si te van a pagar.</p>
-          <ol className="pasos-lista">
-            <li><span className="num-circulo">1</span><div><strong>Te proponen un trabajo</strong><small>Alguien con una cajita con intención te ofrece una tarea con monto y fecha. La aceptas o la rechazas.</small></div></li>
-            <li><span className="num-circulo">2</span><div><strong>La plata queda apartada</strong><small>Antes de que empieces, quien te contrata reserva el pago en Belo. Aquí lo ves como «asegurado».</small></div></li>
-            <li><span className="num-circulo">3</span><div><strong>Entregas y cobras</strong><small>Cuando aprueba tu entrega, la plata pasa a tu cuenta y la ves en «Recibido».</small></div></li>
-          </ol>
-          {datos.ejemplos.length > 0 && (
-            <div className="vacio-ejemplo">
-              <span>Míralo con un ejemplo real:</span>
-              <div className="botones">
-                {datos.ejemplos.map((f, i) => (
-                  <button key={f.id} className={`boton${i ? " secundario" : ""}`} onClick={() => cambiar(f.id)}>Ver como {f.nombre}</button>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
+        <VacioConEjemplo
+          titulo={`${usuario.nombre.split(" ")[0]}, todavía no te deben pagos por trabajos`}
+          texto="Aquí ves la plata que te van a pagar por un trabajo y si ya está apartada antes de que empieces. Así no trabajas sin saber si te van a pagar."
+          pasos={[
+            ["Te proponen un trabajo", "Alguien con una meta en VOLTI te ofrece una tarea con monto y fecha. La aceptas o la rechazas."],
+            ["La plata queda apartada", "Antes de que empieces, quien te contrata reserva el pago en Belo. Aquí lo ves como «asegurado»."],
+            ["Entregas y cobras", "Cuando aprueba tu entrega, la plata pasa a tu cuenta y la ves en «Ya recibido»."],
+          ]}
+          ejemplos={datos.ejemplos}
+        />
       ) : (
         <div className="stats-grid cuatro">
           <Stat destacado etiqueta="Te deben por tu trabajo" valor={usd(datos.totalComprometidoUsd)} sub={`${datos.pendientes.length} ${datos.pendientes.length === 1 ? "pago pendiente" : "pagos pendientes"}`} />

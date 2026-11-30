@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import type { Inicio } from "../api";
 import { useSesion } from "../sesion";
-import { PAISES, PAISES_BELO, enMoneda, usd, useApi } from "../util";
+import { PAISES, PAISES_BELO, enMoneda, usd } from "../util";
 import { Avatar } from "./Basicos";
 import { Icono, type NombreIcono } from "./Icono";
 import { BotonVerificar } from "./Social";
@@ -16,78 +15,60 @@ interface Enlace {
   icono: NombreIcono;
 }
 
-/** Menú con las secciones del documento: lo que ya tiene Belo y lo que agrega VOLTI. */
+/** Menú por lo que la persona quiere hacer. Lo que explica VOLTI al jurado va aparte, en «Cómo funciona VOLTI». */
 const SECCIONES: { titulo: string; enlaces: Enlace[] }[] = [
+  { titulo: "", enlaces: [{ a: "/", texto: "Inicio", icono: "inicio" }] },
   {
-    titulo: "Tu cuenta Belo",
-    enlaces: [
-      { a: "/", texto: "Inicio", icono: "inicio" },
-      { a: "/conexion", texto: "Conexión Belo", icono: "conexion" },
-    ],
-  },
-  {
-    titulo: "VOLTI · Cajitas sociales",
+    titulo: "Ahorro en grupo",
     enlaces: [
       { a: "/mi-cajita", texto: "Mi cajita", icono: "alcancia" },
       { a: "/garantia", texto: "Garantía", icono: "escudo" },
       { a: "/lider", texto: "Líder", icono: "lider" },
       { a: "/familia", texto: "Familia", icono: "enviar" },
-      { a: "/seguridad", texto: "Seguridad", icono: "candado" },
     ],
   },
   {
-    titulo: "Cajitas con intención",
+    titulo: "Metas y trabajos",
     enlaces: [
       { a: "/ingreso", texto: "Te llegó plata", icono: "billete" },
-      { a: "/cajitas", texto: "Mis cajitas", icono: "objetivo" },
+      { a: "/cajitas", texto: "Mis metas", icono: "objetivo" },
       { a: "/por-recibir", texto: "Por recibir", icono: "recibir" },
       { a: "/referidos", texto: "Referidos", icono: "referidos" },
     ],
   },
+  { titulo: "Proyectos", enlaces: [{ a: "/proyectos", texto: "Proyectos en común", icono: "proyecto" }] },
   {
-    titulo: "Project Pool",
-    enlaces: [{ a: "/proyectos", texto: "Proyectos en común", icono: "proyecto" }],
+    titulo: "Mi cuenta",
+    enlaces: [
+      { a: "/movimientos", texto: "Movimientos", icono: "movimientos" },
+      { a: "/seguridad", texto: "Seguridad", icono: "candado" },
+    ],
   },
   {
-    titulo: "Más",
+    titulo: "Cómo funciona VOLTI",
     enlaces: [
+      { a: "/conexion", texto: "Conexión con Belo", icono: "conexion" },
       { a: "/chat", texto: "Cómo llega por chat", icono: "chat" },
-      { a: "/movimientos", texto: "Movimientos", icono: "movimientos" },
-      { a: "/datos", texto: "Datos", icono: "datos" },
+      { a: "/datos", texto: "Datos de la demo", icono: "datos" },
     ],
   },
 ];
 
 const TODOS = SECCIONES.flatMap((s) => s.enlaces);
-/** Menú inferior del celular, como en el documento: uno para las cajitas sociales (vistas 1 a 9)… */
+/** Menú inferior del celular: siempre el mismo, esté donde esté la persona. */
 const MOVIL: Enlace[] = [
   { a: "/", texto: "Inicio", icono: "inicio" },
   { a: "/mi-cajita", texto: "Mi cajita", icono: "alcancia" },
   { a: "/garantia", texto: "Garantía", icono: "escudo" },
-  { a: "/lider", texto: "Líder", icono: "lider" },
+  { a: "/cajitas", texto: "Metas", icono: "objetivo" },
 ];
-/** …y otro para las cajitas con intención (vistas 10 a 15): Inicio, Intención, Red y Grupos. */
-const movilIntencion = (red: string): Enlace[] => [
-  { a: "/", texto: "Inicio", icono: "inicio" },
-  { a: "/cajitas", texto: "Intención", icono: "objetivo" },
-  { a: red, texto: "Red", icono: "red" },
-  { a: "/mi-cajita", texto: "Grupos", icono: "referidos" },
-];
-const RUTA_INTENCION = /^\/(ingreso|cajitas|nodos|por-recibir|referidos)(\/|$)/;
-const RUTA_SOCIAL = /^\/(mi-cajita|garantia|lider|familia|seguridad|conexion|chat)(\/|$)/;
 
-/** Qué pestaña del menú inferior queda marcada para la ruta actual. */
-function pestanaActiva(ruta: string, intencion: boolean): string | null {
+/** Qué pestaña del menú inferior queda marcada para la ruta actual (lo demás vive en «Más»). */
+function pestanaActiva(ruta: string): string | null {
   if (ruta === "/") return "Inicio";
-  if (intencion) {
-    if (/^\/(cajitas\/(?!nueva)[^/]+|nodos\/)/.test(ruta)) return "Red";
-    if (/^\/(cajitas|ingreso)(\/|$)/.test(ruta)) return "Intención";
-    if (/^\/(mi-cajita|garantia|lider)(\/|$)/.test(ruta)) return "Grupos";
-    return null;
-  }
-  if (/^\/mi-cajita(\/|$)/.test(ruta)) return "Mi cajita";
+  if (/^\/(mi-cajita|lider|familia)(\/|$)/.test(ruta)) return "Mi cajita";
   if (/^\/garantia(\/|$)/.test(ruta)) return "Garantía";
-  if (/^\/lider(\/|$)/.test(ruta)) return "Líder";
+  if (/^\/(cajitas|nodos|ingreso|por-recibir|referidos)(\/|$)/.test(ruta)) return "Metas";
   return null;
 }
 
@@ -211,12 +192,8 @@ export function Layout() {
   const { error, version } = useSesion();
   const [mas, setMas] = useState(false);
   const ruta = useLocation().pathname;
-  // Quien tiene cajitas con intención ve el menú de intención en su inicio (como Ana en el documento).
-  const inicio = useApi<Inicio>(`/inicio?v=${version}`);
-  const principal = inicio.datos?.principal?.resumen.cajita.id;
-  const intencion = RUTA_INTENCION.test(ruta) || (!RUTA_SOCIAL.test(ruta) && (inicio.datos?.cajitas.length ?? 0) > 0);
-  const menuMovil = intencion ? movilIntencion(principal ? `/cajitas/${principal}` : "/cajitas") : MOVIL;
-  const activa = pestanaActiva(ruta, intencion);
+  const menuMovil = MOVIL;
+  const activa = pestanaActiva(ruta);
   const avisos = useAvisos();
   return (
     <div className="app">
@@ -228,8 +205,8 @@ export function Layout() {
         <Campana c={avisos} variante="lateral" />
         <nav className="lateral-menu">
           {SECCIONES.map((s) => (
-            <div key={s.titulo}>
-              <div className="menu-seccion">{s.titulo}</div>
+            <div key={s.titulo || "inicio"}>
+              {s.titulo && <div className="menu-seccion">{s.titulo}</div>}
               {s.enlaces.map((m) => (
                 <NavLink key={m.a} to={m.a} end={m.a === "/"} className="enlace-menu" data-guia={m.a === "/garantia" ? "garantia" : undefined}>
                   <Icono nombre={m.icono} />
@@ -302,7 +279,7 @@ export function Layout() {
             <button type="button" className="ver-guia hoja-guia" onClick={() => { setMas(false); abrirGuia(); }}>
               <Icono nombre="guia" tam={18} /> Ver la guía de la app: 4 pasos para empezar
             </button>
-            {SECCIONES.map((s) => (
+            {SECCIONES.filter((s) => s.titulo).map((s) => (
               <div key={s.titulo} style={{ marginBottom: 10 }}>
                 <div className="menu-seccion">{s.titulo}</div>
                 <div className="hoja-grilla">

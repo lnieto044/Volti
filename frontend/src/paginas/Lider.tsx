@@ -121,7 +121,7 @@ function NuevaCajitaSocial() {
   return (
     <section className="tarjeta form" id="crear">
       <span className="etiqueta">Nueva cajita</span>
-      <h3>Armá una cajita en 1 minuto</h3>
+      <h3>Arma una cajita en 1 minuto</h3>
       <label className="campo"><span>Nombre</span><input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={60} disabled={!!creada} /></label>
       <label className="campo">
         <span>Meta del grupo</span>

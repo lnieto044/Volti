@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { api, type Avisos, type Recordatorio, type TipoRecordatorio } from "../api";
 import { useSesion } from "../sesion";
+import { useApi } from "../util";
 import { Icono, type NombreIcono } from "./Icono";
 
 const ICONO: Record<TipoRecordatorio, NombreIcono> = {
@@ -16,6 +17,19 @@ const ICONO: Record<TipoRecordatorio, NombreIcono> = {
   liberar: "check",
   propuesta: "chat",
   hito: "proyecto",
+};
+
+/** Qué dice el botón de cada pendiente en el Inicio. */
+const VERBO: Record<TipoRecordatorio, string> = {
+  cuota: "Pagar",
+  cuota_atrasada: "Ponerme al día",
+  pozo: "Ver",
+  entregar_pozo: "Entregar",
+  aporte: "Aportar",
+  fondear: "Apartar",
+  liberar: "Revisar",
+  propuesta: "Responder",
+  hito: "Ver",
 };
 
 type EstadoPush = "cargando" | "sin_soporte" | "iphone" | "sin_claves" | "bloqueado" | "apagado" | "activo";
@@ -331,5 +345,43 @@ export function Campana({ c, variante }: { c: DatosCampana; variante: "barra" | 
         </div>
       )}
     </div>
+  );
+}
+
+/** En el Inicio: lo que la persona tiene que hacer ahora (los mismos recordatorios de la campana), con un botón para hacerlo. */
+export function PendienteHoy() {
+  const { datos } = useApi<Avisos>("/avisos");
+  const navegar = useNavigate();
+  if (!datos) return null;
+  const urgentes = datos.recordatorios.filter((r) => r.urgencia !== "info");
+  const proximo = datos.recordatorios.find((r) => r.urgencia === "info");
+  const lista = urgentes.slice(0, 3);
+  // Lo que no cabe aquí (más pendientes, o avisos informativos cuando hay pendientes) queda en la campana.
+  const ocultos = datos.recordatorios.length - lista.length - (!lista.length && proximo ? 1 : 0);
+  return (
+    <section className={`tarjeta pendiente-hoy${lista.length ? "" : " al-dia"}`} aria-label="Lo que tienes pendiente">
+      <div className="fila-entre">
+        <h3>{lista.length ? (urgentes.length === 1 ? "Tienes 1 cosa pendiente" : `Tienes ${urgentes.length} cosas pendientes`) : "Estás al día"}</h3>
+        {ocultos > 0 && (
+          <button type="button" className="enlace-chico boton-texto" onClick={() => navegar({ search: "?avisos=1" })}>Ver todos los avisos</button>
+        )}
+      </div>
+      {lista.length ? (
+        <ul className="pendientes">
+          {lista.map((r) => (
+            <li key={r.id} className={`urgencia-${r.urgencia}`}>
+              <span className="aviso-icono"><Icono nombre={ICONO[r.tipo]} tam={18} /></span>
+              <div className="aviso-texto"><strong>{r.titulo}</strong><small>{cuando(r.fecha)} · {r.detalle}</small></div>
+              <button type="button" className="boton chico" onClick={() => navegar(r.enlace)}>{VERBO[r.tipo]}</button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="pendiente-ok">
+          <Icono nombre="check" tam={18} />
+          <span>No tienes nada urgente.{proximo ? <> {proximo.titulo}. <button type="button" className="boton-texto" onClick={() => navegar(proximo.enlace)}>Ver</button></> : null}</span>
+        </p>
+      )}
+    </section>
   );
 }

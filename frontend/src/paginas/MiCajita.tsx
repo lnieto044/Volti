@@ -217,7 +217,7 @@ export function MiCajita() {
           {pq && mio ? (
             <>
               <div className="desglose-cuota">
-                <span className="opcion-numero">Antes de confirmar, sabés todo</span>
+                <span className="opcion-numero">Antes de confirmar, lo sabes todo</span>
                 <ul className="lineas">
                   <li><span>Cuota de la cajita</span><strong>{usd(pq.cuotaUsd)}</strong></li>
                   <li><span>Reserva solidaria ({g.reservaPct} %)</span><strong>{usd(pq.reservaUsd)}</strong></li>
@@ -228,7 +228,7 @@ export function MiCajita() {
                 </ul>
                 <div className="devolucion"><span>La reserva se te devuelve al cerrar si nadie falla</span><strong>{usd(d.calculo.devolucionPorPersonaUsd)}</strong></div>
               </div>
-              <p className="muted chico" style={{ marginTop: 10 }}>VOLTI te avisa y vos confirmás cada cuota con tu huella. Nada se debita solo.</p>
+              <p className="muted chico" style={{ marginTop: 10 }}>VOLTI te avisa y tú confirmas cada cuota con tu huella. Nada se debita solo.</p>
               {(pq.cuotaId || pq.regularizar) && (
                 <button className="boton ancho" onClick={() => setPagando(true)}>
                   <Icono nombre="huella" tam={18} /> {pq.regularizar ? "Ponerme al día (sin intereses)" : `Pagar mi cuota de ${usd(pq.totalUsd)}`}

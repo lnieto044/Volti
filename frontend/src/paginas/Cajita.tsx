@@ -53,7 +53,7 @@ export function Cajita() {
   return (
     <>
       <Recorrido paso={3} cajitaId={c.id} nodoId={nodos.find((n) => ["por_vincular", "propuesta_enviada", "invitacion_enviada"].includes(n.estado))?.id} />
-      <div className="migas"><Link to="/cajitas">Mis cajitas</Link> / {c.titulo}</div>
+      <div className="migas"><Link to="/cajitas">Mis metas</Link> / {c.titulo}</div>
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Mapa de entregas · {CATEGORIA[c.categoria]} · {PLAZO[resumen.plazo]}</span>

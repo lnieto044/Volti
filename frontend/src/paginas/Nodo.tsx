@@ -85,7 +85,7 @@ export function Nodo() {
     <>
       {conPago && <Recorrido paso={pasoDeNodo(nodo.estado)} cajitaId={cajita.id} nodoId={nodo.id} />}
       <div className="migas">
-        <Link to="/cajitas">Mis cajitas</Link> / <Link to={`/cajitas/${cajita.id}`}>{cajita.titulo}</Link> / {nodo.titulo}
+        <Link to="/cajitas">Mis metas</Link> / <Link to={`/cajitas/${cajita.id}`}>{cajita.titulo}</Link> / {nodo.titulo}
       </div>
       <div className="cabecera-pagina fila-entre">
         <div>

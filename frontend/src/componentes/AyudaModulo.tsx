@@ -42,7 +42,7 @@ const MODULOS: Modulo[] = [
     puntos: [
       "El puntaje de 0 a 100 es lo que ve el grupo antes de unirse: cajitas cerradas sin mora, cuotas a tiempo, antigüedad y reclamos.",
       "Más abajo están sus cajitas activas y las que ya cerró.",
-      "En «Armá una cajita en 1 minuto» creas una nueva y te queda el link para invitar al grupo.",
+      "En «Arma una cajita en 1 minuto» creas una nueva y te queda el link para invitar al grupo.",
     ],
   },
   {
@@ -117,10 +117,11 @@ const MODULOS: Modulo[] = [
   {
     patron: /^\/cajitas$/,
     clave: "cajitas",
-    nombre: "Mis cajitas",
+    nombre: "Mis metas",
     puntos: [
       "Cada tarjeta es un propósito con su meta, su avance y su plazo.",
-      "Toca una para ver su red de nodos, o «+ Nueva cajita» para crear otra.",
+      "Toca una para ver sus pasos, o «+ Nueva meta» para crear otra.",
+      "¿Todavía no tienes metas? Toca «Ver como…» y mira un ejemplo real.",
     ],
   },
   {
@@ -160,6 +161,7 @@ const MODULOS: Modulo[] = [
     puntos: [
       "Cuántas invitaciones enviaste por WhatsApp y cuántas terminaron en una cuenta nueva.",
       "Tu árbol de referidos y quiénes más invitan en toda la red.",
+      "¿Todavía no has invitado a nadie? Toca «Ver como…» y mira un ejemplo real.",
     ],
   },
   {

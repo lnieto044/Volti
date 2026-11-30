@@ -2,7 +2,7 @@ import { timingSafeEqual } from "crypto";
 import { Router } from "express";
 import type { AccionHito, AccionNodo } from "../domain/types";
 import type { Servicios } from "../app";
-import { ErrorNegocio, invalido, prohibido } from "../servicios/errores";
+import { ErrorNegocio, invalido, noEncontrado, prohibido } from "../servicios/errores";
 import { AlmacenPostgres } from "../repositorios/almacen";
 import {
   esquemaAccionHito,
@@ -104,6 +104,11 @@ export function rutasPrivadas(s: Servicios) {
   // Lecturas
   r.get("/por-recibir", json((req) => s.consultas.porRecibir(req.usuarioId)));
   r.get("/referidos", json((req) => s.consultas.referidos(req.usuarioId)));
+  r.get("/ejemplos/:modulo", json((req) => {
+    const modulo = req.params.modulo;
+    if (modulo !== "metas" && modulo !== "referidos") throw noEncontrado("El módulo");
+    return s.consultas.ejemplos(req.usuarioId, modulo);
+  }));
   r.get("/movimientos", json((req) => s.consultas.movimientos(req.usuarioId, {
     tipo: req.query.tipo as string | undefined,
     pagina: numero(req.query.pagina),

@@ -388,10 +388,10 @@ export function generarSocial(semilla: number, hoy: Date, usuarios: Usuario[], m
 
   // ---------- Seguridad: alertas, dispositivos y verificaciones ----------
   const alerta = (a: Omit<Alerta, "id">) => alertas.push({ id: `ale_${pad(alertas.length + 1)}`, ...a });
-  alerta({ usuarioId: lucia.id, tipo: "inicio_sesion", titulo: "Inicio de sesión bloqueado", detalle: "Dispositivo nuevo en otro país sin llave de acceso", accion: "Si fuiste vos, aprobalo desde tu iPhone; si no, no hagas nada: tu cuenta sigue protegida.", nivel: "bloqueado", fecha: iso(dias(hoy, -0.125)) });
+  alerta({ usuarioId: lucia.id, tipo: "inicio_sesion", titulo: "Inicio de sesión bloqueado", detalle: "Dispositivo nuevo en otro país sin llave de acceso", accion: "Si fuiste tú, apruébalo desde tu iPhone; si no, no hagas nada: tu cuenta sigue protegida.", nivel: "bloqueado", fecha: iso(dias(hoy, -0.125)) });
   alerta({ usuarioId: lucia.id, tipo: "phishing", titulo: "Mensaje de phishing detectado", detalle: "Falso líder pidiendo la cuota a una cuenta personal · número bloqueado", accion: "No pagues fuera de la cajita; la líder real ya fue avisada desde la app.", nivel: "bloqueado", fecha: iso(dias(hoy, -1)) });
-  alerta({ usuarioId: lucia.id, tipo: "destinatario_nuevo", titulo: "Nuevo destinatario en cuarentena", detalle: "Los primeros envíos a $mateoq tienen tope de US$ 200 por 24 h", accion: "Podés enviar más hoy confirmando con tu huella, o esperar 24 h.", nivel: "atencion", fecha: iso(dias(hoy, -2)) });
-  alerta({ usuarioId: lucia.id, tipo: "limite", titulo: "Cambio de límite confirmado", detalle: "Confirmado con biometría desde tu iPhone", accion: "No tenés que hacer nada.", nivel: "ok", fecha: iso(dias(hoy, -5)) });
+  alerta({ usuarioId: lucia.id, tipo: "destinatario_nuevo", titulo: "Nuevo destinatario en cuarentena", detalle: "Los primeros envíos a $mateoq tienen tope de US$ 200 por 24 h", accion: "Puedes enviar más hoy confirmando con tu huella, o esperar 24 h.", nivel: "atencion", fecha: iso(dias(hoy, -2)) });
+  alerta({ usuarioId: lucia.id, tipo: "limite", titulo: "Cambio de límite confirmado", detalle: "Confirmado con biometría desde tu iPhone", accion: "No tienes que hacer nada.", nivel: "ok", fecha: iso(dias(hoy, -5)) });
   const plantillasAlerta: Omit<Alerta, "id" | "usuarioId" | "fecha">[] = [
     { tipo: "inicio_sesion", titulo: "Inicio de sesión bloqueado", detalle: "Intento desde un dispositivo desconocido", accion: "Si no fuiste tú, no hagas nada: tu cuenta sigue protegida.", nivel: "bloqueado" },
     { tipo: "phishing", titulo: "Mensaje de phishing detectado", detalle: "Te pidieron un código por chat", accion: "Nunca compartas códigos: Belo no los pide.", nivel: "bloqueado" },

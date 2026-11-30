@@ -688,3 +688,31 @@
 .vacio-ejemplo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linea); }
 .vacio-ejemplo > span { font-weight: 700; color: var(--noche); }
 @media (max-width: 599px) { .vacio-ejemplo .botones { width: 100%; } .vacio-ejemplo .boton { width: 100%; justify-content: center; } }
+
+/* Inicio: «Lo que tienes pendiente» (los mismos recordatorios de la campana, con un botón para hacerlo) */
+.pendiente-hoy { padding: 14px 16px; }
+.pendiente-hoy h3 { margin: 0; font-size: 1rem; }
+.pendiente-hoy.al-dia h3 { color: var(--menta); }
+.pendientes { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pendientes li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 14px; }
+.pendientes li.urgencia-alta { border-color: #f6c9cb; background: #fff8f8; }
+.pendientes .aviso-texto small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pendientes .boton { flex: none; }
+.pendiente-ok { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+.pendiente-ok > svg { flex: none; color: var(--menta); margin-top: 2px; }
+.boton-texto { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--violeta); cursor: pointer; }
+.boton-texto:hover { text-decoration: underline; }
+
+/* Secciones de explicación plegadas: la página arranca por lo que la persona usa */
+.plegable { padding: 0; }
+.plegable > summary { display: flex; align-items: center; gap: 8px; padding: 14px 16px; cursor: pointer; list-style: none; font-weight: 700; color: var(--noche); }
+.plegable > summary::-webkit-details-marker { display: none; }
+.plegable > summary small { font-weight: 500; color: var(--muted); }
+.plegable > summary::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--violeta); border-bottom: 2px solid var(--violeta); transform: rotate(45deg); transition: transform 0.2s; }
+.plegable[open] > summary::after { transform: rotate(-135deg); }
+.plegable > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.plegable[open] { padding-bottom: 14px; }
+.ver-mas { display: flex; justify-content: center; margin: 14px 0 4px; }
+.plegable > summary small { white-space: nowrap; }
+/* Inicio en computador: las cifras de saldo no se parten en dos líneas («US$ 1.240,0 / 0») */
+@media (min-width: 900px) { .stats-tres .stat-valor, .stats-tres .stat.destacado .stat-valor { white-space: nowrap; word-break: normal; font-size: clamp(1rem, 1.4vw, 1.6rem); } }

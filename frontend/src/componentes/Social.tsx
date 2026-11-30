@@ -411,7 +411,7 @@ export function Verificador({ compacto }: { compacto?: boolean }) {
         <textarea rows={compacto ? 4 : 5} value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Pega aquí la invitación o el mensaje que te llegó" maxLength={4000} />
       </label>
       <div className="chips-prueba" style={{ margin: "10px 0" }}>
-        <span>Probá con:</span>
+        <span>Prueba con:</span>
         <button onClick={() => setTexto(EJEMPLOS.falso_lider)}>Falso líder</button>
         <button onClick={() => setTexto(EJEMPLOS.promesa_ganancia)}>Promesa de ganancia</button>
         <button onClick={() => setTexto(EJEMPLOS.invitacion_real)}>Invitación real</button>
@@ -473,7 +473,7 @@ export function Verificador({ compacto }: { compacto?: boolean }) {
   );
 }
 
-/** Botón flotante «¿Te invitaron a una cajita? La reviso por vos». */
+/** Botón flotante «¿Te invitaron a una cajita? La reviso por ti». */
 export function BotonVerificar() {
   const [abierto, setAbierto] = useState(false);
   useEffect(() => {
@@ -484,7 +484,7 @@ export function BotonVerificar() {
   return (
     <>
       <div className="flotante-verificar" data-guia="verificar">
-        <span className="burbuja-ayuda">¿Te invitaron a una cajita? La reviso por vos</span>
+        <span className="burbuja-ayuda">¿Te invitaron a una cajita? La reviso por ti</span>
         <button onClick={() => setAbierto(true)} aria-label="Verificar un mensaje o invitación">
           <Icono nombre="verificar" tam={26} />
           <span className="flotante-texto">Verificar una invitación</span>

@@ -94,14 +94,14 @@ export const REGLAS: Regla[] = [
   },
 ];
 
-/** Mensajes de ejemplo para probar el verificador («Probá con»). */
+/** Mensajes de ejemplo para probar el verificador («Prueba con»). */
 export const EJEMPLOS = {
   falso_lider:
-    "Hola, soy de la cajita de Carmen. Este mes la cuota se paga a mi cuenta personal por Yape porque la app está fallando. Es urgente, mandame la captura del pago hoy.",
+    "Hola, soy de la cajita de Carmen. Este mes la cuota se paga a mi cuenta personal por Yape porque la app está fallando. Es urgente, mándame la captura del pago hoy.",
   promesa_ganancia:
-    "¡Entrá a la tanda VIP! Ponés US$ 100 y en 2 semanas recibís US$ 300. Rentabilidad garantizada del 200%. Solo pagás la inscripción de US$ 20 y por cada amiga que traigas ganás más.",
+    "¡Entra a la tanda VIP! Pones US$ 100 y en 2 semanas recibes US$ 300. Rentabilidad garantizada del 200%. Solo pagas la inscripción de US$ 20 y por cada amiga que traigas ganas más.",
   invitacion_real:
-    "Hola, soy Carmen Huamán. Te invito a la cajita «Diseñadores LATAM» en VOLTI: 8 personas, cuota de US$ 40 al mes y reserva solidaria del 10 %. Todo se paga dentro de la app de Belo; revisá las reglas y mi puntaje antes de unirte.",
+    "Hola, soy Carmen Huamán. Te invito a la cajita «Diseñadores LATAM» en VOLTI: 8 personas, cuota de US$ 40 al mes y reserva solidaria del 10 %. Todo se paga dentro de la app de Belo; revisa las reglas y mi puntaje antes de unirte.",
 };
 
 function cita(texto: string, re: RegExp) {
@@ -114,15 +114,15 @@ function cita(texto: string, re: RegExp) {
 }
 
 const PASOS_SEGUROS = [
-  { titulo: "Pagá la cuota solo dentro de la cajita", detalle: "En VOLTI la cuota va al pozo del grupo, nunca a la cuenta de una persona." },
-  { titulo: "Avisale a la líder desde la app", detalle: "Ella confirma si el mensaje es real y alerta al grupo." },
-  { titulo: "Bloqueá y reportá el número", detalle: "Así protegés a los demás miembros de la cajita." },
+  { titulo: "Paga la cuota solo dentro de la cajita", detalle: "En VOLTI la cuota va al pozo del grupo, nunca a la cuenta de una persona." },
+  { titulo: "Avísale a la líder desde la app", detalle: "Ella confirma si el mensaje es real y alerta al grupo." },
+  { titulo: "Bloquea y reporta el número", detalle: "Así proteges a los demás miembros de la cajita." },
 ];
 
 const PASOS_BAJO = [
-  { titulo: "Revisá las reglas y el puntaje de la líder", detalle: "Turnos, cuota, reserva y qué pasa si alguien se atrasa, antes de unirte." },
-  { titulo: "Uníte solo desde el link de VOLTI", detalle: "Ahí ves el nombre real de la líder y quiénes ya están en la cajita." },
-  { titulo: "Confirmá cada cuota con tu huella", detalle: "Nada se debita solo: cada pago lo apruebas tú." },
+  { titulo: "Revisa las reglas y el puntaje de la líder", detalle: "Turnos, cuota, reserva y qué pasa si alguien se atrasa, antes de unirte." },
+  { titulo: "Únete solo desde el link de VOLTI", detalle: "Ahí ves el nombre real de la líder y quiénes ya están en la cajita." },
+  { titulo: "Confirma cada cuota con tu huella", detalle: "Nada se debita solo: cada pago lo apruebas tú." },
 ];
 
 /** Caminos seguros para seguir según el riesgo («¿Y ahora qué hago?»). */
@@ -140,19 +140,19 @@ export function verificarMensaje(texto: string): ResultadoVerificacion {
   }
   const riesgo: RiesgoVerificacion = puntos >= 4 ? "alto" : puntos >= 2 ? "medio" : "bajo";
   const recomendaciones = new Set<string>();
-  if (senales.some((s) => ["pago_por_fuera", "app_falla"].includes(s.id))) recomendaciones.add("Pagá solo dentro de la cajita y avisale a la líder desde la app.");
-  if (senales.some((s) => s.id === "urgencia")) recomendaciones.add("Tomate el tiempo. Una cajita seria espera a que verifiques.");
-  if (senales.some((s) => s.id === "comprobante")) recomendaciones.add("Confirmá el pago en tu propia app, no en una imagen que te mandan.");
-  if (senales.some((s) => ["ganancia", "piramide"].includes(s.id))) recomendaciones.add("Desconfiá de cualquier ganancia: en una cajita recibes lo que el grupo ahorró, sin intereses.");
+  if (senales.some((s) => ["pago_por_fuera", "app_falla"].includes(s.id))) recomendaciones.add("Paga solo dentro de la cajita y avísale a la líder desde la app.");
+  if (senales.some((s) => s.id === "urgencia")) recomendaciones.add("Tómate tu tiempo. Una cajita seria espera a que verifiques.");
+  if (senales.some((s) => s.id === "comprobante")) recomendaciones.add("Confirma el pago en tu propia app, no en una imagen que te mandan.");
+  if (senales.some((s) => ["ganancia", "piramide"].includes(s.id))) recomendaciones.add("Desconfía de cualquier ganancia: en una cajita recibes lo que el grupo ahorró, sin intereses.");
   if (senales.some((s) => s.id === "cobro_entrada")) recomendaciones.add("No pagues para entrar: unirse es gratis.");
   if (senales.some((s) => s.id === "datos_sensibles")) recomendaciones.add("No compartas claves ni códigos con nadie.");
-  if (senales.some((s) => s.id === "link_externo")) recomendaciones.add("Abrí solo links de VOLTI o de Belo.");
-  if (!recomendaciones.size) recomendaciones.add("No encontramos señales de estafa. Igual, revisá las reglas antes de unirte.");
+  if (senales.some((s) => s.id === "link_externo")) recomendaciones.add("Abre solo links de VOLTI o de Belo.");
+  if (!recomendaciones.size) recomendaciones.add("No encontramos señales de estafa. Igual, revisa las reglas antes de unirte.");
 
   const textos: Record<RiesgoVerificacion, [string, string]> = {
     alto: ["Alto riesgo de estafa", "Este mensaje tiene señales fuertes de estafa. No avances sin verificar."],
     medio: ["Cuidado: hay señales raras", "Hay señales que conviene revisar antes de pagar o compartir datos."],
-    bajo: ["Sin señales de estafa", "El mensaje parece una invitación normal. Revisá las reglas de la cajita antes de unirte."],
+    bajo: ["Sin señales de estafa", "El mensaje parece una invitación normal. Revisa las reglas de la cajita antes de unirte."],
   };
   return {
     riesgo,
