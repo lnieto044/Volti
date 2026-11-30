@@ -34,6 +34,14 @@ export const config = {
   anthropicKey: env.ANTHROPIC_API_KEY,
   // Clave para acciones de administración (restaurar datos). Recomendada en un despliegue público.
   claveAdmin: env.VOLTI_CLAVE_ADMIN,
+  // Notificaciones push (Web Push con claves VAPID): sin claves, los avisos se ven solo dentro de la app.
+  push: {
+    clavePublica: env.VAPID_PUBLIC_KEY,
+    clavePrivada: env.VAPID_PRIVATE_KEY,
+    sujeto: env.VAPID_SUBJECT,
+  },
+  // Protege el envío automático diario de recordatorios (Vercel lo manda en el encabezado Authorization).
+  cronSecret: env.CRON_SECRET,
   // WhatsApp Business Platform (Cloud API de Meta). Sin token y phone number id, se usa el modo «enlace».
   whatsapp: {
     token: env.WHATSAPP_TOKEN,

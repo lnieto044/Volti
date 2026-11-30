@@ -479,10 +479,11 @@ export function BotonVerificar() {
   }, []);
   return (
     <>
-      <div className="flotante-verificar">
+      <div className="flotante-verificar" data-guia="verificar">
         <span className="burbuja-ayuda">¿Te invitaron a una cajita? La reviso por vos</span>
         <button onClick={() => setAbierto(true)} aria-label="Verificar un mensaje o invitación">
           <Icono nombre="verificar" tam={26} />
+          <span className="flotante-texto">Verificar una invitación</span>
         </button>
       </div>
       {abierto && (

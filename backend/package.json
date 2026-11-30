@@ -17,6 +17,7 @@
     "cors": "2.8.5",
     "express": "4.21.1",
     "pg": "8.13.1",
+    "web-push": "3.6.7",
     "zod": "3.23.8"
   },
   "devDependencies": {
@@ -25,6 +26,7 @@
     "@types/node": "16.18.126",
     "@types/pg": "8.11.10",
     "@types/supertest": "2.0.16",
+    "@types/web-push": "3.6.4",
     "pg-mem": "3.0.4",
     "supertest": "6.3.4",
     "ts-node": "10.9.2",

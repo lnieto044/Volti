@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type UsuarioPublico } from "../api";
 import { Aviso, Cargando, Cifra, Stat } from "../componentes/Basicos";
+import { Icono } from "../componentes/Icono";
 import { SelectorGrupo, SinCajita, useGrupo } from "./MiCajita";
 import { PASOS_CASCADA, usd } from "../util";
 
@@ -25,6 +26,7 @@ export function Garantia() {
   const [escenario, setEscenario] = useState<Escenario | null>(null);
   const [actual, setActual] = useState(-1);
   const [error, setError] = useState<string | null>(null);
+  const resultado = useRef<HTMLDivElement>(null);
 
   // Recorre la cascada paso a paso cuando se prueba un atraso.
   useEffect(() => {
@@ -43,13 +45,25 @@ export function Garantia() {
   const g = d.grupo;
   const caso = d.caso;
   const candidatos = d.miembros.filter((m) => !m.esReceptor);
+  // Primero quienes todavía no cobraron (el caso que más se entiende), después el resto.
+  const yaAtrasado = (m: (typeof candidatos)[number]) => m.usuario.id === caso?.usuario.id;
+  const enOrden = [
+    ...candidatos.filter((m) => !m.recibio && !yaAtrasado(m)),
+    ...candidatos.filter((m) => m.recibio && !yaAtrasado(m)),
+    ...candidatos.filter(yaAtrasado),
+  ];
 
-  async function probar() {
-    const id = elegido || candidatos.find((m) => !m.recibio)?.usuario.id || candidatos[0]?.usuario.id;
-    if (!id) return;
+  /** Simula que esa persona no paga este mes. Sin elegir a nadie, prueba con la siguiente de la lista. */
+  async function probar(id?: string) {
+    const siguiente = enOrden[escenario ? (enOrden.findIndex((m) => m.usuario.id === escenario.usuario.id) + 1) % enOrden.length : 0];
+    const quien = id || siguiente?.usuario.id;
+    if (!quien) return;
+    setElegido(quien);
     setError(null);
     try {
-      setEscenario(await api.get<Escenario>(`/grupos/${g.id}/escenario/${id}`));
+      setEscenario(await api.get<Escenario>(`/grupos/${g.id}/escenario/${quien}`));
+      // El resultado queda a la vista, resaltado, aunque el botón esté más arriba o abajo.
+      setTimeout(() => resultado.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Error");
     }
@@ -87,24 +101,53 @@ export function Garantia() {
         <div className="fila-entre">
           <h3>Qué pasa si alguien no paga</h3>
           <div className="escenario-barra">
-            <select value={elegido} onChange={(e) => setElegido(e.target.value)} aria-label="Persona que se atrasa">
-              <option value="">Elegir quién se atrasa…</option>
+            <select
+              value={elegido}
+              onChange={(e) => (e.target.value ? probar(e.target.value) : setElegido(""))}
+              aria-label="Persona que se atrasa"
+            >
+              <option value="">¿Quién se atrasa?</option>
               {candidatos.map((m) => (
                 <option key={m.usuario.id} value={m.usuario.id}>{m.usuario.nombre} · turno {m.miembro.turno || "?"}{m.recibio ? " (ya cobró)" : ""}</option>
               ))}
             </select>
-            <button className="boton secundario chico" onClick={probar}>Probar otro atraso</button>
-            {escenario && <button className="boton enlace chico" onClick={() => { setEscenario(null); setActual(-1); }}>Ver el caso real</button>}
+            <button className="boton chico boton-simular" onClick={() => probar()}>
+              <Icono nombre="rayo" tam={16} /> {escenario ? "Simular otro atraso" : "Simular un atraso"}
+            </button>
+            {escenario && <button className="boton enlace chico" onClick={() => { setEscenario(null); setActual(-1); setElegido(""); }}>Ver el caso real</button>}
           </div>
         </div>
-        <p className="muted">
-          {escenario
-            ? `Si ${escenario.usuario.nombre.split(" ")[0]} no paga este mes: ${escenario.resultado.cubiertoGrupoUsd ? `la reserva cubre ${usd(escenario.resultado.cubiertoReservaUsd)} y el grupo pone ${usd(escenario.resultado.cubiertoGrupoUsd)}` : `la reserva cubre ${usd(escenario.resultado.cubiertoReservaUsd)}`} y quien tiene el turno cobra ${usd(escenario.resultado.recibeTurnoUsd)} completos. No cambia nada de verdad: es para entender la regla.`
-            : caso
-              ? `Este mes ${caso.usuario.nombre.split(" ")[0]} se atrasó: la reserva cubrió sus ${usd(caso.cubiertoReservaUsd)}${caso.receptor ? ` y ${caso.receptor.nombre.split(" ")[0]} cobró el pozo completo` : ""}.`
-              : "Nadie se ha atrasado en esta cajita. Así se resolvería un atraso:"}
-        </p>
+        {!escenario && (
+          <p className="muted">
+            {caso
+              ? `Este mes ${caso.usuario.nombre.split(" ")[0]} se atrasó: la reserva cubrió sus ${usd(caso.cubiertoReservaUsd)}${caso.receptor ? ` y ${caso.receptor.nombre.split(" ")[0]} cobró el pozo completo` : ""}. Toca «Simular un atraso» para ver qué pasaría con otra persona.`
+              : "Nadie se ha atrasado en esta cajita. Toca «Simular un atraso» para ver cómo se resolvería:"}
+          </p>
+        )}
         {error && <Aviso tipo="error">{error}</Aviso>}
+        {escenario && (
+          <div className="simulacion" ref={resultado} key={escenario.usuario.id} aria-live="polite">
+            <div className="simulacion-cabecera">
+              <h3>Simulación: {escenario.usuario.nombre.split(" ")[0]} no paga este mes</h3>
+              <span className="pildora">Es solo una prueba · no mueve plata</span>
+            </div>
+            <div className="simulacion-cifras">
+              <div className="ok"><span>Cubre la reserva</span><strong>{usd(escenario.resultado.cubiertoReservaUsd)}</strong></div>
+              <div><span>Pone el grupo</span><strong>{usd(escenario.resultado.cubiertoGrupoUsd)}</strong></div>
+              <div className="ok"><span>Quien tiene el turno cobra</span><strong>{usd(escenario.resultado.recibeTurnoUsd)}</strong></div>
+              <div><span>Se descuenta de su turno</span><strong>{usd(escenario.resultado.descuentoTurnoUsd)}</strong></div>
+            </div>
+            <p>
+              {escenario.resultado.cubiertoGrupoUsd
+                ? `La reserva no alcanza sola: cada persona pone ${usd(escenario.resultado.porPersonaGrupoUsd, true)} y se le devuelve al cerrar. `
+                : `A la reserva le quedan ${usd(escenario.resultado.reservaRestanteUsd)} para otros atrasos. `}
+              {escenario.resultado.bloqueado
+                ? "Con este atraso suma dos: no podrá entrar a otra cajita por 3 meses."
+                : `Si ${escenario.usuario.nombre.split(" ")[0]} se pone al día, recibe su pozo entero, sin intereses.`}{" "}
+              Abajo ves los 6 pasos en orden.
+            </p>
+          </div>
+        )}
         <div className="cascada">
           {pasos.map((p, i) => (
             <div key={p.paso} className={"paso-cascada" + (p.aplica && (!escenario || i <= actual) ? " aplica" : "") + (escenario && i === actual ? " actual" : "")}>

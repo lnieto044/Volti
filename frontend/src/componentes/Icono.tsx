@@ -20,6 +20,8 @@ type NombreIcono =
   | "enviar"
   | "billete"
   | "reloj"
+  | "campana"
+  | "guia"
   | "red"
   | "escudo"
   | "lider"
@@ -60,6 +62,8 @@ const TRAZOS: Record<NombreIcono, JSX.Element> = {
   enviar: <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />,
   billete: <><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></>,
   reloj: <><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></>,
+  campana: <><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" /><path d="M10 20.5a2.2 2.2 0 0 0 4 0" /></>,
+  guia: <><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01" /></>,
   escudo: <><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
   lider: <><circle cx="9" cy="8" r="3.2" /><circle cx="17" cy="9" r="2.4" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c.6-.2 1.3-.3 2-.3 2.2 0 4 1.8 4 4.5" /></>,
   familia: <><path d="M4 20l16-16" /><path d="M20 4l-7 2 5 5z" /><path d="M4 13l3 3" /></>,

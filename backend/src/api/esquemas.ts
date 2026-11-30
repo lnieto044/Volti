@@ -145,3 +145,15 @@ export const esquemaPool = z.object({
 });
 
 export const esquemaAccionHito = z.object({ motivo: z.string().trim().max(300).optional() });
+
+// Recordatorios y notificaciones push
+export const esquemaLeidos = z.union([
+  z.object({ todos: z.literal(true) }),
+  z.object({ ids: z.array(z.string().max(160)).min(1).max(100) }),
+]);
+const clavePush = (max: number) => z.string().min(10).max(max).regex(/^[A-Za-z0-9_-]+=*$/, "Clave inválida");
+export const esquemaSuscripcion = z.object({
+  endpoint: z.string().url("Dirección inválida").max(1000),
+  keys: z.object({ p256dh: clavePush(200), auth: clavePush(100) }),
+});
+export const esquemaQuitarSuscripcion = z.object({ endpoint: z.string().max(1000) });

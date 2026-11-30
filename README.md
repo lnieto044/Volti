@@ -8,22 +8,36 @@
 
 Propuesta fintech para el reto **«Plata sin fronteras» de Belo** · hackathon **30X Makers** · mercado de entrada: Colombia
 
-[**▶ Probar el prototipo en vivo**](https://volti-ruby.vercel.app) · [Arquitectura](#arquitectura) · [Flujos](#flujos-principales) · [Ejecutar localmente](#ejecutar-localmente) · [Alcance](#seguridad-alcance-y-límites) · [Equipo](#equipo)
+[**▶ Probar el prototipo en vivo**](https://volti-ruby.vercel.app) · [**🎬 Ver el pitch (3 min)**](#pitch-en-3-minutos) · [Arquitectura](#arquitectura) · [Flujos](#flujos-principales) · [Ejecutar localmente](#ejecutar-localmente) · [Alcance](#seguridad-alcance-y-límites) · [Equipo](#equipo)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=black)
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169e1?logo=postgresql&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Desplegado_en-Vercel-000000?logo=vercel&logoColor=white)
-![Pruebas](https://img.shields.io/badge/pruebas-44_✓-0f9f74)
+![Pruebas](https://img.shields.io/badge/pruebas-52_✓-0f9f74)
 
 </div>
 
 VOLTI busca conectar metas financieras con las personas y los compromisos que ayudan a hacerlas realidad.
 
-> **¿Se hizo con herramientas no-code?** No. VOLTI está escrito en código: **TypeScript** de punta a punta, con frontend en React, API en Express, persistencia en PostgreSQL, integraciones listas para configurar (WhatsApp Business de Meta e IA de Claude) y 44 pruebas automáticas. Este repositorio público tiene todo el código fuente.
+> **¿Se hizo con herramientas no-code?** No. VOLTI está escrito en código: **TypeScript** de punta a punta, con frontend en React, API en Express, persistencia en PostgreSQL, integraciones listas para configurar (WhatsApp Business de Meta e IA de Claude), notificaciones push reales y 52 pruebas automáticas. Este repositorio público tiene todo el código fuente.
 
 > **Prototipo de hackathon.** Los saldos, aportes, recomendaciones, verificaciones, onboarding y liberaciones de pago que aparecen en la experiencia son de demostración. No representan custodia ni movimiento real de fondos, ni una integración bancaria o con Belo, salvo que se indique explícitamente. Detalle en [Seguridad, alcance y límites](#seguridad-alcance-y-límites).
+
+---
+
+## Pitch en 3 minutos
+
+<div align="center">
+
+<a href="https://volti-ruby.vercel.app/video/VOLTI-pitch.mp4"><img src="docs/img/pitch-preview.gif" width="720" alt="Pitch de VOLTI en video: toca la imagen para verlo con sonido y subtítulos" /></a>
+
+**[▶ Ver el pitch completo con sonido y subtítulos](https://volti-ruby.vercel.app/video/VOLTI-pitch.mp4)** · 2:57 min · [descargar el MP4](frontend/public/video/VOLTI-pitch.mp4)
+
+</div>
+
+El problema, la propuesta y la demo en seis pasos sobre la plataforma real, con los integrantes del equipo presentando cada parte: a Ana le llega un cobro del exterior y dirige una parte a su cajita, la IA de Belo recomienda a quién pagar, Ana invita a Sebas por WhatsApp y el pago, que estaba reservado, se libera cuando aprueba la entrega.
 
 ---
 
@@ -52,6 +66,21 @@ Por encima de todo, **seguridad**: un verificador de estafas, llave de acceso, h
 </tr>
 </table>
 
+### Guía de primera vez y recordatorios
+
+Lo agregamos después de que una persona de nuestra familia probara la demo sin ayuda: entendía cada pantalla por separado, pero no sabía por dónde empezar ni dónde estaba el verificador.
+
+<table>
+<tr>
+<td width="33%"><img src="docs/img/guia-primera-vez.png" alt="Guía de primera vez: paso 1 de 4 resaltando el globo de la cajita" /><br/><sub><b>Guía de 4 pasos:</b> resalta en la pantalla real el globo, Garantía, el verificador y la campana. Sale sola la primera vez; se repite con «Ver la guía de la app».</sub></td>
+<td width="33%"><img src="docs/img/avisos-recordatorios.png" alt="Campana de avisos con la próxima cuota y el botón para activar las notificaciones" /><br/><sub><b>Campana de avisos:</b> cuotas que vencen, cuotas atrasadas, aportes programados, pagos por liberar, propuestas e hitos por aprobar.</sub></td>
+<td width="33%"><img src="docs/img/simular-atraso.png" alt="Garantía: resultado de simular un atraso, resaltado" /><br/><sub><b>Simular un atraso:</b> un solo botón; el resultado aparece resaltado con lo que cubre la reserva y lo que cobra quien tiene el turno.</sub></td>
+</tr>
+</table>
+
+- **Recordatorios automáticos por notificación (Web Push).** Quien toca «Activar avisos en este dispositivo» recibe los recordatorios en el celular o el computador, también con la app cerrada: 3 días antes de cada cuota, un día antes, el día que vence y si quedó atrasada; además, pagos por liberar, propuestas recibidas e hitos por aprobar. Funciona en Chrome, Edge, Firefox y Safari (en iPhone, agregando VOLTI a la pantalla de inicio).
+- **Envío diario automático.** Un cron de Vercel llama a `/api/tareas/recordatorios` todos los días a las 8:00 a. m. (hora de Colombia), protegido con `CRON_SECRET`. Cada aviso se manda una sola vez y los dispositivos que ya no existen se quitan solos. «Enviarme un aviso ahora» lo prueba al instante.
+
 ---
 
 ## Arquitectura
@@ -66,7 +95,7 @@ VOLTI es un **monorepo** con npm workspaces (`backend` y `frontend`) que se desp
 | **API** | Node.js, Express 4 en una función de Vercel (`api/index.ts`) | Más de 60 rutas REST, validación de cada entrada con **zod**, sesión por encabezado, páginas de invitación con vista previa para WhatsApp y webhook de Meta. |
 | **Dominio y servicios** | TypeScript puro | Reglas sin dependencias externas: cálculo del pozo y la reserva, cascada de atraso, puntaje de la líder, sorteo de turnos, estados de nodos e hitos, reparto de Project Pool, verificador y motor de recomendaciones. |
 | **Datos** | PostgreSQL en **Neon** (producción) · archivo JSON (local) | Repositorio genérico sobre un almacén con dos motores intercambiables. En PostgreSQL cada registro es una fila `jsonb`, con vistas SQL por colección y una versión global para sincronizar instancias. |
-| **Pruebas** | Vitest, Supertest y pg-mem | 44 pruebas: reglas, cascada, puntaje, verificador, Project Pool, API, PostgreSQL y WhatsApp. |
+| **Pruebas** | Vitest, Supertest y pg-mem | 52 pruebas: reglas, cascada, puntaje, verificador, Project Pool, API, PostgreSQL, WhatsApp y recordatorios. |
 
 En el diagrama, **Belo** y el **aliado regulado** aparecen como las integraciones que tendría la propuesta en producción; en este repositorio no están integrados.
 
@@ -317,7 +346,7 @@ Estados de un hito: `por_fondear → fondeado → entregado → aprobado → pag
 |---|---|---|
 | 1 | **Inicio:** globo interactivo con la cajita, saldo, moneda local, próxima cuota y actividad | `/` |
 | 2 | **Mi cajita:** red de turnos interactiva alrededor del pozo, lista y próxima cuota con huella | `/mi-cajita` |
-| 3 | **Garantía solidaria:** reserva, cascada recorrible, caso de Pedro y «probar otro atraso» | `/garantia` |
+| 3 | **Garantía solidaria:** reserva, cascada recorrible, caso de Pedro y «Simular un atraso» con el resultado resaltado | `/garantia` |
 | 4 | **Líder:** puntaje de 0 a 100, cajitas cerradas y creación de una cajita | `/lider` |
 | 5 | **Familia** (hoja de ruta): cuota cubierta desde el exterior | `/familia` |
 | 6 | **Seguridad:** capas, protecciones, alertas, dispositivos y verificador de estafas | `/seguridad` |
@@ -332,6 +361,8 @@ Estados de un hito: `por_fondear → fondeado → entregado → aprobado → pag
 | 15 | **Check cumplido** y liberación simulada del pago | `/nodos/:id` |
 | — | **Project Pool:** proyectos, reparto, hitos y flujo conceptual del dinero | `/proyectos` |
 | — | **Datos:** las 17 colecciones con paginación | `/datos` |
+| — | **Avisos:** campana con recordatorios y activación de notificaciones push | Campana, arriba (celular) o en la barra lateral (computador) |
+| — | **Guía de primera vez:** 4 pasos sobre la pantalla real | `/?guia=1` o «Ver la guía de la app» |
 
 La interfaz se adapta a celular, tablet y computador.
 
@@ -339,7 +370,7 @@ La interfaz se adapta a celular, tablet y computador.
 
 El perfil de demostración se cambia desde el avatar (arriba a la derecha) o con `?perfil=` en la URL; viaja en el encabezado `x-usuario-id`. En una aplicación real, la identidad tendría que venir de un mecanismo de autenticación adecuado.
 
-- **Cajita social:** Lucía Quispe → Inicio (toca a Pedro en el globo) → Mi cajita → Garantía (prueba otro atraso) → Líder (crea una cajita) → Seguridad (verifica «Falso líder») → Familia → abre el enlace de Rosa.
+- **Cajita social:** Lucía Quispe → sigue la guía de 4 pasos → Inicio (toca a Pedro en el globo) → Mi cajita → Garantía («Simular un atraso») → campana: «Activar avisos» y «Enviarme un aviso ahora» → Líder (crea una cajita) → Seguridad (verifica «Falso líder») → Familia → abre el enlace de Rosa.
 - **Cajita con intención:** Ana Rodríguez (`?perfil=usr_001`) → Te llegó plata → Dirigir mi ingreso → crea una cajita en blanco → nodo «Desarrollo de la app» → «¿Quién recibe este pago?».
 - **Project Pool:** Tostadora Andina S.A.S. (`?perfil=usr_212`) → Proyectos → «App de pedidos para Tostadora Andina» → aprueba el hito 2.
 
@@ -368,7 +399,7 @@ npm run dev
 |---|---|
 | `npm run dev` | Inicia API y web con recarga automática |
 | `npm run seed` | Regenera `backend/data/db.json` y los CSV |
-| `npm test` | Ejecuta 44 pruebas del backend: reglas, cascada, puntaje, verificador, Project Pool, API, PostgreSQL y WhatsApp |
+| `npm test` | Ejecuta 52 pruebas del backend: reglas, cascada, puntaje, verificador, Project Pool, API, PostgreSQL, WhatsApp y recordatorios |
 | `npm run typecheck` | Revisa tipos de backend y frontend |
 | `npm run build` | Compila backend y frontend |
 | `npm start` | Arranca el backend compilado en modo producción; sirve la aplicación desde una sola URL en el puerto 4000 |
@@ -380,6 +411,7 @@ El prototipo está publicado en **Vercel** con **Neon (PostgreSQL)**: <https://v
 - **Base de datos:** JSON en local; PostgreSQL (Neon / Vercel Postgres) mediante `DATABASE_URL`. La API crea las tablas y carga datos iniciales en la primera visita. Consulta el [esquema SQL](docs/esquema.sql).
 - **WhatsApp:** se puede generar un enlace sin configuración adicional o usar la API de Meta con una plantilla aprobada. Consulta [WhatsApp con Meta](docs/WHATSAPP_META.md). El envío por la API requiere plantilla aprobada y consentimiento de la persona destinataria.
 - **Verificador con IA:** siempre aplica reglas de detección; con `ANTHROPIC_API_KEY` también usa Claude con salida estructurada. Esta integración requiere Node 20, como el entorno de Vercel.
+- **Recordatorios por notificación:** Web Push estándar con claves VAPID (librería `web-push`) y un service worker (`frontend/public/sw.js`). Sin claves, los avisos se ven igual en la campana. El envío diario es un cron de Vercel (`vercel.json`); en local, el servidor revisa cada hora.
 - **Vercel y PostgreSQL:** sigue la guía de [despliegue](docs/DESPLIEGUE.md) para importar el repositorio, conectar Neon desde Storage y volver a publicar.
 
 | Variable | Para qué |
@@ -388,6 +420,8 @@ El prototipo está publicado en **Vercel** con **Neon (PostgreSQL)**: <https://v
 | `VOLTI_CLAVE_ADMIN` | Protege la restauración de los datos de demostración. |
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` | Envío por la API de Meta. Sin ellas, la invitación se abre en WhatsApp por enlace. |
 | `ANTHROPIC_API_KEY` | Suma Claude al verificador (las reglas funcionan siempre). |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Notificaciones push. Se generan con `npx web-push generate-vapid-keys`; `VAPID_SUBJECT` es la URL pública o un `mailto:`. |
+| `CRON_SECRET` | Protege el envío diario de recordatorios (Vercel lo manda en el encabezado `Authorization`). |
 
 Ningún secreto va en el código: todos se configuran en las variables de entorno de Vercel o en `backend/.env`, que git ignora. Estas integraciones no cambian el alcance de demostración de las operaciones financieras: configurar una base de datos o un proveedor de IA no habilita custodia, pagos ni una integración con Belo.
 
@@ -414,16 +448,20 @@ api/index.ts            función de Vercel (la misma API de Express)
 backend/
   src/domain/           reglas puras: cajita social (pozo, reserva, cascada, puntaje, turnos),
                         nodos, verificador, Project Pool y plantillas
-  src/servicios/        grupos, cajitas, nodos, vínculos (IA y WhatsApp), seguridad, pools, consultas, IA
+  src/servicios/        grupos, cajitas, nodos, vínculos (IA y WhatsApp), seguridad, pools, consultas, IA,
+                        recordatorios (campana, notificaciones push y envío diario)
   src/repositorios/     almacén en memoria con archivo JSON o PostgreSQL, y repositorio genérico
   src/api/              rutas Express, validación con zod, sesión y páginas de invitación
   src/data/             generador de datos con semilla fija
   tests/                pruebas con vitest, supertest y pg-mem
 frontend/src/
   paginas/              las vistas
-  componentes/          globo, red de turnos, red de nodos, red de candidatos, verificador, recorrido
+  componentes/          globo, red de turnos, red de nodos, red de candidatos, verificador, recorrido,
+                        campana de avisos y guía de primera vez
+frontend/public/sw.js   service worker que muestra las notificaciones push
+frontend/public/video/  pitch en video
 docs/                   despliegue, WhatsApp con Meta, esquema SQL e imágenes de este README
-vercel.json             reescrituras, encabezados de seguridad y caché
+vercel.json             reescrituras, cron diario de recordatorios, encabezados de seguridad y caché
 ```
 
 ## Seguridad, alcance y límites
@@ -433,6 +471,7 @@ vercel.json             reescrituras, encabezados de seguridad y caché
 - La custodia, la verificación de identidad, el saldo Belo y las cotizaciones son referencias visuales; no equivalen a KYC ni a servicios de Belo.
 - La recomendación atribuida a la IA de Belo es un motor de puntaje explicable simulado: habilidad 40, red 25, reputación 20, tarifa 10 y disponibilidad 5. No representa usuarios reales ni una integración con una IA de Belo.
 - Project Pool y el uso de un aliado regulado son una propuesta de flujo, no una integración o servicio financiero disponible en este repositorio.
+- Las notificaciones push son reales, pero la sesión es simulada: quien active los avisos con un perfil de demostración recibe los recordatorios de ese perfil. Cada aviso lleva solo su título, el detalle y la pantalla que abre.
 - La cajita familiar con regalo de cuota es una hoja de ruta: adelantar turnos a cambio de devolución sería un préstamo y requeriría licencia.
 - Para llevar la propuesta a producción haría falta evaluar requisitos regulatorios, privacidad, seguridad, operación e integraciones autorizadas.
 
@@ -446,8 +485,9 @@ Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el co
 |---|:---:|---|
 | Repositorio público con todo el código fuente | ✅ | Este repositorio |
 | README que explica la aplicación, sus flujos y su arquitectura | ✅ | [Qué propone](#qué-propone-volti) · [Arquitectura](#arquitectura) · [Flujos](#flujos-principales) |
-| Solución hecha con código, no con herramientas no-code | ✅ | TypeScript de punta a punta, 44 pruebas automáticas |
+| Solución hecha con código, no con herramientas no-code | ✅ | TypeScript de punta a punta, 52 pruebas automáticas |
 | Prototipo funcionando y publicado | ✅ | [volti-ruby.vercel.app](https://volti-ruby.vercel.app) |
+| Pitch en video de 3 minutos, con subtítulos | ✅ | [Pitch en 3 minutos](#pitch-en-3-minutos) · [ver el video](https://volti-ruby.vercel.app/video/VOLTI-pitch.mp4) |
 | Video de demo, infografía de uso de las cajitas con intención y pitch | ✅ | [Carpeta en Google Drive](https://drive.google.com/drive/folders/12fuvTIsto3n2wrz6eAykSJkLMcS3uyE7?usp=drive_link) |
 
 ## Equipo

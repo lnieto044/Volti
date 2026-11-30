@@ -151,7 +151,7 @@ export function Inicio() {
   const bloqueSocial = social && g ? (
     <div className="inicio-social">
       <div className="columna">
-        <section className="tarjeta globo-tarjeta">
+        <section className="tarjeta globo-tarjeta" data-guia="globo">
           <Globo miembros={social.miembros} grupoId={social.grupo.grupo.id} />
         </section>
         <section className="tarjeta cajita-social-tarjeta">

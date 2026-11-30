@@ -1,7 +1,8 @@
+import { timingSafeEqual } from "crypto";
 import { Router } from "express";
 import type { AccionHito, AccionNodo } from "../domain/types";
 import type { Servicios } from "../app";
-import { invalido, prohibido } from "../servicios/errores";
+import { ErrorNegocio, invalido, prohibido } from "../servicios/errores";
 import { AlmacenPostgres } from "../repositorios/almacen";
 import {
   esquemaAccionHito,
@@ -24,6 +25,9 @@ import {
   esquemaNodo,
   esquemaPropuesta,
   esquemaVistaPrevia,
+  esquemaLeidos,
+  esquemaQuitarSuscripcion,
+  esquemaSuscripcion,
 } from "./esquemas";
 import { json, jsonAsync, leer, numero, persistir } from "./middleware";
 
@@ -156,11 +160,22 @@ export function rutasPrivadas(s: Servicios) {
     return s.pools.accion(req.usuarioId, req.params.id, req.params.hitoId, accion, leer(esquemaAccionHito, req.body ?? {}).motivo);
   }));
 
+  // Recordatorios: la campana de la app y las notificaciones push del dispositivo
+  r.get("/avisos", json((req) => s.recordatorios.listar(req.usuarioId)));
+  r.post("/avisos/leidos", json((req) => {
+    const d = leer(esquemaLeidos, req.body);
+    return s.recordatorios.marcarLeidos(req.usuarioId, "todos" in d ? "todos" : d.ids);
+  }));
+  r.post("/avisos/suscripcion", json((req) => s.recordatorios.suscribir(req.usuarioId, leer(esquemaSuscripcion, req.body)), 201));
+  r.post("/avisos/suscripcion/quitar", json((req) => s.recordatorios.desuscribir(req.usuarioId, leer(esquemaQuitarSuscripcion, req.body).endpoint)));
+  r.post("/avisos/prueba", jsonAsync((req) => s.recordatorios.probar(req.usuarioId)));
+
   // Conexión con Belo (capacidades e integraciones)
   r.get("/integraciones", json(() => ({
     conexiones: CONEXIONES,
     whatsapp: s.vinculos.estadoWhatsapp(),
     ia: { activa: s.iaActiva },
+    push: { activa: s.recordatorios.pushDisponible, envioDiario: !!s.cronSecret },
     baseDatos: s.repos.almacen instanceof AlmacenPostgres ? "postgres" : "archivo",
   })));
 
@@ -185,6 +200,15 @@ export function rutasPrivadas(s: Servicios) {
 export function rutasPublicas(s: Servicios) {
   const r = Router();
   r.get("/salud", json(() => ({ ok: true, servicio: "volti-api", fecha: new Date().toISOString() })));
+
+  // Envío automático diario de recordatorios (cron de Vercel, ver vercel.json). Pide CRON_SECRET.
+  r.get("/tareas/recordatorios", jsonAsync(async (req) => {
+    if (!s.cronSecret) throw new ErrorNegocio(503, "El envío automático necesita CRON_SECRET configurado.");
+    const esperado = Buffer.from(`Bearer ${s.cronSecret}`);
+    const recibido = Buffer.from(req.header("authorization") ?? "");
+    if (recibido.length !== esperado.length || !timingSafeEqual(recibido, esperado)) throw new ErrorNegocio(401, "No autorizado.");
+    return s.recordatorios.enviarPendientes();
+  }));
   r.get("/invitaciones/:codigo", json((req) => s.vinculos.verInvitacion(req.params.codigo)));
   r.post("/invitaciones/:codigo/abrir", json((req) => s.vinculos.abrirInvitacion(req.params.codigo)));
   r.post("/invitaciones/:codigo/aceptar", json((req) =>

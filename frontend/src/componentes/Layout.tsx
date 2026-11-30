@@ -6,6 +6,8 @@ import { PAISES, PAISES_BELO, enMoneda, usd, useApi } from "../util";
 import { Avatar } from "./Basicos";
 import { Icono, type NombreIcono } from "./Icono";
 import { BotonVerificar } from "./Social";
+import { Campana, useAvisos } from "./Avisos";
+import { Guia, abrirGuia } from "./Guia";
 
 interface Enlace {
   a: string;
@@ -214,6 +216,7 @@ export function Layout() {
   const intencion = RUTA_INTENCION.test(ruta) || (!RUTA_SOCIAL.test(ruta) && (inicio.datos?.cajitas.length ?? 0) > 0);
   const menuMovil = intencion ? movilIntencion(principal ? `/cajitas/${principal}` : "/cajitas") : MOVIL;
   const activa = pestanaActiva(ruta, intencion);
+  const avisos = useAvisos();
   return (
     <div className="app">
       <aside className="lateral">
@@ -221,12 +224,13 @@ export function Layout() {
           <Logo />
           <span className="etiqueta-belo">para Belo</span>
         </NavLink>
+        <Campana c={avisos} variante="lateral" />
         <nav className="lateral-menu">
           {SECCIONES.map((s) => (
             <div key={s.titulo}>
               <div className="menu-seccion">{s.titulo}</div>
               {s.enlaces.map((m) => (
-                <NavLink key={m.a} to={m.a} end={m.a === "/"} className="enlace-menu">
+                <NavLink key={m.a} to={m.a} end={m.a === "/"} className="enlace-menu" data-guia={m.a === "/garantia" ? "garantia" : undefined}>
                   <Icono nombre={m.icono} />
                   {m.texto}
                 </NavLink>
@@ -237,6 +241,9 @@ export function Layout() {
         <div className="lateral-pie">
           <SelectorCuenta variante="lateral" />
           <VivoEn />
+          <button type="button" className="ver-guia" onClick={abrirGuia}>
+            <Icono nombre="guia" tam={16} /> Ver la guía de la app
+          </button>
           <p><Icono nombre="candado" tam={14} /> La plata de las cajitas queda en Belo y con su aliado regulado: nadie la mueve por fuera, ni la líder.</p>
         </div>
       </aside>
@@ -248,12 +255,13 @@ export function Layout() {
           </NavLink>
           <div className="barra-derecha">
             <VivoEn />
+            <Campana c={avisos} variante="barra" />
             <SelectorCuenta variante="barra" />
           </div>
         </header>
         <nav className="pestanas">
           {TODOS.map((m) => (
-            <NavLink key={m.a} to={m.a} end={m.a === "/"} className="pestana">
+            <NavLink key={m.a} to={m.a} end={m.a === "/"} className="pestana" data-guia={m.a === "/garantia" ? "garantia" : undefined}>
               {m.texto}
             </NavLink>
           ))}
@@ -265,7 +273,7 @@ export function Layout() {
 
       <nav className="menu-movil">
         {menuMovil.map((m) => (
-          <NavLink key={m.texto} to={m.a} className={() => "enlace-movil" + (activa === m.texto ? " active" : "")}>
+          <NavLink key={m.texto} to={m.a} className={() => "enlace-movil" + (activa === m.texto ? " active" : "")} data-guia={m.a === "/garantia" ? "garantia" : undefined}>
             <Icono nombre={m.icono} />
             {m.texto}
           </NavLink>
@@ -283,6 +291,9 @@ export function Layout() {
             <div className="hoja-cuenta">
               <ListaCuentas onElegir={() => setMas(false)} />
             </div>
+            <button type="button" className="ver-guia hoja-guia" onClick={() => { setMas(false); abrirGuia(); }}>
+              <Icono nombre="guia" tam={18} /> Ver la guía de la app: 4 pasos para empezar
+            </button>
             {SECCIONES.map((s) => (
               <div key={s.titulo} style={{ marginBottom: 10 }}>
                 <div className="menu-seccion">{s.titulo}</div>
@@ -301,6 +312,7 @@ export function Layout() {
       )}
 
       <BotonVerificar />
+      <Guia />
     </div>
   );
 }

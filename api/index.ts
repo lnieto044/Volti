@@ -22,6 +22,8 @@ const { app } = crearApp({
   whatsapp: config.whatsapp,
   anthropicKey: config.anthropicKey,
   claveAdmin: config.claveAdmin,
+  push: config.push,
+  cronSecret: config.cronSecret,
 });
 
 /**

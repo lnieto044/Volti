@@ -519,3 +519,105 @@
   .nodo-plantilla { grid-template-columns: auto 1fr; }
   .nodo-plantilla .quitar-nodo { grid-column: 1; grid-row: 2; align-self: start; }
 }
+/* ---------- Campana de avisos (recordatorios y notificaciones) ---------- */
+.avisos { position: relative; }
+.campana { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--linea); background: #fff; color: var(--noche); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.campana:hover { border-color: var(--violeta-medio); }
+.campana:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--violeta-suave); border-color: var(--violeta); }
+.campana.con-avisos svg { animation: campanear 2.4s ease-in-out 1.2s 2; transform-origin: 50% 12%; }
+@keyframes campanear { 0%, 55%, 100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-12deg); } 30% { transform: rotate(8deg); } 40% { transform: rotate(-5deg); } }
+.campana-numero { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #e5484d; color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff; line-height: 1; }
+.campana-texto { display: none; }
+/* En la barra lateral del computador: una fila como los enlaces del menú */
+.avisos-lateral .campana { width: 100%; height: auto; justify-content: flex-start; padding: 9px 12px; border-radius: 12px; border: 0; background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.88); font: inherit; font-weight: 700; font-size: 0.88rem; }
+.avisos-lateral .campana:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+.avisos-lateral .campana-texto { display: inline; }
+.avisos-lateral .campana-numero { position: static; margin-left: auto; border: 0; }
+
+.avisos-panel { position: fixed; z-index: 70; top: 62px; right: 12px; left: 12px; max-height: calc(100vh - 160px); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--linea); border-radius: 20px; box-shadow: 0 24px 60px rgba(20, 18, 43, 0.24); animation: aparecer 0.18s ease both; color: var(--texto); overflow: hidden; text-align: left; }
+@media (min-width: 640px) { .avisos-panel { left: auto; width: 400px; right: 24px; max-height: calc(100vh - 90px); } }
+.avisos-lateral .avisos-panel { top: 16px; left: 268px; right: auto; width: 400px; max-height: calc(100vh - 32px); }
+.avisos-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--linea); }
+.avisos-cabecera > div { display: flex; flex-direction: column; line-height: 1.25; }
+.avisos-cabecera strong { font-size: 1.02rem; color: var(--noche); }
+.avisos-cabecera small { font-size: 0.76rem; color: var(--muted); }
+.avisos-lista { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1 1 auto; min-height: 0; scrollbar-width: thin; }
+.aviso-item { position: relative; display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; border: 0; background: none; padding: 10px 22px 10px 10px; border-radius: 14px; cursor: pointer; font: inherit; color: inherit; transition: background 0.15s; }
+.aviso-item:hover, .aviso-item:focus-visible { background: var(--fondo); outline: none; }
+.aviso-icono { flex: none; width: 36px; height: 36px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--violeta-suave); color: var(--violeta); }
+.urgencia-alta .aviso-icono { background: #fdecec; color: #c4373c; }
+.urgencia-media .aviso-icono { background: #fff4d6; color: #a16207; }
+.urgencia-info .aviso-icono { background: var(--menta-suave); color: var(--menta); }
+.aviso-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.aviso-texto strong { font-size: 0.88rem; color: var(--noche); line-height: 1.3; }
+.aviso-texto small { font-size: 0.8rem; color: var(--muted); line-height: 1.42; }
+.aviso-texto em { font-style: normal; font-size: 0.72rem; font-weight: 800; color: var(--violeta); margin-top: 3px; }
+.urgencia-alta .aviso-texto em { color: #c4373c; }
+.aviso-item.leido strong { font-weight: 600; }
+.aviso-item.leido .aviso-icono { opacity: 0.65; }
+.aviso-punto { position: absolute; top: 16px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--violeta); }
+.avisos-vacio { display: flex; align-items: center; gap: 8px; margin: 0; padding: 22px 16px; color: var(--muted); font-size: 0.9rem; }
+.avisos-vacio svg { color: var(--menta); flex: none; }
+.avisos-push { flex: none; border-top: 1px solid var(--linea); padding: 12px 16px 14px; background: #faf9fe; display: flex; flex-direction: column; gap: 8px; }
+.avisos-push p { margin: 0; }
+.avisos-push-ayuda { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+.avisos-push-ayuda strong { color: var(--noche); }
+.avisos-push-estado { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; font-weight: 800; }
+.avisos-push-estado.ok { color: var(--menta); }
+.avisos-push-botones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.avisos-push .boton { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.avisos-push .boton.ancho { width: 100%; }
+.avisos-push-mensaje { font-size: 0.8rem; font-weight: 600; padding: 8px 10px; border-radius: 10px; }
+.avisos-push-mensaje.ok { background: var(--menta-suave); color: #0b7a59; }
+.avisos-push-mensaje.error { background: #fdecec; color: #b4232a; }
+
+/* «Ver la guía» en la barra lateral y en la hoja «Más» */
+.ver-guia { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 2px; font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--violeta); cursor: pointer; text-align: left; }
+.ver-guia:hover { text-decoration: underline; }
+.lateral .ver-guia { color: #b9a9ff; }
+.hoja-guia { width: 100%; justify-content: center; padding: 11px 12px; margin-bottom: 12px; border-radius: 14px; background: var(--violeta-suave); font-size: 0.86rem; }
+
+/* ---------- Guía para quien entra por primera vez ---------- */
+.guia { position: fixed; inset: 0; z-index: 200; }
+.guia-fondo { position: absolute; inset: 0; }
+.guia-foco { position: fixed; pointer-events: none; box-shadow: 0 0 0 9999px rgba(20, 18, 43, 0.64); outline: 2px solid #fff; transition: top 0.35s ease, left 0.35s ease, width 0.35s ease, height 0.35s ease, border-radius 0.35s ease; animation: guia-pulso 1.8s ease-out infinite; }
+@keyframes guia-pulso { 0% { box-shadow: 0 0 0 9999px rgba(20, 18, 43, 0.64), 0 0 0 0 rgba(167, 150, 255, 0.85); } 100% { box-shadow: 0 0 0 9999px rgba(20, 18, 43, 0.64), 0 0 0 14px rgba(167, 150, 255, 0); } }
+.guia-tarjeta { position: fixed; width: min(360px, calc(100vw - 32px)); background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); transition: top 0.35s ease, left 0.35s ease; animation: aparecer 0.25s ease both; }
+.guia-paso { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.guia-paso span { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--violeta); }
+.guia-puntos { display: flex; gap: 5px; }
+.guia-puntos i { width: 7px; height: 7px; border-radius: 99px; background: var(--linea); transition: width 0.25s, background 0.25s; }
+.guia-puntos i.hecho { background: #b9a9ff; }
+.guia-puntos i.actual { width: 20px; background: var(--violeta); }
+.guia-tarjeta h3 { margin: 0 0 6px; font-size: 1.06rem; color: var(--noche); line-height: 1.3; }
+.guia-tarjeta p { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+.guia-botones { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.guia-botones > div { display: flex; gap: 8px; }
+.guia-botones .boton { display: inline-flex; align-items: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .guia-foco, .campana.con-avisos svg { animation: none !important; } }
+
+/* ---------- Verificador: en tablet y computador, botón con texto (se entiende sin pasar el mouse) ---------- */
+.flotante-texto { display: none; }
+.flotante-verificar button::after { pointer-events: none; }
+@media (min-width: 640px) {
+  .flotante-verificar .burbuja-ayuda { display: none; }
+  .flotante-verificar button { width: auto; height: 52px; padding: 0 22px 0 16px; border-radius: 99px; gap: 10px; font: inherit; font-weight: 800; font-size: 0.94rem; }
+  .flotante-verificar button::after { border: 0; border-radius: 99px; animation: pulso-pastilla 2.4s ease-out infinite; }
+  .flotante-texto { display: inline; }
+}
+@keyframes pulso-pastilla { from { box-shadow: 0 0 0 0 rgba(124, 99, 255, 0.55); } to { box-shadow: 0 0 0 12px rgba(124, 99, 255, 0); } }
+
+/* ---------- Garantía: botón «Simular un atraso» y resultado resaltado ---------- */
+.boton-simular { display: inline-flex; align-items: center; gap: 6px; }
+.simulacion { border: 2px solid var(--violeta); background: linear-gradient(180deg, #f4f1ff, #fff 70%); border-radius: 18px; padding: 16px; margin: 6px 0 16px; scroll-margin-top: 90px; animation: resaltar 1.4s ease-out both; }
+@keyframes resaltar { 0% { box-shadow: 0 0 0 0 rgba(91, 61, 245, 0.45); } 70% { box-shadow: 0 0 0 16px rgba(91, 61, 245, 0); } 100% { box-shadow: 0 0 0 0 rgba(91, 61, 245, 0); } }
+.simulacion-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.simulacion-cabecera h3 { margin: 0; font-size: 1.05rem; color: var(--noche); }
+.simulacion-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 760px) { .simulacion-cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.simulacion-cifras > div { background: #fff; border: 1px solid var(--linea); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.simulacion-cifras span { font-size: 0.74rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
+.simulacion-cifras strong { font-size: 1.12rem; color: var(--noche); white-space: nowrap; }
+.simulacion-cifras .ok strong { color: var(--menta); }
+.simulacion > p { margin: 12px 0 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+.guia-botones .boton:focus-visible { outline: 3px solid #cfc6fb; outline-offset: 2px; }

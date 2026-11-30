@@ -38,6 +38,9 @@ En **Settings** → **Environment Variables** agrega:
 | `VOLTI_CLAVE_ADMIN` | Una clave que inventes | Recomendada: sin ella, cualquiera podría restaurar los datos desde la pantalla **Datos** |
 | `ANTHROPIC_API_KEY` | Tu clave de la API de Claude | No: sin ella el verificador usa las reglas |
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, … | Ver [WHATSAPP_META.md](WHATSAPP_META.md) | Para WhatsApp de Meta real; sin ellas funciona por enlace |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Las dos claves que imprime `npx web-push generate-vapid-keys` | Para las notificaciones push; sin ellas los avisos solo se ven en la campana |
+| `VAPID_SUBJECT` | La dirección pública (`https://…vercel.app`) o un `mailto:` | Recomendada con las claves VAPID |
+| `CRON_SECRET` | Una clave larga que inventes | Para el envío diario de recordatorios (cron de `vercel.json`, 8:00 a. m. hora de Colombia) |
 
 `DATABASE_URL` ya la puso Neon en el paso 2.
 

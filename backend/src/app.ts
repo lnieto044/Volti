@@ -13,6 +13,7 @@ import { crearServicioGrupos } from "./servicios/grupos";
 import { crearServicioSeguridad } from "./servicios/seguridad";
 import { crearServicioPools } from "./servicios/pools";
 import { crearAnalizadorIA } from "./servicios/ia";
+import { crearServicioRecordatorios, type ConfigPush, type EnviarPush } from "./servicios/recordatorios";
 import { manejarErrores, sesion } from "./api/middleware";
 import { rutasPrivadas, rutasPublicas } from "./api/rutas";
 import { paginaInvitacion } from "./api/paginas";
@@ -28,6 +29,9 @@ export interface OpcionesApp {
   baseDatosUrl?: string; // PostgreSQL (Neon / Vercel Postgres); si no, archivo JSON
   almacen?: Almacen; // para pruebas: un almacén ya armado
   claveAdmin?: string; // protege acciones de administración (restaurar datos) en un despliegue público
+  push?: ConfigPush; // claves VAPID para mandar notificaciones push
+  enviarPush?: EnviarPush; // para pruebas: reemplaza el envío real
+  cronSecret?: string; // protege el envío automático diario de recordatorios
 }
 
 export function crearServicios(opciones: OpcionesApp) {
@@ -44,7 +48,12 @@ export function crearServicios(opciones: OpcionesApp) {
   const seguridad = crearServicioSeguridad(repos, { ia });
   const pools = crearServicioPools(repos);
   const consultas = crearServicioConsultas(repos, cajitas, grupos);
-  return { repos, cajitas, nodos, vinculos, consultas, whatsapp, grupos, seguridad, pools, urlPublica: opciones.urlPublica, iaActiva: !!ia, claveAdmin: opciones.claveAdmin };
+  const sujeto = opciones.push?.sujeto || (opciones.urlPublica.startsWith("https://") ? opciones.urlPublica : undefined);
+  const recordatorios = crearServicioRecordatorios(repos, grupos, { ...opciones.push, sujeto }, opciones.enviarPush);
+  return {
+    repos, cajitas, nodos, vinculos, consultas, whatsapp, grupos, seguridad, pools, recordatorios,
+    urlPublica: opciones.urlPublica, iaActiva: !!ia, claveAdmin: opciones.claveAdmin, cronSecret: opciones.cronSecret,
+  };
 }
 
 export type Servicios = ReturnType<typeof crearServicios>;
@@ -53,6 +62,8 @@ export function crearApp(opciones: OpcionesApp) {
   const servicios = crearServicios(opciones);
   const app = express();
   app.disable("x-powered-by");
+  // Los dispositivos con notificaciones de cada persona nunca salen en las respuestas (tampoco en «Datos»).
+  app.set("json replacer", (clave: string, valor: unknown) => (clave === "suscripciones" ? undefined : valor));
   app.use(cors());
   // Se guarda el cuerpo crudo para validar la firma del webhook de Meta.
   app.use(express.json({ limit: "100kb", verify: (req, _res, buf) => ((req as unknown as { cuerpoCrudo: Buffer }).cuerpoCrudo = buf) }));

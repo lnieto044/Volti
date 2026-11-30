@@ -43,6 +43,44 @@ export interface Usuario {
   bloqueadoHasta?: string; // con 2 atrasos no entra a otra cajita por 3 meses
   documento?: string; // documento de identidad (KYC de Belo)
   seguridad?: AjustesSeguridad;
+  avisos?: EstadoAvisos; // recordatorios: dispositivos con notificaciones, leídos y enviados
+}
+
+// ---------- Recordatorios y notificaciones ----------
+
+/** Suscripción de un navegador o celular a las notificaciones push (Web Push estándar). */
+export interface SuscripcionPush {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+  creadaEn: string;
+}
+
+export interface EstadoAvisos {
+  /** Nunca sale en las respuestas de la API (ver «json replacer» en app.ts). */
+  suscripciones?: SuscripcionPush[];
+  leidos?: string[];
+  enviados?: string[];
+  ultimaPrueba?: string;
+}
+
+export type TipoRecordatorio = "cuota" | "cuota_atrasada" | "pozo" | "entregar_pozo" | "aporte" | "fondear" | "liberar" | "propuesta" | "hito";
+export type UrgenciaRecordatorio = "alta" | "media" | "info";
+
+export interface Recordatorio {
+  id: string; // estable: sirve para marcarlo como leído y para no notificarlo dos veces
+  tipo: TipoRecordatorio;
+  titulo: string;
+  detalle: string;
+  fecha: string; // cuándo vence o cuándo pasó
+  urgencia: UrgenciaRecordatorio;
+  enlace: string; // pantalla de la app donde se resuelve
+  leido: boolean;
+}
+
+export interface Avisos {
+  recordatorios: Recordatorio[];
+  noLeidos: number;
+  push: { disponible: boolean; clavePublica?: string; suscritos: number; horario: string };
 }
 
 export interface AjustesSeguridad {
