@@ -1,6 +1,7 @@
 import { Aviso, Bandera, Cargando } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { PAISES, PAISES_BELO, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 interface Integraciones {
   conexiones: { belo: string; volti: string; estado: "conectado" | "propuesta" | "se_usa_en_belo" }[];
@@ -51,7 +52,7 @@ export function Conexion() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Conexión con Belo</span>
-        <h1>VOLTI no repite a Belo: se conecta</h1>
+        <h1>VOLTI no repite a Belo: se conecta<BotonAyuda /></h1>
         <p className="muted">Belo ya mueve, cambia y protege tu plata. VOLTI agrega encima lo único que falta: ahorrar en grupo con turnos, garantía y reputación.</p>
       </div>
 

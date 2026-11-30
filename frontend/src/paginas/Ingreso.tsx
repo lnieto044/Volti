@@ -7,6 +7,7 @@ import { Icono } from "../componentes/Icono";
 import { Recorrido } from "../componentes/Recorrido";
 import { useSesion } from "../sesion";
 import { CATEGORIA, enMoneda, hace, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const EMOJI: Record<string, string> = { emprendimiento: "🚀", educacion: "🎓", vivienda: "🏠", salud: "💚", familia: "👪", viaje: "✈️" };
 
@@ -53,7 +54,7 @@ export function Ingreso() {
       <Recorrido paso={1} cajitaId={s?.cajita.cajita.id} />
       <div className="cabecera-pagina">
         <span className="etiqueta">Cajitas con intención</span>
-        <h1>Te llegó plata. ¿A dónde la diriges?</h1>
+        <h1>Te llegó plata. ¿A dónde la diriges?<BotonAyuda /></h1>
       </div>
       {aviso && <Aviso tipo="ok">{aviso}</Aviso>}
 

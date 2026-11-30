@@ -3,6 +3,7 @@ import { usuarioSesion, type Coleccion, type Pagina, type ResumenDatos } from ".
 import { Aviso, Cargando } from "../componentes/Basicos";
 import { useSesion } from "../sesion";
 import { fecha, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const COLUMNAS: Record<Coleccion, string[]> = {
   usuarios: ["id", "nombre", "rol", "ciudad", "pais", "habilidades", "calificacion", "saldoUsd", "invitadoPor"],
@@ -68,7 +69,7 @@ export function Datos() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Base de datos · {resumen.datos.colecciones.length} colecciones</span>
-          <h1>Datos de la plataforma</h1>
+          <h1>Datos de la plataforma<BotonAyuda /></h1>
           <p className="muted">{resumen.datos.total.toLocaleString("es-CO")} registros: personas, contactos, cajitas, nodos, propuestas, invitaciones y movimientos. Actualizado el {fecha(resumen.datos.meta.generadoEn)}.</p>
         </div>
         <button className="boton secundario" onClick={reiniciar} disabled={reiniciando}>{reiniciando ? "Restaurando…" : "Restaurar datos"}</button>

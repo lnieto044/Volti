@@ -6,6 +6,7 @@ import { Icono } from "../componentes/Icono";
 import { Recorrido, pasoDeNodo } from "../componentes/Recorrido";
 import { useSesion } from "../sesion";
 import { COMISION_PCT, NOMBRE_HABILIDAD, TIPO_NODO, fecha, fechaHora, requiereBeneficiario, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const PASOS = ["Quién recibe", "Pago reservado", "Entregado", "Pago liberado"];
 // Estados que informa el webhook de WhatsApp (Meta) para la invitación enviada por la API.
@@ -89,7 +90,7 @@ export function Nodo() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">{conPago ? "Liberación del pago" : TIPO_NODO[nodo.tipo].texto}</span>
-          <h1>{nodo.titulo}</h1>
+          <h1>{nodo.titulo}<BotonAyuda /></h1>
           <p className="muted">{nodo.descripcion}</p>
         </div>
         <Estado estado={nodo.estado} />

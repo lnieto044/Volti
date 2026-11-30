@@ -4,6 +4,7 @@ import { api, type Nodo, type PorRecibir as DatosPorRecibir, type Propuesta, typ
 import { Avatar, Aviso, Cargando, Estado, Stat } from "../componentes/Basicos";
 import { useSesion } from "../sesion";
 import { fecha, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 interface Recibida {
   propuesta: Propuesta;
@@ -38,7 +39,7 @@ export function PorRecibir() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">Pagos comprometidos</span>
-        <h1>Por recibir</h1>
+        <h1>Por recibir<BotonAyuda /></h1>
         <p className="muted">Los pagos que te deben por los nodos donde trabajas. Cuando el monto está reservado, sabes que la plata existe antes de empezar.</p>
       </div>
 

@@ -3,6 +3,7 @@ import { type DetalleGrupo, type ResumenGrupo } from "../api";
 import { Avatar, Aviso, Bandera, Cargando } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { PAISES, usd, useApi, useEsMovil } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 export function Familia() {
   const movil = useEsMovil();
@@ -25,7 +26,7 @@ export function Familia() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Refuerzo de la diáspora · Hoja de ruta</span>
-        <h1>Cajita familiar entre países</h1>
+        <h1>Cajita familiar entre países<BotonAyuda /></h1>
         <p className="muted">
           Segundo caso de uso: {g ? `la familia ahorra en la cajita «${g.nombre}» desde ${det.datos?.paises.length ?? 4} países` : "la familia ahorra junta desde varios países"}. Un familiar en el exterior puede cubrir la cuota de otro como regalo.
         </p>

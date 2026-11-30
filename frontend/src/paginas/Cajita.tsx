@@ -9,6 +9,7 @@ import { RedNodos } from "../componentes/RedNodos";
 import { Recorrido } from "../componentes/Recorrido";
 import { useSesion } from "../sesion";
 import { CATEGORIA, ESTADO, NOMBRE_HABILIDAD, PLAZO, TIPO_NODO, aporteMensualTexto, fecha, requiereBeneficiario, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 export function Cajita() {
   const { id } = useParams();
@@ -56,7 +57,7 @@ export function Cajita() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Mapa de entregas · {CATEGORIA[c.categoria]} · {PLAZO[resumen.plazo]}</span>
-          <h1>{c.titulo}</h1>
+          <h1>{c.titulo}<BotonAyuda /></h1>
           <p className="muted">{c.descripcion || "Cada nodo es un paso para lograr este propósito."}</p>
         </div>
         {esDueno && (

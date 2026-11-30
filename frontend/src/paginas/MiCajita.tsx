@@ -6,6 +6,7 @@ import { Icono } from "../componentes/Icono";
 import { HuellaModal, RedTurnos } from "../componentes/Social";
 import { useSesion } from "../sesion";
 import { ESTADO_CUOTA, PAISES, enMoneda, fecha, mesCorto, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const TONO: Record<string, string> = { ok: "verde", alerta: "ambar", info: "", error: "rojo" };
 
@@ -88,7 +89,7 @@ export function MiCajita() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Cajita social con líder</span>
-        <h1>Cajita «{g.nombre}»</h1>
+        <h1>Cajita «{g.nombre}»<BotonAyuda /></h1>
         <p className="muted">
           Líder: {lider.nombre} · {d.miembrosCount} {g.tipo === "familia" ? "personas" : "freelancers"} en {d.paises.length} países · cuota fija de {usd(g.cuotaUsd)} al mes · meta: {g.meta.toLowerCase()}
           {g.estado === "activa" ? ` · turno ${g.turnoActual} de ${g.personas}` : g.estado === "invitando" ? ` · faltan ${g.personas - d.miembrosCount} para empezar` : " · cerrada"}

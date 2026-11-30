@@ -4,6 +4,7 @@ import type { ResumenCajita } from "../api";
 import { Aviso, Cargando, Progreso } from "../componentes/Basicos";
 import { CajitaFormulario } from "../componentes/Formularios";
 import { CATEGORIA, PLAZO, fecha, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 export function Cajitas() {
   const { datos, error } = useApi<ResumenCajita[]>("/cajitas");
@@ -18,7 +19,7 @@ export function Cajitas() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Cajitas con intención</span>
-          <h1>Mis cajitas</h1>
+          <h1>Mis cajitas<BotonAyuda /></h1>
           <p className="muted">Cada cajita tiene un propósito, una meta y un plazo. Sus nodos son los pasos para lograrlo.</p>
         </div>
         <button className="boton" onClick={() => setNueva(true)}>+ Nueva cajita</button>

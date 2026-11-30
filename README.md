@@ -78,6 +78,7 @@ Lo agregamos después de que una persona de nuestra familia probara la demo sin 
 </tr>
 </table>
 
+- **«Qué ves aquí» en cada módulo.** La primera vez que alguien entra a un módulo (Mi cajita, Garantía, Líder, Seguridad, la red de nodos, Project Pool y los demás), una tarjeta corta le dice qué mirar y qué tocar, con los nombres de los botones resaltados. Se cierra con «Entendido» y vuelve con el botón «?» junto al título; en el inicio, ese botón abre la guía de 4 pasos.
 - **Recordatorios automáticos por notificación (Web Push).** Quien toca «Activar avisos en este dispositivo» recibe los recordatorios en el celular o el computador, también con la app cerrada: 3 días antes de cada cuota, un día antes, el día que vence y si quedó atrasada; además, pagos por liberar, propuestas recibidas e hitos por aprobar. Funciona en Chrome, Edge, Firefox y Safari (en iPhone, agregando VOLTI a la pantalla de inicio).
 - **Envío diario automático.** Un cron de Vercel llama a `/api/tareas/recordatorios` todos los días a las 8:00 a. m. (hora de Colombia), protegido con `CRON_SECRET`. Cada aviso se manda una sola vez y los dispositivos que ya no existen se quitan solos. «Enviarme un aviso ahora» lo prueba al instante.
 
@@ -362,7 +363,7 @@ Estados de un hito: `por_fondear → fondeado → entregado → aprobado → pag
 | — | **Project Pool:** proyectos, reparto, hitos y flujo conceptual del dinero | `/proyectos` |
 | — | **Datos:** las 17 colecciones con paginación | `/datos` |
 | — | **Avisos:** campana con recordatorios y activación de notificaciones push | Campana, arriba (celular) o en la barra lateral (computador) |
-| — | **Guía de primera vez:** 4 pasos sobre la pantalla real | `/?guia=1` o «Ver la guía de la app» |
+| — | **Guía de primera vez:** 4 pasos sobre la pantalla real, y «Qué ves aquí» en cada módulo | `/?guia=1`, «Ver la guía de la app» o el botón «?» junto a cada título |
 
 La interfaz se adapta a celular, tablet y computador.
 
@@ -457,7 +458,7 @@ backend/
 frontend/src/
   paginas/              las vistas
   componentes/          globo, red de turnos, red de nodos, red de candidatos, verificador, recorrido,
-                        campana de avisos y guía de primera vez
+                        campana de avisos, guía de primera vez y ayuda «Qué ves aquí»
 frontend/public/sw.js   service worker que muestra las notificaciones push
 frontend/public/video/  pitch en video
 docs/                   despliegue, WhatsApp con Meta, esquema SQL e imágenes de este README

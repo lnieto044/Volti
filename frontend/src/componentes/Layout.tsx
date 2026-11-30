@@ -8,6 +8,7 @@ import { Icono, type NombreIcono } from "./Icono";
 import { BotonVerificar } from "./Social";
 import { Campana, useAvisos } from "./Avisos";
 import { Guia, abrirGuia } from "./Guia";
+import { AyudaModulo } from "./AyudaModulo";
 
 interface Enlace {
   a: string;
@@ -267,7 +268,14 @@ export function Layout() {
           ))}
         </nav>
         <main className="contenido">
-          {error ? <div className="aviso error">{error}</div> : <Outlet key={version} />}
+          {error ? (
+            <div className="aviso error">{error}</div>
+          ) : (
+            <>
+              <AyudaModulo />
+              <Outlet key={version} />
+            </>
+          )}
         </main>
       </div>
 

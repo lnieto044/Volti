@@ -4,6 +4,7 @@ import { type Grupo, type ResumenGrupo, type UsuarioPublico } from "../api";
 import { Aviso, Cargando } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { iniciales, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 interface TextosChat {
   invitacion: string;
@@ -37,7 +38,7 @@ export function Chat() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Cómo llega por chat</span>
-        <h1>Los links de VOLTI en una conversación</h1>
+        <h1>Los links de VOLTI en una conversación<BotonAyuda /></h1>
         <p className="muted">La invitación a la cajita familiar que recibe Rosa y el resumen del mes que la líder comparte en el grupo de freelancers. Se envían desde tu propio WhatsApp.</p>
       </div>
       {!familiar && !freelancers && <Aviso>Únete o arma una cajita para compartir su invitación y su resumen.</Aviso>}

@@ -6,6 +6,7 @@ import { Icono } from "../componentes/Icono";
 import { useSesion } from "../sesion";
 import { ESTADO_HITO, cop, fecha, useApi } from "../util";
 import { FlujoPool } from "./Proyectos";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const TONO: Record<string, string> = { ok: "verde", alerta: "ambar", info: "", error: "rojo" };
 const COLORES = ["#5b3df5", "#0f9f74", "#e0679a", "#f08a24", "#0891b2", "#7c3aed", "#ca8a04", "#2f7bff"];
@@ -63,7 +64,7 @@ export function Proyecto() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Project Pool · {p.estado === "cerrado" ? "cerrado" : "activo"}</span>
-          <h1>{p.nombre}</h1>
+          <h1>{p.nombre}<BotonAyuda /></h1>
           <p className="muted">{p.descripcion} Cliente: {datos.cliente.nombre} · líder: {datos.lider.nombre} · custodia: {p.aliado}.</p>
         </div>
         {datos.rol !== "ninguno" && <span className="pildora">{datos.rol === "cliente" ? "Eres el cliente" : datos.rol === "lider" ? "Eres el líder" : "Estás en el equipo"}</span>}

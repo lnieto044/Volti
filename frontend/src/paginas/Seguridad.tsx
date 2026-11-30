@@ -3,6 +3,7 @@ import { api, type AjustesSeguridad, type EstadoSeguridad } from "../api";
 import { Aviso, Cargando, Cifra, Stat } from "../componentes/Basicos";
 import { Verificador } from "../componentes/Social";
 import { hace, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const PROTECCIONES: { clave: keyof Omit<AjustesSeguridad, "limiteUsd">; titulo: string; texto: (a: AjustesSeguridad) => string }[] = [
   { clave: "passkey", titulo: "Llave de acceso (passkey)", texto: () => "Entras sin contraseña: no se puede robar con phishing." },
@@ -54,7 +55,7 @@ export function Seguridad() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">Ciberseguridad avanzada</span>
-        <h1>Centro de seguridad</h1>
+        <h1>Centro de seguridad<BotonAyuda /></h1>
         <p className="muted">Protección en capas para tu cuenta, tus dispositivos y cada cuota, más un verificador de invitaciones con IA.</p>
       </div>
       {aviso && <Aviso tipo="error">{aviso}</Aviso>}

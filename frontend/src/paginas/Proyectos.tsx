@@ -5,6 +5,7 @@ import { Aviso, Cargando, Modal, Progreso } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { useSesion } from "../sesion";
 import { cop, useApi, useEsMovil } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const ROL: Record<string, string> = { cliente: "Eres el cliente", lider: "Eres líder", integrante: "Estás en el equipo", ninguno: "" };
 
@@ -108,7 +109,7 @@ export function Proyectos() {
       <div className="cabecera-pagina fila-entre">
         <div>
           <span className="etiqueta">Project Pool · proyectos en común de freelancers</span>
-          <h1>Cada hito fondeado, cada freelancer cobra directo</h1>
+          <h1>Cada hito fondeado, cada freelancer cobra directo<BotonAyuda /></h1>
           <p className="muted">El cliente fondea cada hito con un aliado regulado y cada integrante cobra su parte en su llave Bre-B. Belo pone la plataforma y cobra una comisión del 1,5 % al cliente, sin custodiar ni invertir la plata.</p>
         </div>
         {usuario && <button className="boton" onClick={() => setNuevo(true)}><Icono nombre="mas" tam={18} /> Nuevo pool</button>}

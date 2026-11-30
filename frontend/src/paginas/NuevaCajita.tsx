@@ -5,6 +5,7 @@ import { Aviso } from "../componentes/Basicos";
 import { Icono } from "../componentes/Icono";
 import { Recorrido } from "../componentes/Recorrido";
 import { CATEGORIA, NOMBRE_HABILIDAD, PLANTILLAS_INTENCION, PLAZOS_INTENCION, usd } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 type Frecuencia = "mensual" | "quincenal" | "semanal";
 type PlantillaId = (typeof PLANTILLAS_INTENCION)[number]["id"] | "blanco";
@@ -208,7 +209,7 @@ export function NuevaCajita() {
       <Recorrido paso={2} />
       <div className="cabecera-pagina">
         <span className="etiqueta">Paso {paso} de 3 · {paso === 1 ? "Tu propósito y tu plan" : paso === 2 ? "Tu red de nodos" : "Confirmar"}</span>
-        <h1>{paso === 1 ? "Crea tu cajita con intención" : paso === 2 ? "Arma tu red de nodos" : "Revisa y crea tu cajita"}</h1>
+        <h1>{paso === 1 ? "Crea tu cajita con intención" : paso === 2 ? "Arma tu red de nodos" : "Revisa y crea tu cajita"}<BotonAyuda /></h1>
         <p className="muted">
           {paso === 1
             ? "Tú decides el plan: cuánto aportar, cada cuánto y en qué plazo. Las sugerencias son solo un punto de partida."

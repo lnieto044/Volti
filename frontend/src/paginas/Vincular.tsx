@@ -6,6 +6,7 @@ import { Icono } from "../componentes/Icono";
 import { RedCandidatos } from "../componentes/RedCandidatos";
 import { Recorrido } from "../componentes/Recorrido";
 import { NOMBRE_HABILIDAD, fecha, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 /** Respuesta lista para la duda más común de quien recibe la invitación (vista 14). */
 const RESPUESTA_PAGO =
@@ -82,7 +83,7 @@ export function Vincular() {
       </div>
       <div className="cabecera-pagina">
         <span className="etiqueta">Vincular nodo</span>
-        <h1>¿Quién recibe este pago?</h1>
+        <h1>¿Quién recibe este pago?<BotonAyuda /></h1>
         <p className="muted">
           «{nodo.titulo}» · <strong>{usd(nodo.montoUsd, true)}</strong> · entrega hasta el {fecha(nodo.fechaLimite)}
           {nodo.habilidad ? ` · necesitas: ${NOMBRE_HABILIDAD[nodo.habilidad].toLowerCase()}` : ""}

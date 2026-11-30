@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import type { NodoReferido, Referidos as DatosReferidos } from "../api";
 import { Avatar, Aviso, Cargando, Stat } from "../componentes/Basicos";
 import { NOMBRE_HABILIDAD, fecha, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 function Arbol({ nodo, nivel = 0 }: { nodo: NodoReferido; nivel?: number }) {
   return (
@@ -32,7 +33,7 @@ export function Referidos() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">Red de referidos</span>
-        <h1>Personas que sumaste a Belo</h1>
+        <h1>Personas que sumaste a Belo<BotonAyuda /></h1>
         <p className="muted">Cada invitación por WhatsApp que termina en una cuenta nueva hace crecer la red. Belo puede premiar las invitaciones aceptadas con sus recompensas.</p>
       </div>
 

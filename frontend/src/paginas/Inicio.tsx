@@ -9,6 +9,7 @@ import { RedNodos } from "../componentes/RedNodos";
 import { Globo, abrirVerificador } from "../componentes/Social";
 import { useSesion } from "../sesion";
 import { CATEGORIA, PAISES, PLAZO, enMoneda, fecha, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const TONO: Record<string, string> = { ok: "verde", alerta: "ambar", info: "", error: "rojo" };
 
@@ -235,7 +236,7 @@ export function Inicio() {
       {intencionPrimero && <Recorrido paso={1} cajitaId={r?.cajita.id} nodoId={nodoPendiente?.id} />}
       <div className="cabecera-pagina">
         <span className="etiqueta">Dentro de tu cuenta Belo</span>
-        <h1>Hola, {usuario.nombre.split(" ")[0]}</h1>
+        <h1>Hola, {usuario.nombre.split(" ")[0]}<BotonAyuda /></h1>
         <p className="muted">
           {intencionPrimero ? "Te llegó un cobro. Dirígelo a tu propósito" : "Juntos, más cerca y sin fronteras"} · tu belotag: <span className="saludo-tag">{usuario.belotag}</span>
         </p>

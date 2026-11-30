@@ -6,6 +6,7 @@ import { Icono } from "../componentes/Icono";
 import { Anillo } from "../componentes/Social";
 import { useSesion } from "../sesion";
 import { calcularGrupo, fecha, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const METAS = ["Equipo de trabajo", "Fondo de emergencia", "Equipo de trabajo o fondo de emergencia", "Estudios", "Viaje", "Vivienda", "Gastos de la familia"];
 const RESULTADO: Record<string, [string, string]> = {
@@ -31,7 +32,7 @@ export function Lider() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">VOLTI · Líder de la cajita</span>
-        <h1>{p.usuario.nombre} · líder</h1>
+        <h1>{p.usuario.nombre} · líder<BotonAyuda /></h1>
         <p className="muted">Arma cajitas de {soyYo ? "su grupo" : "freelancers"}, define las reglas, responde por el grupo y su puntaje es visible antes de unirse. Igual que en los grupos solidarios de microfinanzas.</p>
       </div>
 

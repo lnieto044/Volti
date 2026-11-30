@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Movimiento, Pagina, TipoMovimiento } from "../api";
 import { Aviso, Cargando } from "../componentes/Basicos";
 import { MOVIMIENTO, fecha, usd, useApi } from "../util";
+import { BotonAyuda } from "../componentes/AyudaModulo";
 
 const TIPOS: (TipoMovimiento | "")[] = ["", "ingreso", "aporte", "liberacion", "recibido", "comision"];
 
@@ -16,7 +17,7 @@ export function Movimientos() {
     <>
       <div className="cabecera-pagina">
         <span className="etiqueta">Historial</span>
-        <h1>Movimientos</h1>
+        <h1>Movimientos<BotonAyuda /></h1>
         <p className="muted">Ingresos en dólares, aportes a cajitas, pagos liberados, comisiones y pagos recibidos.</p>
       </div>
       <div className="filtros">
