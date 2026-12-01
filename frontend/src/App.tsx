@@ -19,6 +19,7 @@ import { Seguridad } from "./paginas/Seguridad";
 import { Conexion } from "./paginas/Conexion";
 import { Chat } from "./paginas/Chat";
 import { Comparacion } from "./paginas/Comparacion";
+import { Proximos30 } from "./paginas/Proximos30";
 import { UnirseCajita } from "./paginas/UnirseCajita";
 import { Ingreso } from "./paginas/Ingreso";
 import { NuevaCajita } from "./paginas/NuevaCajita";
@@ -53,6 +54,7 @@ export function App() {
             <Route path="conexion" element={<Conexion />} />
             <Route path="chat" element={<Chat />} />
             <Route path="comparacion" element={<Comparacion />} />
+            <Route path="proximos-30-dias" element={<Proximos30 />} />
             <Route path="ingreso" element={<Ingreso />} />
             <Route path="proyectos" element={<Proyectos />} />
             <Route path="proyectos/:id" element={<Proyecto />} />

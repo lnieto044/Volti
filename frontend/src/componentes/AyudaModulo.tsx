@@ -85,6 +85,15 @@ const MODULOS: Modulo[] = [
     ],
   },
   {
+    patron: /^\/proximos-30-dias(\/|$)/,
+    clave: "proximos-30-dias",
+    nombre: "Próximos 30 días",
+    puntos: [
+      "Arriba ves las 4 semanas y cuándo va cada paso.",
+      "Cada tarjeta dice qué haremos y qué vamos a medir o decidir en ese paso.",
+    ],
+  },
+  {
     patron: /^\/chat(\/|$)/,
     clave: "chat",
     nombre: "Cómo llega por chat",

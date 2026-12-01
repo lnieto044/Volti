@@ -732,3 +732,20 @@
   .comparacion-existe .boton { justify-content: center; }
   .tabla-comparacion td { min-width: 0; }
 }
+
+/* Próximos 30 días: línea de 4 semanas y los 3 pasos */
+.plan-linea { padding: 16px; }
+.plan-semanas, .plan-barra-fila { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.plan-semanas span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding: 0 4px 6px; border-bottom: 2px solid var(--linea); }
+.plan-barra-fila { margin-top: 8px; }
+.plan-barra { background: var(--violeta); color: #fff; font-weight: 700; font-size: 0.86rem; padding: 8px 12px; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan-barra-fila:nth-child(3) .plan-barra { background: #7a5cff; }
+.plan-barra-fila:nth-child(4) .plan-barra { background: var(--menta); }
+.plan-pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+.plan-paso { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.plan-paso h3, .plan-paso p { margin: 0; }
+.plan-cabeza { display: flex; align-items: center; gap: 8px; }
+.plan-icono { margin-left: auto; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--violeta-suave); color: var(--violeta); }
+.plan-medimos { font-size: 0.88rem; line-height: 1.45; background: var(--fondo); border-radius: 12px; padding: 10px 12px; margin-top: auto !important; }
+@media (max-width: 899px) { .plan-pasos { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .plan-barra { font-size: 0.76rem; padding: 7px 8px; } .plan-semanas span { font-size: 0.66rem; } }
