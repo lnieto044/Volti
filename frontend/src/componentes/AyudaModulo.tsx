@@ -76,6 +76,15 @@ const MODULOS: Modulo[] = [
     ],
   },
   {
+    patron: /^\/comparacion(\/|$)/,
+    clave: "comparacion",
+    nombre: "En qué se diferencia VOLTI",
+    puntos: [
+      "TandaPlus es una app que ya existe para organizar natilleras: toca «Ver TandaPlus» para abrir su página.",
+      "En «Lado a lado» ves la natillera de siempre, TandaPlus y VOLTI en cuatro temas: dónde está la plata, si alguien no paga, varios países y confianza.",
+    ],
+  },
+  {
     patron: /^\/chat(\/|$)/,
     clave: "chat",
     nombre: "Cómo llega por chat",

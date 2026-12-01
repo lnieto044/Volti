@@ -94,7 +94,9 @@ export function crearServicioRecordatorios(repos: Repos, grupos: ServicioGrupos,
             titulo: n === 0 ? `Hoy vence tu cuota de «${g.nombre}»` : n === 1 ? `Mañana vence tu cuota de «${g.nombre}»` : `Tu cuota de «${g.nombre}» vence en ${n} días`,
             detalle: `${monto}. Págala desde Mi cajita: todo el grupo ve que llegó.`,
           });
-        } else if (n > AVISAR_ANTES && n <= 31) {
+        } else if (n > AVISAR_ANTES && n <= 62) {
+          // Hasta dos meses: entre el día 1 y el día de cuota, la próxima ya es la del mes siguiente (32 a 35 días o más).
+          // Es solo informativo: los avisos «info» se ven en la campana pero nunca se mandan como notificación.
           lista.push({
             id: `cuota-proxima:${g.id}:${pc.periodo}`, tipo: "cuota", urgencia: "info", fecha: pc.vence, enlace,
             titulo: `Próxima cuota de «${g.nombre}»: ${fechaCorta(pc.vence)}`,

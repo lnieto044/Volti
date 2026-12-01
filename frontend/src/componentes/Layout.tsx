@@ -47,6 +47,7 @@ const SECCIONES: { titulo: string; enlaces: Enlace[] }[] = [
   {
     titulo: "Cómo funciona VOLTI",
     enlaces: [
+      { a: "/comparacion", texto: "En qué nos diferenciamos", icono: "check" },
       { a: "/conexion", texto: "Conexión con Belo", icono: "conexion" },
       { a: "/chat", texto: "Cómo llega por chat", icono: "chat" },
       { a: "/datos", texto: "Datos de la demo", icono: "datos" },

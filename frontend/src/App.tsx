@@ -18,6 +18,7 @@ import { Familia } from "./paginas/Familia";
 import { Seguridad } from "./paginas/Seguridad";
 import { Conexion } from "./paginas/Conexion";
 import { Chat } from "./paginas/Chat";
+import { Comparacion } from "./paginas/Comparacion";
 import { UnirseCajita } from "./paginas/UnirseCajita";
 import { Ingreso } from "./paginas/Ingreso";
 import { NuevaCajita } from "./paginas/NuevaCajita";
@@ -51,6 +52,7 @@ export function App() {
             <Route path="seguridad" element={<Seguridad />} />
             <Route path="conexion" element={<Conexion />} />
             <Route path="chat" element={<Chat />} />
+            <Route path="comparacion" element={<Comparacion />} />
             <Route path="ingreso" element={<Ingreso />} />
             <Route path="proyectos" element={<Proyectos />} />
             <Route path="proyectos/:id" element={<Proyecto />} />

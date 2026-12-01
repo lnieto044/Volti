@@ -490,6 +490,7 @@ Proyecto desarrollado para el reto **«Plata sin fronteras» de Belo**, en el co
 | Prototipo funcionando y publicado | ✅ | [volti-ruby.vercel.app](https://volti-ruby.vercel.app) |
 | Pitch en video de 3 minutos, con subtítulos | ✅ | [Pitch en 3 minutos](#pitch-en-3-minutos) · [ver el video](https://volti-ruby.vercel.app/video/VOLTI-pitch.mp4) |
 | Video de demo, infografía de uso de las cajitas con intención y pitch | ✅ | [Carpeta en Google Drive](https://drive.google.com/drive/folders/12fuvTIsto3n2wrz6eAykSJkLMcS3uyE7?usp=drive_link) |
+| Una solución que ya existe y en qué se diferencia VOLTI | ✅ | [En qué nos diferenciamos](https://volti-ruby.vercel.app/comparacion): comparación con [TandaPlus](https://tandaplus.com/tandas-en-colombia/) |
 
 ## Equipo
 
